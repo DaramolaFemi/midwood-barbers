@@ -1,24 +1,28 @@
-import Image from 'next/image';
-import {locations} from '@/lib/data';
-import styles from './HomeHero.module.css';
-import HangingShops from './HangingShops';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {midwood} from '@/lib/midwood';
 
 export default function HomeHero(){
-  return <section className={styles.root+' kinetic-hero'} aria-labelledby="home-title">
-    <div className={styles.stage} data-qs-zone="">
-      <div className={styles.motion} aria-hidden="true"/>
-      <h1 data-qs-reveal="hero" id="home-title" className={styles.title}><span className={styles.topTitle}>Queen Street</span>{' '}<span className={styles.bottomTitle}>Barbershop</span></h1>
-      <div className={styles.backPanel} aria-hidden="true"/>
-      <div className={styles.frontPanel} aria-hidden="true"/>
-      <div className={styles.crossTrails} aria-hidden="true"/>
-      <div className={styles.floor} aria-hidden="true"/>
-      <div className={styles.contactShadow} aria-hidden="true"/>
-      <figure className={styles.chair}>
-        <Image src="/images/queen-street/brand/isolated-chair.webp" alt="Classic black leather and chrome barber chair with a vintage powder-blue and cream striped cape" width={1104} height={1201} priority sizes="(max-width: 720px) 86vw, 44vw" className={styles.chairImage}/>
-      </figure>
-      <div className={styles.desktopBooking}><div className={styles.bookGroup}><span>Get a haircut</span><div className={styles.bookLinks}>{locations.map(location=><a key={location.slug} href={'/locations/'+location.slug}>{location.name}</a>)}</div></div></div>
-      <div className={styles.mobileEdition} aria-hidden="true"><span>Independent barbering</span><span>Est. 2019</span></div>
-    </div>
-    <HangingShops/>
-  </section>;
+ const desktop='/images/midwood/hero/desktop.webp';
+ const mobile='/images/midwood/hero/mobile.webp';
+ const hasDesktop=existsSync(join(process.cwd(),'public',desktop.slice(1)));
+ const hasMobile=existsSync(join(process.cwd(),'public',mobile.slice(1)));
+ return (
+  <section className="mw-hero" aria-labelledby="mw-hero-title">
+   <div className="mw-hero-media" aria-hidden="true">
+    {hasDesktop || hasMobile ? <picture>
+      {hasMobile && <source media="(max-width: 720px)" srcSet={mobile}/>}
+      <img src={hasDesktop?desktop:mobile} alt="" width={hasDesktop?1536:864} height={hasDesktop?864:1536} fetchPriority="high" decoding="async"/>
+    </picture> : <div className="mw-hero-fallback"/>}
+   </div>
+   <div className="mw-hero-shade" aria-hidden="true"/>
+   <div className="mw-hero-content">
+    <div className="mw-hero-overline"><span className="mw-award-mark" aria-hidden="true"/>Charlotte’s Best · 2026 winner</div>
+    <h1 id="mw-hero-title"><span>AWARD-</span><span>WINNING</span><span>BARBERSHOP.</span></h1>
+    <p className="mw-hero-location">Midwood Barbers <span aria-hidden="true">/</span> Charlotte, NC</p>
+    <a className="mw-cta mw-hero-cta" href={midwood.booking.url}>Book your chair <span aria-hidden="true">↗</span></a>
+   </div>
+   <div className="mw-hero-index" aria-hidden="true"><span>2915 THE PLAZA</span><span>CHARLOTTE, NC</span></div>
+  </section>
+ );
 }
