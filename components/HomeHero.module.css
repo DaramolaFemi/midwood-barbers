@@ -1,0 +1,141 @@
+.root{--qs-paper:#f1eee5;--qs-cream:#f8e8ce;--qs-red:#762d24;--qs-ink:#2b2824;--qs-blue:#8cb5d1;background:var(--qs-paper);color:var(--qs-ink);padding-bottom:clamp(24px,3vw,48px)}
+.stage{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;height:clamp(420px,50vw,910px);background:radial-gradient(ellipse at 48% 37%,#a91b17 0%,#850f0d 43%,#4c0809 100%);color:var(--qs-cream)}
+.motion,.crossTrails{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.motion{z-index:0}
+.title{position:absolute;inset:0;z-index:2;pointer-events:none;margin:0;color:var(--qs-cream);font-weight:800;text-transform:uppercase;white-space:nowrap;letter-spacing:-.025em}
+.title span{position:absolute;left:50%;display:block;text-align:center;line-height:.78;transform:translateX(-50%) skewX(-10deg);text-shadow:0 1px 0 #e8c4a0,0 4px 17px #4c08094d}
+.topTitle{top:3%;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;font-size:18.6cqw;font-weight:800;letter-spacing:-.014em}
+.bottomTitle{bottom:5%;font-family:Arial,Helvetica,sans-serif;font-size:12.8cqw;font-weight:900;letter-spacing:-.045em;transform:translateX(-50%) skewX(-15deg) scaleX(1.03)!important}
+.backPanel,.frontPanel{position:absolute;z-index:3;border-radius:clamp(10px,2vw,30px);transform:skewX(-20deg);pointer-events:none;box-shadow:0 10px 35px #47070735}
+.backPanel{left:32%;top:35%;width:42%;height:27%;background:linear-gradient(115deg,#fff0d2,#eac397 72%,#f5dfbf)}
+.frontPanel{left:23%;top:49%;width:57%;height:31%;background:linear-gradient(110deg,#82b5d2,#507f9a 55%,#345065);opacity:.95}
+.crossTrails{z-index:4}
+.floor{position:absolute;inset:82% 0 0;z-index:1;background:linear-gradient(180deg,#6b100300,#31060775 72%,#3211119e);pointer-events:none}
+.chair{position:absolute;z-index:6;left:52%;top:49%;height:77%;width:48%;margin:0;transform:translate(-50%,-46%);display:grid;place-items:center;pointer-events:none}
+.chairImage{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(10px 16px 12px #230706a8)}
+.contactShadow{position:absolute;z-index:5;bottom:11%;left:52%;width:30%;height:4%;border-radius:50%;background:#260808;filter:blur(11px);opacity:.7;transform:translateX(-50%)}
+
+.brandNote p{font:italic 400 clamp(19px,2.1vw,30px)/1.1 Georgia,serif;margin:0 0 5px}.brandNote span{font-size:11px}
+.bookGroup{display:flex;align-items:center;gap:14px}
+.bookGroup>span{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.bookLinks{display:flex;gap:1px;background:var(--qs-ink);border:1px solid var(--qs-ink)}
+.bookLinks a{min-height:44px;min-width:104px;display:grid;place-items:center;padding:8px 14px;font-weight:700;font-size:12px;background:var(--qs-red);color:var(--qs-cream)}
+.bookLinks a+a{background:var(--qs-blue);color:var(--qs-ink)}
+.bookLinks a:hover{background:var(--qs-ink);color:var(--qs-cream)}
+@media(max-width:720px){
+.stage{height:clamp(365px,119vw,620px)}
+.topTitle{top:9%;font-size:19cqw;letter-spacing:-.018em}
+.bottomTitle{bottom:8%;font-size:13.2cqw}
+.chair{left:51%;top:49%;height:75%;width:84%;transform:translate(-50%,-48%)}
+.backPanel{left:23%;top:33%;width:64%;height:27%}
+.frontPanel{left:12%;top:49%;width:76%;height:29%}
+.contactShadow{left:51%;width:60%;bottom:15%}
+
+.brandNote{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.brandNote p{font-size:clamp(17px,4.5vw,23px)}
+.brandNote span{font-size:10px;text-align:right}
+.bookGroup{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.bookGroup>span{font-size:9px;max-width:45px;line-height:1.3}
+.bookLinks{display:grid;grid-template-columns:1fr 1fr}
+.bookLinks a{min-width:0;min-height:44px;padding:6px 9px}
+}
+
+
+/* Desktop: the booking counter belongs in the artwork, not beneath it. */
+.desktopBooking{display:none}
+.mobileEdition{display:none}
+.chair{display:block}
+.chairImage{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+@media(min-width:721px){
+  .chair{top:12%;left:54%;height:76%;width:47%;transform:translateX(-50%)}
+  .contactShadow{left:54%;bottom:11%;width:29%}
+  .desktopBooking{display:block;position:absolute;z-index:8;left:3.6%;top:48%;width:25%;max-width:340px}
+  .desktopBooking .bookGroup{display:block}
+  .desktopBooking .bookGroup>span{display:inline-block;color:#f8e8ce;background:#590b0b;padding:6px 10px;margin-bottom:7px;letter-spacing:.12em;font-size:10px}
+  .desktopBooking .bookLinks{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:none;border:0}
+  .desktopBooking .bookLinks a{min-width:0;min-height:46px;background:#f8e8ce;color:#762d24;border:1px solid #f8e8ce;padding:8px 11px;font-size:clamp(12px,1vw,15px);font-weight:700;box-shadow:0 3px 10px #30070744;transition:background .2s,color .2s}
+  .desktopBooking .bookLinks a+a{background:#8cb5d1;border-color:#8cb5d1;color:#2b2824}
+  .desktopBooking .bookLinks a:hover{background:#2b2824;color:#f8e8ce}
+  .desktopBooking a:focus-visible{outline-color:#f8e8ce}
+
+}
+@media(min-width:721px) and (max-width:1000px){.desktopBooking{left:3%;width:29%;top:48%}.desktopBooking .bookLinks a{font-size:11px;padding:7px 4px}}
+/* Mobile: a portrait-format vintage cinema title card. */
+@media(max-width:720px){
+  .root{background:#f1eee5;padding-bottom:24px}
+  .stage{height:clamp(420px,132vw,680px);background:radial-gradient(ellipse at 55% 44%,#a82018 0%,#850e0e 46%,#480a0b 100%)}
+  .stage::after{content:"";position:absolute;inset:8px;z-index:7;border:1px solid #f8e8ce48;pointer-events:none}
+  .mobileEdition{position:absolute;display:flex;justify-content:space-between;top:20px;left:20px;right:20px;z-index:7;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#f8e8ce}
+  .topTitle{top:13%;font-size:17.2cqw;letter-spacing:-.022em}
+  .bottomTitle{bottom:9%;font-size:12.3cqw;letter-spacing:-.035em}
+  .chair{left:51%;top:23%;height:61%;width:86%;transform:translateX(-50%)}
+  .chairImage{filter:drop-shadow(5px 9px 9px #23070699)}
+  .backPanel{left:23%;top:32%;width:64%;height:25%;border-radius:12px}
+  .frontPanel{left:11%;top:48%;width:77%;height:25%;border-radius:12px}
+  .contactShadow{left:51%;width:60%;bottom:16%}
+
+  .brandNote{align-items:baseline;padding-bottom:13px;border-bottom:1px solid #2b28244d}
+  .brandNote p{font-size:clamp(18px,5.1vw,26px);white-space:nowrap}
+  .brandNote span{font-size:10px;max-width:43%;line-height:1.4}
+
+}
+
+/* The hero's closing lines land on a quiet paper strip. */
+.landingKicker{display:none}
+@media(min-width:721px){
+  .root{padding-bottom:0}
+
+  .landing{position:relative;text-align:center;max-width:100%;padding:clamp(27px,3.1vw,56px) 22px clamp(30px,3.6vw,64px);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .landingKicker{display:flex;align-items:center;gap:12px;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#762d24}
+  .landingDiamond{width:6px;height:6px;background:#8cb5d1;transform:rotate(45deg)}
+  .landing .landingTitle{font:italic 400 clamp(34px,4.2vw,68px)/1.05 Georgia,serif;letter-spacing:-.045em;color:#2b2824;margin:0}
+  .landing .landingPlace{font-size:12px;letter-spacing:.045em;color:#2b2824}
+
+}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .landing[data-landed="true"]>*{animation:landing-drop .86s cubic-bezier(.17,.82,.28,1) both}
+  .landing[data-landed="true"]>.landingTitle{animation-delay:90ms}
+  .landing[data-landed="true"]>.landingPlace{animation-delay:190ms}
+
+  @keyframes landing-drop{0%{opacity:.5;transform:translateY(-42px)}18%{opacity:1}72%{opacity:1;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+}
+
+@media(max-width:720px){
+  .root{padding-bottom:0}
+
+}
+
+/* Selective optical integration: retain the chair's geometry and sharp upper silhouette. */
+.chair::before{content:"";position:absolute;inset:0;background:url('/images/queen-street/brand/isolated-chair.webp') center/contain no-repeat;filter:blur(2px) sepia(.17) saturate(1.15);mask-image:linear-gradient(to bottom,transparent 87%,#0008 94%,#000 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 87%,#0008 94%,#000 100%);pointer-events:none}
+.chairImage{mask-image:linear-gradient(to bottom,#000 0 92%,#000e 96%,#0009 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0 92%,#000e 96%,#0009 100%)}
+.chair::after{content:"";position:absolute;bottom:-.5%;left:22%;right:18%;height:5%;border-radius:50%;background:radial-gradient(ellipse,#b43f2866 0%,#a72c2022 48%,transparent 75%);filter:blur(5px);pointer-events:none;mix-blend-mode:screen}
+@media(min-width:721px){
+ .desktopBooking .bookGroup>span{background:#490c0cd9;border:1px solid #f8e8ce4a;color:#fff0dc}
+ .desktopBooking .bookLinks{gap:7px}
+ .desktopBooking .bookLinks a{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#fff1dcf2,#e8cfacd9);color:#591c16;border:1px solid #fff0d9a8;box-shadow:inset 0 1px 1px #fff9,0 5px 16px #30070755;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .25s,color .25s,box-shadow .25s}
+ .desktopBooking .bookLinks a+a{background:linear-gradient(135deg,#b6d7e8ed,#81a9c2d9);color:#212c32;border-color:#d6edf6aa}
+ .desktopBooking .bookLinks a::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 24%,#fff5 48%,transparent 72%);transform:translateX(-105%);transition:transform .55s ease}
+ .desktopBooking .bookLinks a:hover,.desktopBooking .bookLinks a:focus-visible{background:#2b2824;color:#f8e8ce;border-color:#f8e8ce;box-shadow:inset 0 1px 1px #fff4,0 5px 16px #30070766}
+ .desktopBooking .bookLinks a:hover::before,.desktopBooking .bookLinks a:focus-visible::before{transform:translateX(105%)}
+}
+
+@media(prefers-reduced-motion:reduce){.desktopBooking .bookLinks a,.desktopBooking .bookLinks a::before{transition:none}}
+
+
+/* The original optical trails are rasterised once, rather than blurred by the live compositor. */
+.motion,.crossTrails{background-repeat:no-repeat;background-size:100% 100%;background-position:center}
+.motion{background-image:url('/images/queen-street/brand/hero-back-desktop.webp')}
+.crossTrails{background-image:url('/images/queen-street/brand/hero-front-desktop.webp')}
+@media(max-width:720px){
+ .motion{background-image:url('/images/queen-street/brand/hero-back-mobile.webp')}
+ .crossTrails{background-image:url('/images/queen-street/brand/hero-front-mobile.webp')}
+}
+@media(prefers-reduced-motion:no-preference){
+ .motion{animation:optical-drift 10s ease-in-out infinite alternate;animation-play-state:var(--qs-motion-play,paused)}
+ .crossTrails{animation:optical-drift 12s ease-in-out -3s infinite alternate-reverse;animation-play-state:var(--qs-motion-play,paused)}
+ @keyframes optical-drift{from{transform:translateX(-7%) scaleX(1.16)}to{transform:translateX(7%) scaleX(1.16)}}
+}
+@media(max-width:760px), (hover:none) and (pointer:coarse){
+ .chair::before{filter:none}
+ .desktopBooking .bookLinks a{backdrop-filter:none;-webkit-backdrop-filter:none}
+}

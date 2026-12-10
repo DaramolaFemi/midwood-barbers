@@ -1,0 +1,15 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type {Metadata} from 'next';
+import {serviceGroups,photoRoot} from '@/lib/service-editorial';
+import {shopExperiences} from '@/lib/location-experience';
+import styles from './Services.module.css';
+
+export const metadata:Metadata={title:'Services',description:'Explore haircuts, fades, beard trims and traditional hot-towel shaves at Queen Street in Wilmington and Surf City.'};
+export default function Page(){
+ return <div className={styles.page}>
+  <header className={styles.masthead}><div className={styles.rail}><span>Queen Street Barbershop</span><span>Service menu</span></div><div className={styles.mastGrid}><div><h1 data-qs-reveal="mast">Haircuts.<br/><em>Shaves &amp; beards.</em></h1><p>Choose the service you want, then select a shop and barber. Services, prices and appointment lengths vary by barber.</p><nav className={styles.index} aria-label="Service categories">{serviceGroups.map(g=><a key={g.id} href={'#'+g.id}><span>{g.number}</span>{g.title}</a>)}</nav></div><figure className={styles.cover}><Image data-qs-reveal="photo" quality={88} src={photoRoot+'batch-01/03-scissor-work.webp'} alt="Scissor work at Queen Street" fill priority sizes="(max-width: 760px) 90vw, 45vw"/><figcaption>At the chair / Queen Street</figcaption></figure></div></header>
+  {serviceGroups.map(g=><section key={g.id} className={styles.menuChapter} id={g.id} aria-labelledby={'heading-'+g.id}><div className={styles.chapterArt}><span className={styles.chapterNumber}>{g.number}</span><figure><Image data-qs-reveal="photo" quality={88} src={g.image} alt={g.alt} fill sizes="(max-width: 760px) 85vw, 39vw"/></figure><h2 data-qs-reveal="editorial" id={'heading-'+g.id}>{g.title}<small>{g.subtitle}</small></h2></div><div className={styles.menu}><div className={styles.menuRail}><span>{g.title}</span><span>Service details</span></div>{g.items.map(item=><details key={item.name}><summary><span data-qs-reveal="question">{item.name}</span><i aria-hidden="true"/></summary><p>{item.description}</p></details>)}<div className={styles.menuFooter}><span>Check current availability &amp; pricing</span><div><a href={shopExperiences.wilmington.book} target="_blank" rel="noopener noreferrer">Wilmington</a><a href={shopExperiences['surf-city'].book} target="_blank" rel="noopener noreferrer">Surf City</a></div></div></div></section>)}
+  <section className={styles.booking}><h2 data-qs-reveal="editorial">Choose your shop.</h2><div><article><span>Wilmington · Est. 2019</span><Link href="/locations/wilmington">See the shop</Link><a href={shopExperiences.wilmington.book} target="_blank" rel="noopener noreferrer">Book in Wilmington</a></article><article><span>Surf City · Est. 2024</span><Link href="/locations/surf-city">See the shop</Link><a href={shopExperiences['surf-city'].book} target="_blank" rel="noopener noreferrer">Book in Surf City</a></article></div><p>Both shops work primarily by appointment. For the exact price, select your barber and service in the official booking menu.</p></section>
+ </div>;
+}
