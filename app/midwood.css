@@ -56,7 +56,7 @@
  .mw-hero-media{animation:mw-image-in 1.4s cubic-bezier(.2,.7,.2,1) both}
  .mw-hero-overline,.mw-hero h1 span,.mw-hero-location,.mw-hero-cta{animation:mw-type-in .9s cubic-bezier(.2,.7,.2,1) both}
  .mw-hero h1 span:nth-child(1){animation-delay:.12s}.mw-hero h1 span:nth-child(2){animation-delay:.22s}.mw-hero h1 span:nth-child(3){animation-delay:.32s}.mw-hero-location{animation-delay:.42s}.mw-hero-cta{animation-delay:.52s}
- .mw-footer-stripes[data-qs-seen]{animation:mw-stripes-in 1.35s cubic-bezier(.2,.7,.2,1)}
+ .mw-footer-stripes[data-mw-seen]{animation:mw-stripes-in 1.35s cubic-bezier(.2,.7,.2,1)}
  @keyframes mw-image-in{from{opacity:.5;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
  @keyframes mw-type-in{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
  @keyframes mw-stripes-in{from{transform:translateX(-18%);opacity:.2}to{transform:translateX(14%);opacity:.85}}
@@ -82,3 +82,5 @@
  .mw-footer{padding:0 20px}.mw-footer-details{grid-template-columns:1fr 1fr;gap:26px 15px}.mw-footer-action{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.mw-footer-type{font-size:clamp(58px,15vw,100px)}
 }
 @media(max-width:340px){.mw-hero h1{font-size:46px}.mw-footer-action{flex-wrap:wrap}}
+
+.mw-page-title{font:800 clamp(60px,9vw,150px)/.82 var(--mw-display);letter-spacing:-.035em;text-transform:uppercase;margin:0 0 40px}.mw-editorial .mw-faq-title{font:700 clamp(28px,4vw,52px)/1 var(--mw-display);margin:25px 0 10px;letter-spacing:0}

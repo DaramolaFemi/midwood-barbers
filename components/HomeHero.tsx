@@ -20,7 +20,7 @@ export default function HomeHero(){
     <div className="mw-hero-overline"><span className="mw-award-mark" aria-hidden="true"/>Charlotte’s Best · 2026 winner</div>
     <h1 id="mw-hero-title"><span>AWARD-</span><span>WINNING</span><span>BARBERSHOP.</span></h1>
     <p className="mw-hero-location">Midwood Barbers <span aria-hidden="true">/</span> Charlotte, NC</p>
-    <a className="mw-cta mw-hero-cta" href={midwood.booking.url}>Book your chair <span aria-hidden="true">↗</span></a>
+    <a className="mw-cta mw-hero-cta" href={midwood.booking.url}>Book your chair</a>
    </div>
    <div className="mw-hero-index" aria-hidden="true"><span>2915 THE PLAZA</span><span>CHARLOTTE, NC</span></div>
   </section>

@@ -1,63 +1,8 @@
-/* Only leaf content and small, unfiltered accents animate. No hidden initial state. */
-[data-qs-zone]{--qs-motion-play:paused}
-[data-qs-zone][data-qs-live]{--qs-motion-play:running}
-[data-qs-loop]{animation-play-state:var(--qs-motion-play,paused)!important}
-
+[data-mw-zone]{--mw-motion-play:paused}
+[data-mw-zone][data-mw-live]{--mw-motion-play:running}
 @media(prefers-reduced-motion:no-preference){
- [data-qs-reveal="hero"][data-qs-seen] span:first-child{animation:qs-title-top 2.2s cubic-bezier(.25,.7,.25,1)}
- [data-qs-reveal="hero"][data-qs-seen] span:last-child{animation:qs-title-bottom 2.6s cubic-bezier(.25,.7,.25,1)}
- [data-qs-reveal="editorial"][data-qs-seen]{animation:qs-editorial-in .8s cubic-bezier(.22,.7,.25,1)}
- [data-qs-reveal="photo"][data-qs-seen]{animation:qs-photo-in .9s ease-out}
- [data-qs-reveal^="book-"]::after{content:"";position:absolute;inset:0 0 0 auto;width:44%;z-index:7;pointer-events:none;background:linear-gradient(90deg,transparent,#f2e4c748 70%,#f2e4c799);opacity:0;transform-origin:right center}
- [data-qs-reveal="book-right"]::after{left:0;right:auto;transform-origin:left center;background:linear-gradient(270deg,transparent,#fff7 70%,#fffa)}
- [data-qs-reveal^="book-"][data-qs-seen]::after{animation:qs-fold 1.15s cubic-bezier(.2,.75,.22,1)}
- [data-qs-reveal="book-left"][data-qs-seen] [data-qs-book-title]{animation:qs-open-left 1s cubic-bezier(.2,.75,.22,1)}
- [data-qs-reveal="book-right"][data-qs-seen] [data-qs-book-title]{animation:qs-open-right 1s cubic-bezier(.2,.75,.22,1)}
- [data-qs-reveal="folio"][data-qs-seen] [data-qs-folio-title]{animation:qs-editorial-in .8s cubic-bezier(.22,.7,.25,1)}
- [data-qs-reveal="folio"][data-qs-seen] [data-qs-folio-photo] img{animation:qs-photo-in .9s ease-out}
- [data-qs-reveal="folio"][data-qs-seen]:nth-child(2) [data-qs-folio-title]{animation-delay:.08s}
- [data-qs-reveal="folio"][data-qs-seen]:nth-child(3) [data-qs-folio-title]{animation-delay:.16s}
- [data-qs-reveal="barber"][data-qs-seen] [data-qs-print-name]{animation:qs-print-in .65s cubic-bezier(.18,.72,.3,1)}
- [data-qs-reveal="barber"][data-qs-seen] [data-qs-portrait] img{animation:qs-photo-in .8s ease-out}
- [data-qs-reveal="footer-rail"]{position:relative}
- [data-qs-reveal="footer-rail"]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(90deg,#f2e4c7,#8cb5d1);transform-origin:left center;transform:scaleX(0);opacity:0}
- [data-qs-reveal="footer-rail"][data-qs-seen]::after{animation:qs-horizon 2.1s cubic-bezier(.22,.7,.25,1) .12s}
- [data-qs-reveal="footer-brand"][data-qs-seen],[data-qs-reveal="footer-shop"][data-qs-seen]{animation:qs-editorial-in 1.45s cubic-bezier(.22,.7,.25,1) var(--qs-footer-delay,.12s) backwards}
- [data-qs-reveal]:focus-within,[data-qs-reveal]:focus-within::after,[data-qs-reveal]:focus-within [data-qs-folio-title],[data-qs-reveal]:focus-within [data-qs-print-name],[data-qs-reveal]:focus-within img{animation:none!important}
- @keyframes qs-title-top{from{opacity:.5;translate:-8% 0}to{opacity:1;translate:0 0}}
- @keyframes qs-title-bottom{from{opacity:.5;translate:8% 0}to{opacity:1;translate:0 0}}
- @keyframes qs-editorial-in{from{opacity:.42;translate:0 26px}to{opacity:1;translate:0 0}}
- @keyframes qs-photo-in{from{opacity:.38}to{opacity:1}}
- @keyframes qs-fold{0%{opacity:.85;transform:scaleX(1)}60%{opacity:.65}100%{opacity:0;transform:scaleX(0)}}
- @keyframes qs-open-left{from{opacity:.5;translate:22px 0}to{opacity:1;translate:0 0}}
- @keyframes qs-open-right{from{opacity:.5;translate:-22px 0}to{opacity:1;translate:0 0}}
- @keyframes qs-print-in{from{opacity:.4;translate:0 12px}to{opacity:1;translate:0 0}}
- @keyframes qs-horizon{0%{opacity:1;transform:scaleX(0)}75%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
- @media(max-width:760px), (hover:none) and (pointer:coarse){
-  [data-qs-reveal^="book-"]::after{width:35%}
-  [data-qs-reveal="photo"][data-qs-seen]{animation-duration:.65s}
- }
-}
-
-@media(prefers-reduced-motion:no-preference){
- [data-qs-reveal="mast"][data-qs-seen]{animation:qs-mast-in 1.1s cubic-bezier(.2,.75,.22,1)}
- [data-qs-reveal="shop-sign"][data-qs-seen]{animation:qs-sign-in .9s cubic-bezier(.22,.7,.25,1)}
- [data-qs-reveal="question"][data-qs-seen]{animation:qs-question-in .6s ease-out}
- [data-qs-reveal="gallery"][data-qs-seen] img{animation:qs-photo-in 1s ease-out}
- [data-qs-reveal="footer-art"][data-qs-seen]{animation:qs-footer-art 2.3s ease-out}
- [data-qs-reveal="footer-nav"][data-qs-seen] a{animation:qs-print-in 1.1s ease-out .08s backwards}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(2){animation-delay:.14s}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(3){animation-delay:.20s}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(4){animation-delay:.26s}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(5){animation-delay:.32s}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(6){animation-delay:.38s}
- [data-qs-reveal="footer-nav"][data-qs-seen] a:nth-child(7){animation-delay:.44s}
- [data-qs-reveal="footer-detail"][data-qs-seen]{animation:qs-footer-detail 1.25s ease-out var(--qs-footer-delay,.16s) backwards}
- [data-qs-reveal="footer-nav"] a:focus-visible{animation:none!important}
- @keyframes qs-footer-detail{from{opacity:.62;translate:0 8px}to{opacity:1;translate:0 0}}
- [data-qs-reveal="folio"][data-qs-seen] [data-qs-folio-title],[data-qs-reveal="barber"][data-qs-seen] [data-qs-print-name]{animation-duration:1s}
- @keyframes qs-mast-in{from{opacity:.45;translate:0 30px}to{opacity:1;translate:0 0}}
- @keyframes qs-sign-in{from{opacity:.45;translate:0 -9px}to{opacity:1;translate:0 0}}
- @keyframes qs-question-in{from{opacity:.45;translate:10px 0}to{opacity:1;translate:0 0}}
- @keyframes qs-footer-art{from{opacity:.38}to{opacity:1}}
+ [data-mw-reveal="editorial"][data-mw-seen]{animation:mw-editorial-in .95s cubic-bezier(.22,.7,.25,1)}
+ [data-mw-reveal="footer-brand"][data-mw-seen]{animation:mw-editorial-in 1.35s cubic-bezier(.22,.7,.25,1)}
+ @keyframes mw-editorial-in{from{opacity:.45;transform:translateY(24px)}to{opacity:1;transform:none}}
+ [data-mw-reveal]:focus-within{animation:none!important}
 }

@@ -1,6 +1,6 @@
-/** Verified Midwood content, isolated from the inherited Queen Street data.
+/** Verified Midwood content, used by the Midwood site.
  * Sources and unresolved facts: research/midwood-brand-foundation.md.
- * Do not connect legacy location/profile routes to this data until those routes are migrated.
+ * Profile details require verification before publication.
  */
 export const midwood = {
   name: 'Midwood Barbers',

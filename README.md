@@ -1,7 +1,15 @@
 # Midwood Barbers
 
-Next.js App Router project for a future Midwood Barbers website in Charlotte, North Carolina. This is an independent engineering copy of the Queen Street Barbershop project, verified against `DaramolaFemi/Queenstreet-barbershop` at commit `2b6d94ca656f0e96b0762d433faf142e1495b641` on 2026-12-10.
+Independent Next.js website concept for Midwood Barbers in Charlotte, North Carolina. Not approved for public launch. Search indexing is disabled.
 
-The application still contains Queen Street copy, imagery, contact details and booking links. It is an internal redesign scaffold and must not be deployed or presented as a finished Midwood website. See [the brand audit](research/midwood-transition-audit.md) before editing sections. Midwood facts and assets require direct verification; the intended art direction is editorial luxury, neo-brutalism and American heritage.
+## Development
 
-Install dependencies with `npm ci`, run `npm run dev`, and validate with `npm run typecheck` and `npm run build`. The build prepares optimized photo variants from the committed source photographs. Search indexing remains disabled.
+- npm ci
+- npm run dev
+- npm run check:hero
+- npm run typecheck
+- npm run build
+
+The desktop and mobile concept artwork belongs in `public/images/midwood/hero/`. Until both images are present, the application has a dark fallback. See `research/midwood-hero-implementation.md`.
+
+The previous brand's photos, artwork, booking links, content and photo-restoration dependency have been removed from the active branch. The original project remains separately available. Reusable motion, responsive layout and page routing remain. The logo is a provisional text wordmark; detailed barber profiles, gallery, final service prices and authentic assets still require verification.

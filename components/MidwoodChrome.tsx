@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {useRef} from 'react';
 import {midwood} from '@/lib/midwood';
 
-const links=[{label:'The shop',href:'/#about'},{label:'The craft',href:'/#services'},{label:'The barbers',href:'/#barbers'},{label:'Find us',href:'/#visit'}];
+const links=[{label:'The shop',href:'/our-story'},{label:'The craft',href:'/services'},{label:'The barbers',href:'/barbers'},{label:'Find us',href:'/contact'}];
 
 export function Header(){
  const menu=useRef<HTMLDetailsElement>(null);
@@ -20,8 +20,8 @@ export function Header(){
 }
 
 export function Footer(){
- return <footer className="mw-footer" aria-label="Midwood Barbers footer" data-qs-zone="">
-  <div className="mw-footer-art" aria-hidden="true"><div className="mw-footer-stripes" data-qs-reveal="editorial"/><div className="mw-footer-type" data-qs-reveal="footer-brand">MIDWOOD<span>BARBERS.</span></div></div>
+ return <footer className="mw-footer" aria-label="Midwood Barbers footer" data-mw-zone="">
+  <div className="mw-footer-art" aria-hidden="true"><div className="mw-footer-stripes" data-mw-reveal="editorial"/><div className="mw-footer-type" data-mw-reveal="footer-brand">MIDWOOD<span>BARBERS.</span></div></div>
   <div className="mw-footer-details">
    <div><p className="mw-kicker">Your neighbourhood barbershop</p><address>{midwood.location.address.map(line=><span key={line}>{line}</span>)}</address><a href={midwood.location.telephoneHref}>{midwood.location.phone}</a></div>
    <nav aria-label="Footer navigation">{links.map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}<a href={midwood.instagram}>Instagram</a></nav>

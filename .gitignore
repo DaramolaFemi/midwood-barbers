@@ -4,6 +4,3 @@ out/
 *.tsbuildinfo
 .DS_Store
 .env*
-
-# Build-generated photo variants; source images remain committed.
-/public/images/queen-street/restored/
