@@ -7,7 +7,7 @@ export default function HomeHero(){
    <div className="mw-hero-optics" aria-hidden="true"><span className="mw-hero-light"/><span className="mw-hero-reflection"/></div>
    <div className="mw-hero-shadow" aria-hidden="true"/>
    <div className="mw-hero-composition">
-    <h1 id="mw-hero-title"><span className="mw-title-line">MIDWOOD</span><span className="mw-title-line mw-title-second">BARBERS<span aria-hidden="true">.</span></span></h1>
+    <h1 id="mw-hero-title"><span className="mw-title-line"><span className="mw-hero-foil">MIDWOOD</span></span><span className="mw-title-line mw-title-second">BARBERS<span aria-hidden="true">.</span></span></h1>
     <p className="mw-hero-positioning">Award-winning barbershop</p>
     <div className="mw-hero-actions"><BookingButton href="/barbers"/><span className="mw-hero-recognition">Charlotte’s Best<br/><b>2026 winner</b></span></div>
    </div>
