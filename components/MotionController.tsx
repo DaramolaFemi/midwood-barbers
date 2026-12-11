@@ -28,6 +28,7 @@ export default function MotionController(){
     const node=entry.target as HTMLElement;
     if(!entry.isIntersecting||entry.intersectionRatio<=0||!enabled()||document.documentElement.hasAttribute('data-mw-restoring'))continue;
     if(!node.isConnected){pending.delete(node);revealObserver.unobserve(node);continue;}
+    if(document.documentElement.hasAttribute('data-mw-route'))node.setAttribute('data-mw-route-static','');
     node.setAttribute('data-mw-seen','');revealed.add(node);pending.delete(node);revealObserver.unobserve(node);
    }
   },{threshold:[0,.08],rootMargin:'0px 0px -3% 0px'});
@@ -57,7 +58,7 @@ export default function MotionController(){
    }
   });
   domObserver.observe(document.body,{childList:true,subtree:true});
-  domObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-mw-restoring']});
+  domObserver.observe(document.documentElement,{attributes:true,attributeFilter:['data-mw-restoring','data-mw-route']});
   document.addEventListener('visibilitychange',refresh);
   if(preference.addEventListener)preference.addEventListener('change',refresh);else preference.addListener(refresh);
   return()=>{
@@ -65,7 +66,7 @@ export default function MotionController(){
    document.removeEventListener('visibilitychange',refresh);
    if(preference.removeEventListener)preference.removeEventListener('change',refresh);else preference.removeListener(refresh);
    for(const zone of zones)zone.removeAttribute('data-mw-live');
-   for(const node of revealed)node.removeAttribute('data-mw-seen');
+   for(const node of revealed){node.removeAttribute('data-mw-seen');node.removeAttribute('data-mw-route-static');}
   };
  },[pathname]);
  return null;

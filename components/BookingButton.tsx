@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
+import {requestRoute} from '@/lib/route-transition';
 import {useEffect,useRef,useState,type MouseEvent} from 'react';
 
 export default function BookingButton({href,label='Book an appointment',className='',onClick}:{href:string;label?:string;className?:string;onClick?:()=>void}){
@@ -14,9 +15,10 @@ export default function BookingButton({href,label='Book an appointment',classNam
   touch.current=false;
   if(event.defaultPrevented)return;
   if(pending.current!==undefined){event.preventDefault();return;}
-  if(!isTouch||event.detail===0||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   onClick?.();
-   return;
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey){return;}
+  if(!isTouch||event.detail===0||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(href.startsWith('/')&&!href.startsWith('//')&&requestRoute(href)){event.preventDefault();return;}
+   onClick?.();return;
   }
   // Keep native external links and modified clicks intact.
   if(!href.startsWith('/')||href.startsWith('//')){onClick?.();return;}
@@ -25,8 +27,7 @@ export default function BookingButton({href,label='Book an appointment',classNam
   pending.current=window.setTimeout(()=>{
    pending.current=undefined;
    setTapping(false);
-   onClick?.();
-   router.push(href);
+   if(!requestRoute(href)){onClick?.();router.push(href);}
   },640);
  }
  return <Link href={href} onClick={activate} onPointerDown={event=>{touch.current=event.pointerType==='touch'||event.pointerType==='pen';}} onPointerCancel={()=>{touch.current=false;}} data-mw-tap={tapping?'playing':undefined} className={`mw-bounce ${className}`}>

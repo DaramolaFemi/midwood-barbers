@@ -3,7 +3,6 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
 import BookingButton from './BookingButton';
-import {midwood} from '@/lib/midwood';
 
 const links=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services'},{label:'Gallery',href:'/gallery'},{label:'About',href:'/our-story'},{label:'Visit',href:'/contact'}];
 
@@ -13,11 +12,13 @@ export function Header(){
  const pointerInput=useRef(false);
  const closeButton=useRef<HTMLButtonElement>(null);
  const timer=useRef<number|undefined>(undefined);
+ const unlock=useRef<(()=>void)|null>(null);
  const [phase,setPhase]=useState<'closed'|'open'|'closing'>('closed');
  const pathname=usePathname();
  function finish(restoreFocus=true){
   window.clearTimeout(timer.current);
   if(menu.current?.open)menu.current.close();
+  unlock.current?.();
   setPhase('closed');
   if(restoreFocus){
    if(pointerInput.current)trigger.current?.blur();
@@ -42,6 +43,11 @@ export function Header(){
   // Path changes must close the modal even if a transition is in progress.
  },[pathname]);
  useEffect(()=>{
+  const closeForRoute=()=>{if(menu.current?.open)finish(false);};
+  window.addEventListener('mw:route-start',closeForRoute);
+  return()=>window.removeEventListener('mw:route-start',closeForRoute);
+ },[]);
+ useEffect(()=>{
   if(phase==='closed')return;
   const root=document.documentElement,body=document.body;
   const prevRoot=root.style.overflow,prevBody=body.style.overflow;
@@ -52,7 +58,10 @@ export function Header(){
   const mq=window.matchMedia('(min-width:901px)');
   const resize=()=>{if(mq.matches)finish(false);};
   mq.addEventListener('change',resize);
-  return()=>{mq.removeEventListener('change',resize);root.style.overflow=prevRoot;body.style.overflow=prevBody;body.style.position=prevPosition;body.style.top=prevTop;body.style.width=prevWidth;window.scrollTo({top:y,behavior:'instant'});};
+  let released=false;
+  const release=()=>{if(released)return;released=true;mq.removeEventListener('change',resize);root.style.overflow=prevRoot;body.style.overflow=prevBody;body.style.position=prevPosition;body.style.top=prevTop;body.style.width=prevWidth;window.scrollTo({top:y,behavior:'instant'});unlock.current=null;};
+  unlock.current=release;
+  return release;
  },[phase==='closed']);
  useEffect(()=>()=>window.clearTimeout(timer.current),[]);
  return <header className={"mw-header"+(pathname==='/'?' mw-header-over-hero':'')} id="page-top" tabIndex={-1} onPointerDownCapture={()=>{pointerInput.current=true;}} onKeyDownCapture={()=>{pointerInput.current=false;}}>
@@ -72,7 +81,7 @@ export function Header(){
      </nav>
      
     </div>
-    <div className="mw-nav-bottom"><BookingButton href="/barbers" label="Book an appointment" onClick={close}/><div className="mw-nav-location"><span>Charlotte, NC</span><a href={midwood.instagram}>Instagram</a></div></div>
+    <div className="mw-nav-bottom"><BookingButton href="/barbers" label="Book an appointment" onClick={close}/><div className="mw-nav-location"><span>Charlotte, NC</span></div></div>
    </div>
   </dialog>
  </header>;
