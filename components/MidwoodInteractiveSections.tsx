@@ -1,9 +1,8 @@
 'use client';
-import {useId,useRef,useState,type KeyboardEvent} from 'react';
+import {useEffect,useId,useRef,useState,type KeyboardEvent} from 'react';
 import Link from 'next/link';
-import BookingButton from './BookingButton';
 import {midwood,midwoodBarberNames} from '@/lib/midwood';
-import {serviceItems,bookLinks,barberDays} from '@/lib/midwood-directory';
+import {serviceItems,bookLinks} from '@/lib/midwood-directory';
 
 export function ServicesSection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
@@ -21,50 +20,71 @@ export function ServicesSection({standalone=false}:{standalone?:boolean}={}){
  }
  return <section id="services" className="mw-section mw-services-interactive" data-mw-zone="">
   <div className="mw-interactive-inner">
-   <div className="mw-interactive-heading"><Heading data-mw-reveal="editorial">The craft<span>.</span></Heading><p>Men’s haircuts, beard trims and traditional shaves in Charlotte, NC.</p></div>
-   <div className="mw-service-spread">
-    <div className="mw-service-selector">
-     <div role="tablist" aria-label="Barber services" aria-orientation="vertical" className="mw-service-tabs">
-      {serviceItems.map((item,i)=><button key={item.title} type="button" role="tab" id={id+'-tab-'+i} aria-controls={id+'-panel-'+i} aria-selected={active===i} tabIndex={active===i?0:-1} ref={node=>{tabRefs.current[i]=node}} onClick={()=>setActive(i)} onKeyDown={event=>keyNav(event,i)} className="mw-service-tab"><span className="mw-service-roman" aria-hidden="true">{['I','II','III'][i]}</span><span className="mw-service-tab-text">{item.title}<small>{item.description}</small></span><span className="mw-service-tab-mark" aria-hidden="true">{active===i?'−':'+'}</span></button>)}
-     </div>
-     <p className="mw-service-footnote">Services and prices vary by barber. Check their booking profiles for current availability.</p>
-     <div className="mw-service-actions"><BookingButton href="/barbers"/>{!standalone&&<Link href="/services" className="mw-text-link">All services <span aria-hidden="true">+</span></Link>}</div>
+   <header className="mw-craft-head"><Heading data-mw-reveal="editorial">The craft<span>.</span></Heading><p>Traditional barbering in Charlotte, NC.</p></header>
+   <div className="mw-craft-spread">
+    <div className="mw-craft-tabs" role="tablist" aria-label="Barber services">
+     {serviceItems.map((item,i)=><button key={item.title} type="button" role="tab" id={id+'-tab-'+i} aria-controls={id+'-panel-'+i} aria-selected={active===i} tabIndex={active===i?0:-1} ref={node=>{tabRefs.current[i]=node}} onClick={()=>setActive(i)} onKeyDown={event=>keyNav(event,i)}><span className="mw-craft-tab-index" aria-hidden="true">{['I','II','III'][i]}</span><span>{item.title}</span><span className="mw-craft-tab-dot" aria-hidden="true"/></button>)}
     </div>
-    <div className="mw-service-visual">
-     {serviceItems.map((item,i)=><div role="tabpanel" id={id+'-panel-'+i} aria-labelledby={id+'-tab-'+i} key={item.title} hidden={active!==i} className="mw-service-panel" tabIndex={0}>
-      <figure className="mw-service-image"><img src={item.image} alt={item.alt} width={900} height={600} loading="lazy" decoding="async" onError={event=>{if(event.currentTarget.getAttribute('src')!==item.fallback){event.currentTarget.src=item.fallback;event.currentTarget.alt='Inside Midwood Barbers in Charlotte';event.currentTarget.dataset.fallback='true';}}}/><figcaption><span>{item.caption}</span><span>Midwood Barbers</span></figcaption></figure>
+    <div className="mw-craft-stage">
+     {serviceItems.map((item,i)=><div role="tabpanel" id={id+'-panel-'+i} aria-labelledby={id+'-tab-'+i} key={item.title} hidden={active!==i} className="mw-craft-panel" tabIndex={0}>
+      <figure className="mw-craft-image"><img src={item.image} alt={item.alt} width={900} height={600} loading="lazy" decoding="async" onError={event=>{if(event.currentTarget.getAttribute('src')!==item.fallback){event.currentTarget.src=item.fallback;event.currentTarget.alt='Inside Midwood Barbers in Charlotte';}}}/></figure>
+      <div className="mw-craft-detail"><h3>{item.title}</h3><p>{item.description}</p></div>
      </div>)}
     </div>
    </div>
+   <div className="mw-craft-end"><p>Find your barber for current services, prices and availability.</p><div className="mw-craft-links"><Link href="/barbers" className="mw-craft-book">Book an appointment <span aria-hidden="true">+</span></Link>{!standalone&&<Link href="/services" className="mw-text-link">All services <span aria-hidden="true">+</span></Link>}</div></div>
    {standalone&&<p className="mw-service-event">Enjoy a complimentary beer during your visit, or join Midwood for a Cut Up Comedy night.</p>}
   </div>
  </section>;
 }
 const pageSize=4;
 const pages=Array.from({length:Math.ceil(midwoodBarberNames.length/pageSize)},(_,i)=>midwoodBarberNames.slice(i*pageSize,(i+1)*pageSize));
+const roman=['I','II','III'];
+function Leaf({index,decorative=false}:{index:number;decorative?:boolean}){
+ return <div className="mw-leaf-content">
+  <div className="mw-leaf-running"><span>MIDWOOD BARBERS</span><span>{roman[index]}</span></div>
+  <ul className="mw-leaf-list">{pages[index].map(name=><li key={name}><h3>{name}</h3>{decorative?<span className="mw-leaf-book">Book <b>+</b></span>:<a className="mw-leaf-book" href={bookLinks[name]||midwood.booking.directory} aria-label={'Book with '+name}>Book <b aria-hidden="true">+</b></a>}</li>)}</ul>
+  <div className="mw-leaf-folio"><span>THE PLAZA, CHARLOTTE</span><span>{String(index+1).padStart(2,'0')}</span></div>
+ </div>;
+}
 export function BarbersSection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
  const [page,setPage]=useState(0);
- const [direction,setDirection]=useState<'next'|'prev'>('next');
+ const [turning,setTurning]=useState<{index:number;direction:'next'|'prev'}|null>(null);
+ const timer=useRef<number|undefined>(undefined);
  const id=useId();
- function turn(next:number){if(next<0||next>=pages.length||next===page)return;setDirection(next>page?'next':'prev');setPage(next);}
+ useEffect(()=>()=>window.clearTimeout(timer.current),[]);
+ function turn(next:number){
+  if(next<0||next>=pages.length||next===page||turning)return;
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   setTurning({index:next>page?page:next,direction:next>page?'next':'prev'});
+   timer.current=window.setTimeout(()=>setTurning(null),720);
+  }
+  setPage(next);
+ }
  return <section id="barbers" className="mw-section mw-barbers-directory" data-mw-zone="">
   <div className="mw-interactive-inner">
-   <div className="mw-interactive-heading"><Heading data-mw-reveal="editorial">Meet the <span>barbers.</span></Heading><p>Find your barber at Midwood and book your next appointment directly.</p></div>
-   <div className="mw-directory-book">
-    <div className="mw-directory-cover">
-     <div className="mw-directory-cover-inner"><span className="mw-directory-edition">MIDWOOD BARBERS / CHARLOTTE</span><figure><img src="/images/midwood/editorial/craft.webp" alt="The team at work inside Midwood Barbers" width={1170} height={844} loading="lazy" decoding="async"/></figure><div className="mw-directory-cover-bottom"><strong>Behind<br/>the chair.</strong><span>THE BARBER<br/>DIRECTORY</span></div></div>
-    </div>
-    <div className="mw-directory-sheet">
-     <div className="mw-directory-sheet-top"><span>THE BARBERS</span><span>{String(page+1).padStart(2,'0')} / {String(pages.length).padStart(2,'0')}</span></div>
-     <div className="mw-directory-pages" id={id+'-pages'}>
-      {pages.map((names,index)=><div hidden={index!==page} key={index} className="mw-directory-page" data-direction={direction}><ul>{names.map(name=><li key={name}><div><h3>{name}</h3><small>{barberDays[name]}</small></div><a href={bookLinks[name]||midwood.booking.directory} aria-label={'Book with '+name}>Book <span aria-hidden="true">+</span></a></li>)}</ul></div>)}
+   <header className="mw-book-head"><Heading data-mw-reveal="editorial">Meet the <span>barbers.</span></Heading><p>Find your barber. Book directly.</p></header>
+   <div className="mw-book-binding">
+    <div className="mw-book-spread">
+     <div className="mw-book-left">
+      <div className="mw-book-left-top"><span>THE MIDWOOD DIRECTORY</span><span>CHARLOTTE, NC</span></div>
+      <figure className="mw-book-photograph"><img src="/images/midwood/editorial/craft.webp" alt="The barbers and clients inside Midwood Barbers" width={1170} height={844} loading="lazy" decoding="async"/></figure>
+      <div className="mw-book-left-bottom"><strong>Behind<br/>the chair.</strong><span>11 BARBERS<br/>ONE SHOP.</span></div>
      </div>
-     <div className="mw-directory-controls"><button type="button" onClick={()=>turn(page-1)} disabled={page===0} aria-controls={id+'-pages'}>Previous</button><div className="mw-directory-indicators">{pages.map((_,i)=><button key={i} type="button" onClick={()=>turn(i)} aria-label={'Page '+(i+1)} aria-current={page===i?'page':undefined} aria-controls={id+'-pages'}>{['I','II','III'][i]}</button>)}</div><button type="button" onClick={()=>turn(page+1)} disabled={page===pages.length-1} aria-controls={id+'-pages'}>Next</button></div>
-     <span className="mw-directory-sr" role="status">Barbers {page*pageSize+1} to {Math.min((page+1)*pageSize,midwoodBarberNames.length)} of {midwoodBarberNames.length}</span>
+     <div className="mw-book-right" id={id+'-pages'}>
+      <Leaf index={page}/>
+      {turning&&<div className="mw-turning-leaf" data-direction={turning.direction} aria-hidden="true"><Leaf index={turning.index} decorative/></div>}
+     </div>
     </div>
    </div>
-   <div className="mw-directory-footer"><span>Appointments recommended. Call for same-day availability.</span>{!standalone?<Link href="/barbers" className="mw-text-link">Meet the full team <span aria-hidden="true">+</span></Link>:<a href={midwood.booking.directory} className="mw-text-link">Official booking directory <span aria-hidden="true">+</span></a>}</div>
+   <div className="mw-book-controls">
+    <button type="button" onClick={()=>turn(page-1)} disabled={page===0||!!turning} aria-controls={id+'-pages'}>Previous</button>
+    <div className="mw-book-page-indicators">{pages.map((_,i)=><button type="button" key={i} onClick={()=>turn(i)} disabled={!!turning} aria-current={i===page?'page':undefined} aria-label={'Page '+(i+1)} aria-controls={id+'-pages'}>{roman[i]}</button>)}</div>
+    <button type="button" onClick={()=>turn(page+1)} disabled={page===pages.length-1||!!turning} aria-controls={id+'-pages'}>Next</button>
+   </div>
+   <span className="mw-book-sr" role="status">Barbers {page*pageSize+1} to {Math.min((page+1)*pageSize,midwoodBarberNames.length)} of {midwoodBarberNames.length}</span>
+   <div className="mw-book-footer"><span>Appointments recommended. Call for same-day availability.</span>{!standalone?<Link href="/barbers" className="mw-text-link">Meet the full team <span aria-hidden="true">+</span></Link>:<a href={midwood.booking.directory} className="mw-text-link">Official booking directory <span aria-hidden="true">+</span></a>}</div>
   </div>
  </section>;
 }
