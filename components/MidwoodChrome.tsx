@@ -24,7 +24,7 @@ export function Header(){
   if(!menu.current?.open||phase==='closing')return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
   setPhase('closing');
-  timer.current=window.setTimeout(()=>finish(),440);
+  timer.current=window.setTimeout(()=>finish(),320);
  }
  function open(){
   if(!menu.current||menu.current.open)return;
@@ -51,7 +51,7 @@ export function Header(){
   return()=>{mq.removeEventListener('change',resize);root.style.overflow=prevRoot;body.style.overflow=prevBody;body.style.position=prevPosition;body.style.top=prevTop;body.style.width=prevWidth;window.scrollTo({top:y,behavior:'instant'});};
  },[phase==='closed']);
  useEffect(()=>()=>window.clearTimeout(timer.current),[]);
- return <header className="mw-header" id="page-top" tabIndex={-1}>
+ return <header className={"mw-header"+(pathname==='/'?' mw-header-over-hero':'')} id="page-top" tabIndex={-1}>
   <Link href="/" className="mw-wordmark" aria-label="Midwood Barbers home"><span className="mw-brand-name">MIDWOOD</span><span className="mw-brand-sub">BARBERS</span></Link>
   <nav className="mw-desktop-nav" aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={pathname===link.href?'page':undefined}>{link.label}</Link>)}</nav>
   <BookingButton href="/barbers" label="Book appointment" className="mw-header-book"/>
@@ -64,9 +64,9 @@ export function Header(){
     </div>
     <div className="mw-nav-main">
      <nav className="mw-nav-links" aria-label="Mobile pages">
-      {links.map((link,i)=><Link key={link.href} href={link.href} onClick={close} aria-current={pathname===link.href?'page':undefined} style={{'--nav-i':i} as React.CSSProperties}><span className="mw-nav-link-mask"><span>{link.label}</span></span><span className="mw-nav-index" aria-hidden="true">{['I','II','III','IV','V'][i]}</span></Link>)}
+      {links.map((link,i)=><Link key={link.href} href={link.href} onClick={close} aria-current={pathname===link.href?'page':undefined} style={{'--nav-i':i} as React.CSSProperties}><span className="mw-nav-link-mask"><span>{link.label}</span></span><span className="mw-nav-link-indicator" aria-hidden="true"/></Link>)}
      </nav>
-     <div className="mw-nav-image" aria-hidden="true"><div/><span>2915 THE PLAZA</span></div>
+     
     </div>
     <div className="mw-nav-bottom"><BookingButton href="/barbers" label="Book an appointment" onClick={close}/><div className="mw-nav-location"><span>Charlotte, NC</span><a href={midwood.instagram}>Instagram</a></div></div>
    </div>

@@ -1,29 +1,35 @@
-/* A slim, edge-to-edge television display: dark optical glass, recessed panel and a fine metal bezel. */
-.mw-awards-display{position:relative;width:100%;background:#101a22;color:var(--paper);isolation:isolate;overflow:hidden}
-.mw-display-glass{display:block;position:relative;width:100%;height:clamp(78px,7.4vw,108px);border:0;border-block:3px solid #26343d;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#16242f,#080f16 55%,#132331);box-shadow:inset 0 1px 0 #d4ebff60,inset 0 -1px 0 #8499ab50,inset 0 6px 12px #0008}
-.mw-display-glass:focus-visible{outline:2px solid var(--accent);outline-offset:-5px}
-.mw-display-face{position:relative;display:grid;height:100%;align-items:center;padding:9px var(--gutter);overflow:hidden;background:radial-gradient(ellipse at 45% 120%,#2547678c,transparent 68%),linear-gradient(110deg,#13283b3d,#050b12a6 60%,#1b38513d)}
-.mw-display-face:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#00000017 3px 4px);pointer-events:none}
-.mw-display-slide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);align-items:center;gap:clamp(9px,2vw,30px);width:100%;max-width:1800px;margin:0 auto}
-.mw-display-source{font-size:clamp(11px,1vw,14px);font-weight:600;line-height:1.2;letter-spacing:.025em}
-.mw-display-source>span{display:block;font-size:10px;color:#b8c9d7;font-weight:400;margin-top:3px;line-height:1.2}
-.mw-display-headline{display:block;text-align:center;font:700 clamp(28px,3.75vw,57px)/.96 var(--display);letter-spacing:.065em;color:#f0ece2;text-shadow:0 0 13px #d9e8ff20;white-space:nowrap}
-.mw-display-headline.mw-display-long{font-size:clamp(21px,2.8vw,43px);letter-spacing:.035em}
-.mw-display-detail{text-align:right;font-size:clamp(10px,1vw,14px);font-weight:600;line-height:1.3;letter-spacing:.05em;color:#dbe3eb}
-.mw-display-reflection{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 4%,#d4eaff0a 5%,#d4eaff12 21%,#d4eaff03 37%,transparent 38%),linear-gradient(180deg,#f4fbff1b,transparent 46%,transparent 90%,#a7c9e813);box-shadow:inset 0 0 0 1px #c4e7ff1c,inset 0 7px 10px #c8e6ff07,inset 0 -4px 12px #0009;backdrop-filter:blur(.25px);-webkit-backdrop-filter:blur(.25px)}
-.mw-display-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.mw-display-still{display:none}
-.mw-awards-display+.mw-about{padding-top:clamp(25px,3vw,42px)}
-@media(prefers-reduced-motion:no-preference){.mw-display-slide{animation:mw-display-enter .6s cubic-bezier(.22,.7,.25,1) both}@keyframes mw-display-enter{from{opacity:0;transform:translateY(5px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}}
-@media(max-width:720px){
- .mw-display-glass{height:82px;border-block-width:2px}
- .mw-display-face{padding:8px var(--gutter)}
- .mw-display-slide{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-content:center}
- .mw-display-source{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:10px;gap:10px}
- .mw-display-source>span{font-size:9px;margin:0;text-align:right}
- .mw-display-headline{grid-column:1/-1;text-align:left;font-size:clamp(28px,7.1vw,39px);letter-spacing:.045em}
- .mw-display-headline.mw-display-long{font-size:clamp(22px,5.8vw,33px);letter-spacing:.018em}
- .mw-display-detail{grid-column:1/-1;text-align:left;font-size:10px;line-height:1.2}
- .mw-awards-display+.mw-about{padding-top:25px}
+/* Midwood-specific suspended glass recognition, adapted from the Queen Street suspension mechanics. */
+.mw-recognition{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 24% 45%,#224866 0,transparent 58%),radial-gradient(ellipse at 76% 62%,#4e3a37 0,transparent 52%),#182028;color:var(--paper);padding:clamp(13px,1.7vw,24px) var(--gutter) clamp(18px,2.2vw,32px)}
+.mw-recognition-inner{max-width:740px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4.4vw,64px);position:relative}
+.mw-hanging-award{--glass-tint:#4778a553;--glass-deep:#152c49a6;--glass-light:#c7e9ff42;--glass-edge:#a6c7ddad;--rope:#bdc9cb;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
+.mw-hanging-accolades{--glass-tint:#925a4d4a;--glass-deep:#392b33bd;--glass-light:#ffe2c23d;--glass-edge:#e8c9b3a0;--rope:#cabbab}
+.mw-hanging-anchor{width:9px;height:9px;border-radius:50%;position:relative;z-index:2;flex:none;background:radial-gradient(circle at 35% 30%,#f6f4e9,#9a9a92 42%,#454c50 78%);border:1px solid #d6d3c798;box-shadow:0 2px 3px #0009}
+.mw-hanging-suspended{position:relative;--drop:clamp(26px,3vw,39px);--spread:clamp(29px,4vw,53px);padding-top:var(--drop);width:100%;transform-origin:50% -3px;transition:transform .7s cubic-bezier(.22,.8,.2,1)}
+.mw-hanging-cables{position:absolute;top:-4px;left:0;right:0;height:calc(var(--drop) + 15px);pointer-events:none}
+.mw-hanging-cables i{position:absolute;left:calc(50% - var(--spread));width:var(--spread);height:100%;background:repeating-linear-gradient(125deg,#e4ded0 0 1px,var(--rope) 1px 3px,#777c7c 3px 4px);clip-path:polygon(calc(100% - 2px) 0,100% 0,2px 100%,0 100%);filter:drop-shadow(0 1px 1px #0007)}
+.mw-hanging-cables i+i{left:50%;transform:scaleX(-1)}
+.mw-hanging-glass{min-height:clamp(105px,10vw,142px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;isolation:isolate;text-align:center;padding:17px 8px 13px;border:1px solid var(--glass-edge);border-radius:7px;background:linear-gradient(145deg,var(--glass-light),transparent 45%),linear-gradient(160deg,var(--glass-tint),var(--glass-deep));box-shadow:inset 0 1px 2px #ffffff6b,inset 0 -1px 2px #ffffff29,0 4px 0 #080e1960,0 12px 24px #0004;backdrop-filter:blur(12px) saturate(125%);-webkit-backdrop-filter:blur(12px) saturate(125%);overflow:hidden}
+.mw-hanging-glass::before{content:'';position:absolute;inset:4px;border:1px solid #ffffff21;border-radius:4px;pointer-events:none;z-index:-1}
+.mw-hanging-glass::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(119deg,transparent 9%,#ffffff27 27%,#ffffff0d 38%,transparent 54%);transform:translateX(-14%);transition:transform .8s ease}
+.mw-hanging-fastener{position:absolute;top:8px;left:calc(50% - var(--spread));transform:translateX(-50%);width:7px;height:7px;border:1px solid #c7c7bd;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff8e7,#999d9c 50%,#40494c 83%);box-shadow:0 1px 2px #0009}
+.mw-hanging-fastener.right{left:calc(50% + var(--spread))}
+.mw-hanging-label{font:600 clamp(10px,1vw,13px)/1.2 'DM Sans',sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#e7e2d7}
+.mw-hanging-glass h2{font:700 clamp(28px,3.3vw,49px)/.98 var(--display);letter-spacing:.035em;margin:0;color:#f3ede2;white-space:nowrap;text-shadow:0 2px 5px #0004}
+.mw-hanging-detail{font:500 clamp(11px,1.1vw,15px)/1.2 'DM Sans',sans-serif;color:#e4e8e9;letter-spacing:.04em}
+.mw-recognition+.mw-about{padding-top:clamp(25px,3vw,42px)}
+@media(prefers-reduced-motion:no-preference){
+ .mw-recognition[data-mw-live] .mw-hanging-suspended{animation:mw-sign-settle 1.3s cubic-bezier(.2,.7,.25,1) both}
+ .mw-recognition[data-mw-live] .mw-hanging-accolades .mw-hanging-suspended{animation-delay:.12s}
+ @keyframes mw-sign-settle{0%{transform:rotate(-3deg) translateY(-5px);opacity:.55}45%{transform:rotate(1.2deg)}72%{transform:rotate(-.5deg)}100%{transform:none;opacity:1}}
+ @media(hover:hover) and (pointer:fine){.mw-hanging-award:hover .mw-hanging-glass::after{transform:translateX(25%)}}
 }
-@media(prefers-reduced-motion:reduce){.mw-display-glass{display:none}.mw-display-still{display:flex;gap:14px;justify-content:space-between;padding:14px var(--gutter);background:linear-gradient(165deg,#25435d,#0a1a2a 65%)}.mw-display-still>div{display:grid;gap:4px}.mw-display-still strong{font:700 clamp(20px,2.2vw,30px)/1 var(--display)}.mw-display-still span{font-size:10px}@media(max-width:720px){.mw-display-still{flex-direction:column;gap:10px}}}
+@media(max-width:720px){
+ .mw-recognition{padding:12px var(--gutter) 19px}
+ .mw-recognition-inner{gap:12px}
+ .mw-hanging-suspended{--drop:25px;--spread:26px}
+ .mw-hanging-glass{min-height:94px;padding:15px 5px 9px;gap:5px;border-radius:6px}
+ .mw-hanging-label{font-size:clamp(8px,2.4vw,11px);letter-spacing:.035em}
+ .mw-hanging-glass h2{font-size:clamp(21px,6vw,34px);letter-spacing:.01em}
+ .mw-hanging-detail{font-size:clamp(9px,2.7vw,12px);letter-spacing:.01em}
+ .mw-recognition+.mw-about{padding-top:25px}
+}
