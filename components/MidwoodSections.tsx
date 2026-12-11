@@ -16,7 +16,7 @@ const bookLinks:Record<string,string>={
  'Elijah':'https://booksy.com/en-us/1799020_elijah-at-midwood_barber-shop_26844_charlotte',
 };
 const services=[{name:'Haircuts',detail:'Classic cuts, fades and styles.'},{name:'Beard grooming',detail:'Trim, shape and clean up.'},{name:'Traditional shaves',detail:'Time-honored barbering.'}];
-export {default as AwardsSection} from './AwardsBarricade';
+export {default as AwardsSection} from './AwardsDisplay';
 export function AboutSection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
  return <section id="about" className={'mw-about mw-section'+(standalone?' mw-standalone':'')} data-mw-zone="">
