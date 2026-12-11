@@ -17,12 +17,7 @@
 .mw-hanging-glass h2{font:700 clamp(28px,3.3vw,49px)/.98 var(--display);letter-spacing:.035em;margin:0;color:#f3ede2;white-space:nowrap;text-shadow:0 2px 5px #0004}
 .mw-hanging-detail{font:500 clamp(11px,1.1vw,15px)/1.2 'DM Sans',sans-serif;color:#e4e8e9;letter-spacing:.04em}
 .mw-recognition+.mw-about{padding-top:clamp(25px,3vw,42px)}
-@media(prefers-reduced-motion:no-preference){
- .mw-recognition[data-mw-live] .mw-hanging-suspended{animation:mw-sign-settle 1.3s cubic-bezier(.2,.7,.25,1) both}
- .mw-recognition[data-mw-live] .mw-hanging-accolades .mw-hanging-suspended{animation-delay:.12s}
- @keyframes mw-sign-settle{0%{transform:rotate(-3deg) translateY(-5px);opacity:.55}45%{transform:rotate(1.2deg)}72%{transform:rotate(-.5deg)}100%{transform:none;opacity:1}}
- @media(hover:hover) and (pointer:fine){.mw-hanging-award:hover .mw-hanging-glass::after{transform:translateX(25%)}}
-}
+
 @media(max-width:720px){
  .mw-recognition{padding:12px var(--gutter) 19px}
  .mw-recognition-inner{gap:12px}
@@ -33,3 +28,38 @@
  .mw-hanging-detail{font-size:clamp(9px,2.7vw,12px);letter-spacing:.01em}
  .mw-recognition+.mw-about{padding-top:25px}
 }
+
+/* Two compact, independently suspended plaques. Their ropes, fasteners and faces move as one rigid assembly. */
+.mw-recognition{padding:11px var(--gutter) 18px}
+.mw-recognition-inner{max-width:530px;gap:clamp(22px,4vw,48px);padding-inline:8px}
+.mw-hanging-anchor{width:7px;height:7px}
+.mw-hanging-suspended{--drop:clamp(22px,2.3vw,30px);--spread:clamp(23px,3vw,38px);transform-origin:50% -3.5px}
+.mw-hanging-cables{top:-3.5px;height:calc(var(--drop) + 12px)}
+.mw-hanging-fastener{top:7px;width:6px;height:6px}
+.mw-hanging-glass{min-height:clamp(80px,7.6vw,105px);padding:13px 7px 9px;gap:4px;border-radius:5px}
+.mw-hanging-glass::before{inset:3px;border-radius:3px}
+.mw-hanging-label{font-size:clamp(9px,.85vw,11px);letter-spacing:.05em}
+.mw-hanging-glass h2{font-size:clamp(23px,2.65vw,35px);letter-spacing:.02em}
+.mw-hanging-detail{font-size:clamp(10px,.95vw,12px)}
+.mw-recognition+.mw-about{padding-top:clamp(23px,2.7vw,37px)}
+@media(max-width:720px){
+ .mw-recognition{padding:9px var(--gutter) 15px}
+ .mw-recognition-inner{max-width:292px;gap:17px;padding-inline:3px}
+ .mw-hanging-suspended{--drop:21px;--spread:21px}
+ .mw-hanging-glass{min-height:77px;padding:12px 4px 8px;gap:4px}
+ .mw-hanging-label{font-size:8px;letter-spacing:.02em}
+ .mw-hanging-glass h2{font-size:clamp(18px,5.2vw,23px);letter-spacing:0}
+ .mw-hanging-detail{font-size:9px;letter-spacing:0}
+ .mw-recognition+.mw-about{padding-top:23px}
+}
+.mw-recognition-motion{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;left:12px;top:8px;padding:0;border:0;background:var(--paper);color:var(--ink);z-index:5}
+.mw-recognition-motion:focus-visible{width:auto;height:auto;clip-path:none;padding:8px 12px;outline:2px solid var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .mw-hanging-suspended{animation:mw-award-breeze 6.8s ease-in-out infinite;animation-play-state:var(--mw-motion-play,paused)}
+ .mw-hanging-accolades .mw-hanging-suspended{animation-name:mw-accolade-breeze;animation-duration:8.2s;animation-delay:-2.1s}
+ .mw-recognition.is-paused .mw-hanging-suspended{animation-play-state:paused}
+ @keyframes mw-award-breeze{0%,100%{transform:rotate(-1.6deg)}20%{transform:rotate(2.9deg)}46%{transform:rotate(-2.4deg)}67%{transform:rotate(1.3deg)}84%{transform:rotate(-.65deg)}}
+ @keyframes mw-accolade-breeze{0%,100%{transform:rotate(1.2deg)}24%{transform:rotate(-2.5deg)}49%{transform:rotate(2.2deg)}71%{transform:rotate(-1deg)}87%{transform:rotate(.65deg)}}
+ @media(hover:hover) and (pointer:fine){.mw-hanging-award:hover .mw-hanging-glass::after{transform:translateX(25%)}}
+}
+@media(prefers-reduced-motion:reduce){.mw-recognition-motion{display:none}.mw-hanging-suspended{animation:none!important;transform:none}}

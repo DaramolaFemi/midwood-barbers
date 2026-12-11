@@ -10,6 +10,7 @@ const links=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services
 export function Header(){
  const menu=useRef<HTMLDialogElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
+ const pointerInput=useRef(false);
  const closeButton=useRef<HTMLButtonElement>(null);
  const timer=useRef<number|undefined>(undefined);
  const [phase,setPhase]=useState<'closed'|'open'|'closing'>('closed');
@@ -18,7 +19,10 @@ export function Header(){
   window.clearTimeout(timer.current);
   if(menu.current?.open)menu.current.close();
   setPhase('closed');
-  if(restoreFocus)trigger.current?.focus({preventScroll:true});
+  if(restoreFocus){
+   if(pointerInput.current)trigger.current?.blur();
+   else trigger.current?.focus({preventScroll:true});
+  }
  }
  function close(){
   if(!menu.current?.open||phase==='closing')return;
@@ -51,7 +55,7 @@ export function Header(){
   return()=>{mq.removeEventListener('change',resize);root.style.overflow=prevRoot;body.style.overflow=prevBody;body.style.position=prevPosition;body.style.top=prevTop;body.style.width=prevWidth;window.scrollTo({top:y,behavior:'instant'});};
  },[phase==='closed']);
  useEffect(()=>()=>window.clearTimeout(timer.current),[]);
- return <header className={"mw-header"+(pathname==='/'?' mw-header-over-hero':'')} id="page-top" tabIndex={-1}>
+ return <header className={"mw-header"+(pathname==='/'?' mw-header-over-hero':'')} id="page-top" tabIndex={-1} onPointerDownCapture={()=>{pointerInput.current=true;}} onKeyDownCapture={()=>{pointerInput.current=false;}}>
   <Link href="/" className="mw-wordmark" aria-label="Midwood Barbers home"><span className="mw-brand-name">MIDWOOD</span><span className="mw-brand-sub">BARBERS</span></Link>
   <nav className="mw-desktop-nav" aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={pathname===link.href?'page':undefined}>{link.label}</Link>)}</nav>
   <BookingButton href="/barbers" label="Book appointment" className="mw-header-book"/>
