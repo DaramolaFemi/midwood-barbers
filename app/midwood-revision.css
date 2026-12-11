@@ -131,3 +131,28 @@
 @media(prefers-reduced-motion:reduce){.mw-bounce *,.mw-desktop-nav a,.mw-desktop-nav a::after{animation:none!important;transition:none!important;transform:none!important}.mw-desktop-nav a:not(:hover):not(:focus-visible):not([aria-current=page])::after{visibility:hidden}}
 
 /* A complete loop must span at least the viewport; no empty track on wide screens. */
+
+/* Touch activation: release, jump and settle before the internal route changes. */
+@media(prefers-reduced-motion:no-preference){
+ .mw-bounce[data-mw-tap="playing"]{animation:mw-booking-tap-jump 340ms both}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-token{animation:mw-booking-tap-token 340ms both;transform:none}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-label{animation:mw-booking-tap-label 340ms both;transform:none}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-dots{animation:none;transform:none}
+ @keyframes mw-booking-tap-jump{
+  0%{translate:0 0;scale:1}
+  15%{translate:0 2px;scale:.97}
+  42%{translate:0 -10px;scale:1.035}
+  72%{translate:0 2px;scale:.99}
+  100%{translate:0 0;scale:1}
+ }
+ @keyframes mw-booking-tap-token{
+  0%,100%{transform:none}
+  40%{transform:translateX(-5px) rotate(-5deg)}
+  72%{transform:translateX(2px) rotate(2deg)}
+ }
+ @keyframes mw-booking-tap-label{
+  0%,100%{transform:none}
+  40%{transform:translateX(4px) rotate(1deg)}
+  72%{transform:translateX(-1px)}
+ }
+}
