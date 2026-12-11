@@ -1,28 +1,19 @@
-/* Cinematic optics: noticeable within the first few seconds, with stable foreground copy. */
-.mw-hero-optics{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.95}
-.mw-hero-light,.mw-hero-reflection{position:absolute;inset:-20%;pointer-events:none;display:block}
-.mw-hero-light{background:radial-gradient(ellipse at 65% 40%,rgba(250,221,179,.34) 0%,rgba(246,217,178,.15) 24%,transparent 56%);opacity:.65;transform:translate3d(-7%,-4%,0)}
-.mw-hero-reflection{background:radial-gradient(ellipse at 76% 65%,rgba(188,213,244,.25),rgba(198,220,245,.075) 27%,transparent 53%);opacity:.55}
+/* Cinematic photo movement and wordmark-only foil reflection. No light overlays on the photograph. */
 .mw-hero-revision .mw-hero-shadow{z-index:1}
 @media(prefers-reduced-motion:no-preference){
  .mw-hero-revision .mw-hero-media img{animation:mw-optical-breath 14s ease-in-out infinite alternate;animation-play-state:var(--mw-motion-play,paused)}
- .mw-hero-light{animation:mw-optical-light 8.5s ease-in-out infinite alternate;animation-play-state:var(--mw-motion-play,paused)}
- .mw-hero-reflection{animation:mw-optical-reflection 13s ease-in-out infinite alternate;animation-play-state:var(--mw-motion-play,paused)}
  @supports((background-clip:text) or (-webkit-background-clip:text)){
   .mw-hero-foil{display:inline-block;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(108deg,#f0ece2 0%,#f0ece2 41%,#b9cad9 47%,#fffaf0 50%,#fffaf0 52%,#f0ece2 59%,#f0ece2 100%);background-size:260% 100%;background-position:100% 50%;background-clip:text;-webkit-background-clip:text;animation:mw-foil-pass 12.7s cubic-bezier(.3,.05,.3,1) infinite;animation-play-state:var(--mw-motion-play,paused)}
  }
- html[data-mw-intro] .mw-hero-revision .mw-hero-media img,html[data-mw-intro] .mw-hero-optics span,html[data-mw-intro] .mw-hero-foil{animation-play-state:paused!important}
+ html[data-mw-intro] .mw-hero-revision .mw-hero-media img,html[data-mw-intro] .mw-hero-foil{animation-play-state:paused!important}
  @keyframes mw-optical-breath{0%{transform:scale(1.025) translate3d(0,0,0)}42%{transform:scale(1.095) translate3d(-1.1%,.6%,0)}100%{transform:scale(1.04) translate3d(.7%,-.5%,0)}}
- @keyframes mw-optical-light{0%{transform:translate3d(-9%,-6%,0);opacity:.3}38%{transform:translate3d(3%,2%,0);opacity:.95}72%{transform:translate3d(9%,7%,0);opacity:.74}100%{transform:translate3d(1%,9%,0);opacity:.43}}
- @keyframes mw-optical-reflection{0%{transform:translate3d(7%,4%,0);opacity:.27}48%{transform:translate3d(-6%,-8%,0);opacity:.83}100%{transform:translate3d(4%,-3%,0);opacity:.42}}
  @keyframes mw-foil-pass{0%,10%{background-position:100% 50%}36%,100%{background-position:0% 50%}}
 }
 @media(max-width:720px) and (prefers-reduced-motion:no-preference){
  .mw-hero-revision .mw-hero-media img{animation-name:mw-optical-breath-mobile}
- .mw-hero-light{background:radial-gradient(ellipse at 56% 58%,rgba(250,221,179,.39),rgba(246,217,178,.13) 28%,transparent 57%)}
  @keyframes mw-optical-breath-mobile{0%{transform:scale(1.02)}42%{transform:scale(1.075) translate3d(-.7%,.7%,0)}100%{transform:scale(1.035) translate3d(.5%,-.4%,0)}}
 }
-@media(prefers-reduced-motion:reduce){.mw-hero-optics{display:none}.mw-hero-foil{color:inherit;-webkit-text-fill-color:currentColor}}
+@media(prefers-reduced-motion:reduce){.mw-hero-foil{color:inherit;-webkit-text-fill-color:currentColor}}
 /* Footer information is organized as address, two link columns, and a shared contact rail. */
 .mw-signoff .mw-signoff-details{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(26px,8vw,120px);row-gap:22px;max-width:800px;margin:0 auto;padding-block:clamp(24px,4vw,44px)}
 .mw-signoff .mw-signoff-details .mw-signoff-address{grid-column:1/-1;align-items:center;text-align:center;gap:3px;padding-bottom:14px;border-bottom:1px solid #f0ece224}
