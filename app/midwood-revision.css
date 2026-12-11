@@ -98,12 +98,12 @@
  @keyframes mw-label-recoil{0%{transform:none}30%{transform:translate(7px,3px) rotate(2deg)}55%{transform:translate(2px,-2px) rotate(-1deg)}77%{transform:translate(5px,1px)}100%{transform:translateX(4px)}}
  @keyframes mw-dots-recoil{0%{transform:none}35%{transform:translateX(5px) scale(1.16,.9)}65%{transform:translateX(1px) scale(.95,1.07)}100%{transform:translateX(3px)}}
  @media(hover:hover) and (pointer:fine){
- .mw-bounce:hover .mw-bounce-token{animation:mw-token-recoil .62s both;transform:translateX(-4px) rotate(-2deg)}
- .mw-bounce:hover .mw-bounce-label{animation:mw-label-recoil .62s both;transform:translateX(4px)}
- .mw-bounce:hover .mw-bounce-dots{animation:mw-dots-recoil .62s both;transform:translateX(3px)}
+ .mw-bounce:hover .mw-bounce-token{animation:mw-token-recoil .95s cubic-bezier(.22,.65,.3,1) both;transform:translateX(-4px) rotate(-2deg)}
+ .mw-bounce:hover .mw-bounce-label{animation:mw-label-recoil .95s cubic-bezier(.22,.65,.3,1) both;transform:translateX(4px)}
+ .mw-bounce:hover .mw-bounce-dots{animation:mw-dots-recoil .95s cubic-bezier(.22,.65,.3,1) both;transform:translateX(3px)}
  }
- .mw-bounce:focus-visible .mw-bounce-token{animation:mw-token-recoil .62s both}
- .mw-bounce:focus-visible .mw-bounce-label{animation:mw-label-recoil .62s both}
+ .mw-bounce:focus-visible .mw-bounce-token{animation:mw-token-recoil .95s cubic-bezier(.22,.65,.3,1) both}
+ .mw-bounce:focus-visible .mw-bounce-label{animation:mw-label-recoil .95s cubic-bezier(.22,.65,.3,1) both}
 }
 .mw-bounce:active .mw-bounce-token,.mw-bounce:active .mw-bounce-label,.mw-bounce:active .mw-bounce-dots{animation:none;transition-duration:.12s}
 .mw-bounce:active .mw-bounce-token{transform:translateX(2px) scale(.93)}
@@ -134,10 +134,11 @@
 
 /* Touch activation: release, jump and settle before the internal route changes. */
 @media(prefers-reduced-motion:no-preference){
- .mw-bounce[data-mw-tap="playing"]{animation:mw-booking-tap-jump 340ms both}
- .mw-bounce[data-mw-tap="playing"] .mw-bounce-token{animation:mw-booking-tap-token 340ms both;transform:none}
- .mw-bounce[data-mw-tap="playing"] .mw-bounce-label{animation:mw-booking-tap-label 340ms both;transform:none}
- .mw-bounce[data-mw-tap="playing"] .mw-bounce-dots{animation:none;transform:none}
+ .mw-bounce[data-mw-tap="playing"]{animation:mw-booking-tap-jump 640ms cubic-bezier(.22,.7,.3,1) both}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-token{animation:mw-booking-tap-token 640ms cubic-bezier(.22,.7,.3,1) both;transform:none}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-label{animation:mw-booking-tap-label 640ms cubic-bezier(.22,.7,.3,1) both;transform:none}
+ .mw-bounce[data-mw-tap="playing"] .mw-bounce-dots{animation:mw-booking-tap-dots 640ms cubic-bezier(.22,.7,.3,1) both;transform:none}
+ @keyframes mw-booking-tap-dots{0%,100%{transform:none}20%{transform:translateY(2px) scale(.92)}45%{transform:translateY(-5px) scale(1.08)}78%{transform:translateY(1px)}}
  @keyframes mw-booking-tap-jump{
   0%{translate:0 0;scale:1}
   15%{translate:0 2px;scale:.97}

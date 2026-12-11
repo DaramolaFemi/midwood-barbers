@@ -1,8 +1,6 @@
 'use client';
 import {useEffect} from 'react';
 
-const letters=(word:string)=>word.split('').map((letter,index)=><span className="mw-intro-cell" key={index} style={{'--i':index} as React.CSSProperties}><span>{letter}</span></span>);
-
 export default function MidwoodIntro(){
  useEffect(()=>{
   const root=document.documentElement;
@@ -13,7 +11,7 @@ export default function MidwoodIntro(){
    if(disposed||leaving||!root.hasAttribute('data-mw-intro'))return;
    leaving=true;
    root.setAttribute('data-mw-intro','leaving');
-   exitTimer=window.setTimeout(()=>root.removeAttribute('data-mw-intro'),680);
+   exitTimer=window.setTimeout(()=>root.removeAttribute('data-mw-intro'),360);
   };
   const skip=(event:KeyboardEvent)=>{if(event.key==='Escape'||event.key==='Tab'){root.removeAttribute('data-mw-intro');leaving=true;}};
   const onPageHide=()=>root.removeAttribute('data-mw-intro');
@@ -22,21 +20,16 @@ export default function MidwoodIntro(){
   window.addEventListener('keydown',skip);
   window.addEventListener('pagehide',onPageHide);
   preference.addEventListener?.('change',onMotionChange);
-  const min=window.setTimeout(()=>{const hero=document.querySelector<HTMLImageElement>('.mw-hero-media img');const image=hero?.decode?hero.decode().catch(()=>{}):Promise.resolve();const fonts=document.fonts?.ready??Promise.resolve();Promise.allSettled([image,fonts]).then(()=>{if(!disposed)close();});},1550);
-  const max=window.setTimeout(close,2450);
+  const min=window.setTimeout(()=>{const hero=document.querySelector<HTMLImageElement>('.mw-hero-media img');const image=hero?.decode?hero.decode().catch(()=>{}):Promise.resolve();const fonts=document.fonts?.ready??Promise.resolve();Promise.allSettled([image,fonts]).then(()=>{if(!disposed)close();});},760);
+  const max=window.setTimeout(close,1350);
   return()=>{disposed=true;clearTimeout(min);clearTimeout(max);if(exitTimer!==undefined)clearTimeout(exitTimer);window.removeEventListener('keydown',skip);window.removeEventListener('pagehide',onPageHide);preference.removeEventListener?.('change',onMotionChange);};
  },[]);
  return <div className="mw-intro" aria-hidden="true">
-  <div className="mw-intro-shutter mw-intro-shutter-top"/>
-  <div className="mw-intro-shutter mw-intro-shutter-bottom"/>
   <div className="mw-intro-scene">
-   <div className="mw-intro-rule"><span/><span/><span/></div>
    <div className="mw-intro-wordmark">
-    <div className="mw-intro-word mw-intro-main">{letters('MIDWOOD')}</div>
-    <div className="mw-intro-word mw-intro-sub">{letters('BARBERS')}</div>
+    <span className="mw-intro-main">MI<span className="mw-intro-red">D</span>WOOD</span>
+    <span className="mw-intro-sub">BARBERS</span>
    </div>
-   <div className="mw-intro-strike"/>
-   <div className="mw-intro-baseline"><span>CHARLOTTE, NC</span><span>AWARD-WINNING BARBERSHOP</span></div>
   </div>
  </div>;
 }

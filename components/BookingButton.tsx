@@ -27,7 +27,7 @@ export default function BookingButton({href,label='Book an appointment',classNam
    setTapping(false);
    onClick?.();
    router.push(href);
-  },340);
+  },640);
  }
  return <Link href={href} onClick={activate} onPointerDown={event=>{touch.current=event.pointerType==='touch'||event.pointerType==='pen';}} onPointerCancel={()=>{touch.current=false;}} data-mw-tap={tapping?'playing':undefined} className={`mw-bounce ${className}`}>
   <span className="mw-bounce-token" aria-hidden="true"><span className="mw-bounce-dots">{Array.from({length:7},(_,i)=><i key={i}/>)}</span></span>
