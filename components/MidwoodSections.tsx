@@ -3,6 +3,8 @@ import {midwood,midwoodBarberNames} from '@/lib/midwood';
 
 const images='/images/midwood/editorial/';
 const bookLinks:Record<string,string>={
+ 'Andrew Claybrook':'https://booksy.com/en-us/499958_andrew-claybrook_barber-shop_26844_charlotte',
+ 'Jay (Get Faded By Jay)':'https://booksy.com/en-us/294694_getfaded-byjay_barber-shop_26844_charlotte',
  'Eric (Eazy)':'https://booksy.com/en-us/457167_eric-eazy-huynh_barber-shop_26844_charlotte',
  'Howard (Ho)':'https://booksy.com/en-us/1293449_ho-blendz-howard-midwood-barbers_barber-shop_26844_charlotte',
  'Jamal (JamalCuts)':'https://booksy.com/en-us/1569214_jamalscuts_barber-shop_26844_charlotte',
