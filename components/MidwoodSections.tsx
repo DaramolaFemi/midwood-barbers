@@ -14,7 +14,7 @@ export function AboutSection({standalone=false}:{standalone?:boolean}={}){
     </figure>
    </div>
    <div className="mw-about-copy">
-    <p className="mw-about-lede">Old-school grooming. A place to feel at home.</p>
+    <p className="mw-about-lede"><span>Old-school grooming.</span><span>A place to feel at home.</span></p>
     <p>At Midwood Barbers, traditional men’s grooming meets a relaxed neighborhood clubhouse. Serving Plaza Midwood and NoDa in Charlotte, NC, we welcome you to enjoy a game of pool or a complimentary beer for guests of legal drinking age. Kids are welcome, too.</p>
     {!standalone&&<Link href="/our-story" className="mw-text-link">Get to know us <span aria-hidden="true">+</span></Link>}
     {standalone&&<Link href="/barbers" className="mw-text-link">Meet our barbers <span aria-hidden="true">+</span></Link>}

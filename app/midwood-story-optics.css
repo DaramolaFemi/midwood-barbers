@@ -95,3 +95,21 @@
  .mw-story-close-actions{gap:9px}
 }
 @media(max-width:350px){.mw-story-opening h1{font-size:56px}.mw-story-edition h2{font-size:40px}}
+
+/* Compact contact columns, with address directly beneath Stay in touch. */
+.mw-signoff .mw-signoff-mast,.mw-signoff .mw-signoff-invite,.mw-signoff .mw-signoff-bottom{border:0}
+.mw-signoff .mw-signoff-details{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:720px;gap:20px clamp(20px,8vw,100px);padding-block:18px 10px;align-items:start}
+.mw-signoff .mw-signoff-details .mw-signoff-address{display:flex;align-items:flex-start;text-align:left;gap:2px;padding:0;margin-top:16px;border:0}
+.mw-signoff .mw-signoff-address address{display:block;font-size:12px;line-height:1.5}
+.mw-signoff .mw-signoff-address address span{display:block}
+.mw-signoff .mw-signoff-address>a{font-size:12px}
+.mw-signoff .mw-signoff-nav,.mw-signoff .mw-signoff-contact{justify-self:start;width:100%}
+.mw-signoff .mw-signoff-details .mw-signoff-icons{width:min(100%,210px);gap:12px;padding:0}
+.mw-signoff .mw-signoff-icons a{position:relative;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:0;background:none}
+.mw-signoff .mw-signoff-icons a::before{content:'';position:absolute;inset:8px;border:1px solid #f0ece24d;border-radius:50%;transition:background .25s}
+.mw-signoff .mw-signoff-icons a svg{position:relative;width:15px;height:15px}
+.mw-signoff .mw-signoff-icons a:hover{background:none;color:#152c48}
+.mw-signoff .mw-signoff-icons a:hover::before{background:var(--paper)}
+.mw-signoff .mw-signoff-bottom{grid-template-columns:minmax(0,1fr) auto;padding:5px 0 16px;gap:12px}
+.mw-signoff .mw-signoff-top{justify-self:end}
+@media(max-width:760px){.mw-signoff .mw-signoff-details{gap:12px 20px}.mw-signoff .mw-signoff-address address,.mw-signoff .mw-signoff-address>a{font-size:12px}.mw-signoff .mw-signoff-details .mw-signoff-address{margin-top:13px}.mw-signoff .mw-signoff-invite{padding-bottom:23px}}

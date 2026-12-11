@@ -27,7 +27,7 @@ export function ServicesSection({standalone=false}:{standalone?:boolean}={}){
     </div>
     <div className="mw-craft-stage">
      {serviceItems.map((item,i)=><div role="tabpanel" id={id+'-panel-'+i} aria-labelledby={id+'-tab-'+i} key={item.title} hidden={active!==i} className="mw-craft-panel" tabIndex={0}>
-      <figure className="mw-craft-image"><img src={item.image} alt={item.alt} width={900} height={600} loading="lazy" decoding="async" onError={event=>{if(event.currentTarget.getAttribute('src')!==item.fallback){event.currentTarget.src=item.fallback;event.currentTarget.alt='Inside Midwood Barbers in Charlotte';}}}/></figure>
+      <figure className="mw-craft-image"><div className="mw-craft-print"><img src={item.image} alt={item.alt} width={900} height={600} loading="lazy" decoding="async" onError={event=>{if(event.currentTarget.getAttribute('src')!==item.fallback){event.currentTarget.src=item.fallback;event.currentTarget.alt='Inside Midwood Barbers in Charlotte';}}}/><span className="mw-craft-print-grain" aria-hidden="true"/></div><figcaption><span className="mw-craft-print-brand">MIDWOOD<span> BARBERS</span></span><span>THE PLAZA · CHARLOTTE, NC</span></figcaption></figure>
       <div className="mw-craft-detail"><h3>{item.title}</h3><p>{item.description}</p></div>
      </div>)}
     </div>
@@ -38,6 +38,7 @@ export function ServicesSection({standalone=false}:{standalone?:boolean}={}){
  </section>;
 }
 const pageSize=4;
+const TURN_MS=1250;
 const pages=Array.from({length:Math.ceil(midwoodBarberNames.length/pageSize)},(_,i)=>midwoodBarberNames.slice(i*pageSize,(i+1)*pageSize));
 const roman=['I','II','III'];
 function Leaf({index,decorative=false}:{index:number;decorative?:boolean}){
@@ -57,8 +58,11 @@ export function BarbersSection({standalone=false}:{standalone?:boolean}={}){
  function turn(next:number){
   if(next<0||next>=pages.length||next===page||turning)return;
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   setTurning({index:next>page?page:next,direction:next>page?'next':'prev'});
-   timer.current=window.setTimeout(()=>setTurning(null),720);
+   const forward=next>page;
+   setTurning({index:forward?page:next,direction:forward?'next':'prev'});
+   if(forward)setPage(next);
+   timer.current=window.setTimeout(()=>{setPage(next);setTurning(null)},TURN_MS);
+   return;
   }
   setPage(next);
  }
@@ -72,9 +76,9 @@ export function BarbersSection({standalone=false}:{standalone?:boolean}={}){
       <figure className="mw-book-photograph"><img src="/images/midwood/editorial/craft.webp" alt="The barbers and clients inside Midwood Barbers" width={1170} height={844} loading="lazy" decoding="async"/></figure>
       <div className="mw-book-left-bottom"><strong>Behind<br/>the chair.</strong><span>11 BARBERS<br/>ONE SHOP.</span></div>
      </div>
-     <div className="mw-book-right" id={id+'-pages'}>
+     <div className="mw-book-right" id={id+'-pages'} data-turning={turning?turning.direction:undefined}>
       <Leaf index={page}/>
-      {turning&&<div className="mw-turning-leaf" data-direction={turning.direction} aria-hidden="true"><Leaf index={turning.index} decorative/></div>}
+      {turning&&<div className="mw-turning-leaf" data-direction={turning.direction} aria-hidden="true"><div className="mw-turn-face mw-turn-front"><Leaf index={turning.index} decorative/></div><div className="mw-turn-face mw-turn-back"><div className="mw-turn-imprint">MIDWOOD<br/><span>BARBERS</span></div></div></div>}
      </div>
     </div>
    </div>

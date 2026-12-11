@@ -60,3 +60,8 @@
  .mw-services-editorial .mw-craft-note{margin-bottom:12px}
 }
 @media(max-width:360px){.mw-about-editorial .mw-about-headline{font-size:46px}.mw-craft-list a{min-width:60px;padding-inline:8px}}
+
+/* Keep the two thoughts on separate lines, never strand the leading A. */
+.mw-about-editorial .mw-about-copy .mw-about-lede{max-width:none}
+.mw-about-editorial .mw-about-lede>span{display:block}
+@media(max-width:760px){.mw-about-editorial .mw-about-copy .mw-about-lede{font-size:clamp(22px,6.1vw,34px)}}
