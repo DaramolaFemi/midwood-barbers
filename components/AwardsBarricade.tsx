@@ -9,9 +9,9 @@ const signs=[
 
 function SignGroup({duplicate=false}:{duplicate?:boolean}){
  return <div className="mw-billboard-group" aria-hidden={duplicate||undefined}>
-  {signs.map(sign=><figure className="mw-billboard" key={sign.file}>
-   <img src={'/images/midwood/awards/'+sign.file+'.webp'} alt={duplicate?'':sign.alt} width={1152} height={864} decoding="async"/>
-  </figure>)}
+  {[0,1,2,3].flatMap(repeat=>signs.map(sign=><figure className={"mw-billboard mw-billboard-repeat-"+repeat} key={repeat+sign.file} aria-hidden={duplicate||repeat>0||undefined}>
+   <img src={'/images/midwood/awards/'+sign.file+'.webp'} alt={duplicate||repeat>0?'':sign.alt} width={1152} height={864} decoding="async"/>
+  </figure>))}
  </div>;
 }
 
