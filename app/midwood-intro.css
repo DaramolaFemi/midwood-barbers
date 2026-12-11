@@ -33,9 +33,9 @@ html[data-mw-intro="leaving"] .mw-intro-scene{opacity:0;transform:scale(.965)}
 @media(prefers-reduced-motion:reduce){html[data-mw-intro] .mw-intro{display:none}html[data-mw-intro="playing"]{overflow:visible}html[data-mw-intro="playing"] :is(.mw-hero-media,.mw-hero-composition .mw-title-line,.mw-hero-positioning,.mw-hero-actions){animation-play-state:running!important}}
 
 /* Physical low-profile trestles: continuous planked rails, bevelled edges and bolted sign faces. */
-.mw-trestle-section{padding:9px 0 22px;background:var(--paper)}
-.mw-trestle-section .mw-barricade-track{animation-duration:45s}
-.mw-trestle{position:relative;flex:0 0 max(clamp(280px,26vw,440px),16.67vw);width:max(clamp(280px,26vw,440px),16.67vw);height:clamp(104px,10.4vw,138px);color:var(--paper);isolation:isolate}
+.mw-trestle-section{padding:9px 0 9px;background:var(--paper)}
+.mw-trestle-section .mw-barricade-track{animation-duration:44s}
+.mw-trestle{position:relative;flex:0 0 max(285px,33.334vw);width:max(285px,33.334vw);height:clamp(104px,10.4vw,138px);color:var(--paper);isolation:isolate}
 .mw-trestle--paper{color:var(--blue)}
 .mw-trestle-object{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
 .mw-trestle-lettering{position:absolute;left:22.7%;right:22%;top:26%;bottom:23%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;color:inherit}
@@ -43,5 +43,10 @@ html[data-mw-intro="leaving"] .mw-intro-scene{opacity:0;transform:scale(.965)}
 .mw-trestle-lettering>strong{font:800 clamp(21px,2.55vw,36px)/.86 var(--display);letter-spacing:.015em;white-space:nowrap}
 .mw-trestle:nth-child(3n) .mw-trestle-lettering>strong{font-size:clamp(17px,1.98vw,28px);white-space:normal}
 .mw-trestle-lettering>small{font:600 clamp(9px,.9vw,12px)/1.1 'DM Sans',sans-serif}
-@media(max-width:720px){.mw-trestle-section{padding:6px 0 20px}.mw-trestle{width:285px;flex-basis:285px;height:104px}.mw-trestle-lettering>strong{font-size:23px}.mw-trestle:nth-child(3n) .mw-trestle-lettering>strong{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.mw-trestle:nth-child(n+4){display:none}}
+@media(max-width:720px){.mw-trestle-section{padding:6px 0 6px}.mw-trestle-section .mw-barricade-track{animation-duration:32s}.mw-trestle{width:285px;flex-basis:285px;height:104px}.mw-trestle-lettering>strong{font-size:23px}.mw-trestle:nth-child(3n) .mw-trestle-lettering>strong{font-size:19px}}
+
+
+/* Three original signs plus a silent duplicate set solely for the seamless wrap. No visible pause UI. */
+.mw-trestle-section .mw-barricade-window{cursor:pointer}
+.mw-trestle-section:not(.is-paused) .mw-barricade-window:focus-visible .mw-barricade-track{animation-play-state:var(--mw-motion-play,paused)}
+@media(prefers-reduced-motion:reduce){.mw-trestle-section .mw-barricade-window{cursor:default}}
