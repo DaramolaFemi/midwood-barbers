@@ -9,17 +9,16 @@ const signs=[
 
 function SignGroup({duplicate=false}:{duplicate?:boolean}){
  return <div className="mw-barricade-group" aria-hidden={duplicate||undefined}>
-  {signs.map(sign=><div className={'mw-barricade mw-barricade--'+sign.style} key={sign.title}>
-   <div className="mw-barricade-leg left" aria-hidden="true"/><div className="mw-barricade-leg right" aria-hidden="true"/>
-   <div className="mw-barricade-rail top" aria-hidden="true"/><div className="mw-barricade-rail bottom" aria-hidden="true"/>
-   <div className="mw-barricade-board"><span>{sign.sub}</span><strong>{sign.title}</strong><small>{sign.detail}</small></div>
+  {[...signs,...signs].map((sign,index)=><div className={'mw-trestle mw-trestle--'+sign.style} key={index} aria-hidden={duplicate||index>=3||undefined}>
+   <img className="mw-trestle-object" src={'/images/midwood/awards/barricade-'+sign.style+'.svg'} alt="" width={840} height={260} decoding="async"/>
+   <div className="mw-trestle-lettering"><span>{sign.sub}</span><strong>{sign.title}</strong><small>{sign.detail}</small></div>
   </div>)}
  </div>;
 }
 
 export default function AwardsBarricade(){
  const [paused,setPaused]=useState(false);
- return <section className={'mw-barricades'+(paused?' is-paused':'')} aria-label="Awards and recognition" data-mw-zone="">
+ return <section className={'mw-barricades mw-trestle-section'+(paused?' is-paused':'')} aria-label="Awards and recognition" data-mw-zone="">
   <div className="mw-barricade-window" tabIndex={0} aria-label="Award signs; scroll horizontally when paused">
    <div className="mw-barricade-track"><SignGroup/><SignGroup duplicate/></div>
   </div>
