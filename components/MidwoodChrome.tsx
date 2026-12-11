@@ -56,14 +56,14 @@ export function Header(){
  },[phase==='closed']);
  useEffect(()=>()=>window.clearTimeout(timer.current),[]);
  return <header className={"mw-header"+(pathname==='/'?' mw-header-over-hero':'')} id="page-top" tabIndex={-1} onPointerDownCapture={()=>{pointerInput.current=true;}} onKeyDownCapture={()=>{pointerInput.current=false;}}>
-  <Link href="/" className="mw-wordmark" aria-label="Midwood Barbers home"><span className="mw-brand-name">MIDWOOD</span><span className="mw-brand-sub">BARBERS</span></Link>
+  <Link href="/" className="mw-wordmark" aria-label="Midwood Barbers home"><span className="mw-brand-name">MI<span className="mw-brand-d-first">D</span>WOO<span className="mw-brand-d-last">D</span></span><span className="mw-brand-sub">BARBERS</span></Link>
   <nav className="mw-desktop-nav" aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={pathname===link.href?'page':undefined}>{link.label}</Link>)}</nav>
   <BookingButton href="/barbers" label="Book appointment" className="mw-header-book"/>
   <button ref={trigger} type="button" className="mw-menu-trigger" aria-haspopup="dialog" aria-controls="mw-navigation-panel" aria-expanded={phase!=='closed'} onClick={open}>Menu<span className="mw-menu-trigger-mark" aria-hidden="true"><i/><i/></span></button>
   <dialog ref={menu} id="mw-navigation-panel" className="mw-navigation-panel" aria-label="Mobile navigation" data-phase={phase} onCancel={e=>{e.preventDefault();close();}}>
    <div className="mw-nav-curtain">
     <div className="mw-nav-top">
-     <Link href="/" className="mw-nav-brand" onClick={close} aria-label="Midwood Barbers home"><span>MIDWOOD</span><small>BARBERS</small></Link>
+     <Link href="/" className="mw-nav-brand" onClick={close} aria-label="Midwood Barbers home"><span>MI<span className="mw-brand-d-first">D</span>WOO<span className="mw-brand-d-last">D</span></span><small>BARBERS</small></Link>
      <button type="button" ref={closeButton} className="mw-nav-close" onClick={close}>Close<span aria-hidden="true"><i/><i/></span></button>
     </div>
     <div className="mw-nav-main">

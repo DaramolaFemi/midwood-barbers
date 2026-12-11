@@ -15,26 +15,49 @@ const bookLinks:Record<string,string>={
  'Joe (JoeBad)':'https://booksy.com/en-us/106591_joe-bad-midwood-barbers_barber-shop_26844_charlotte',
  'Elijah':'https://booksy.com/en-us/1799020_elijah-at-midwood_barber-shop_26844_charlotte',
 };
-const services=[{name:'Haircuts',detail:'Classic cuts, fades and styles.'},{name:'Beard grooming',detail:'Trim, shape and clean up.'},{name:'Traditional shaves',detail:'Time-honored barbering.'}];
+// Content adapted from https://midwoodbarbers.com/about, /services and /photos.
+const services=[
+ {name:'Men’s haircuts',detail:'Classic cuts, fades, tapers and line-ups.'},
+ {name:'Beard trims',detail:'Beard grooming and shaping.'},
+ {name:'Traditional shaves',detail:'Hot towel and neck shaves.'}
+];
 export {default as AwardsSection} from './AwardsDisplay';
 export function AboutSection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
- return <section id="about" className={'mw-about mw-section'+(standalone?' mw-standalone':'')} data-mw-zone="">
-  <div className="mw-section-label"><span>THE SHOP</span><span>PLAZA MIDWOOD / NODA</span></div>
+ return <section id="about" className={'mw-about mw-section mw-about-editorial'+(standalone?' mw-standalone':'')} data-mw-zone="">
   <div className="mw-about-grid">
-   <figure className="mw-about-photo" data-mw-reveal="photo"><img src={images+'clubhouse.webp'} alt="Barbers working with clients inside Midwood Barbers" width={1170} height={655} loading="lazy" decoding="async"/><figcaption>INSIDE THE SHOP · CHARLOTTE</figcaption></figure>
-   <div className="mw-about-copy"><Heading data-mw-reveal="editorial">More than<br/><span className="mw-heading-accent">a haircut.</span></Heading><p>Old-school barbering meets the neighborhood clubhouse. Come for a fresh cut, stay for the conversation, a game of pool or a complimentary beer for guests of legal drinking age. Kids are welcome, too.</p>{!standalone&&<Link href="/our-story" className="mw-text-link">Get to know us <span aria-hidden="true">+</span></Link>}</div>
+   <div className="mw-about-copy">
+    <Heading data-mw-reveal="editorial">More than<br/><span className="mw-heading-accent">a haircut.</span></Heading>
+    <p>Midwood Barbers brings traditional gentlemen’s grooming to Charlotte, NC. Serving Plaza Midwood and NoDa, our barbershop combines old-school craftsmanship with the comfort of a neighborhood clubhouse.</p>
+    {standalone&&<p>Relax before or after your haircut with a game of pool and a complimentary beer for guests of legal drinking age. Children are welcome, too. Whether you’re here for a fresh cut or a break from the day, we’d love to see you.</p>}
+    {!standalone&&<Link href="/our-story" className="mw-text-link">Get to know us <span aria-hidden="true">+</span></Link>}
+   </div>
+   <div className="mw-about-art" data-mw-reveal="photo">
+    <div className="mw-about-art-backing" aria-hidden="true"/>
+    <figure className="mw-about-photo">
+     <img src={images+'clubhouse.webp'} alt="Barbers cutting hair inside Midwood Barbers in Charlotte, North Carolina" width={1170} height={655} loading="lazy" decoding="async"/>
+     <figcaption><span>Inside Midwood Barbers</span><span>Charlotte, NC</span></figcaption>
+    </figure>
+   </div>
   </div>
-  {standalone&&<div className="mw-story-extra"><figure data-mw-reveal="photo"><img src={images+'street.webp'} width={1017} height={1250} loading="lazy" alt="Skateboarder outside the Midwood Barbers storefront"/><figcaption>THE PLAZA · OUTSIDE THE SHOP</figcaption></figure><div><h2>Rooted in the neighborhood.</h2><p>Plaza Midwood and NoDa are at the heart of the shop’s identity. A welcoming room, an independent spirit and a team committed to their craft.</p><Link className="mw-text-link" href="/contact">Find the shop <span aria-hidden="true">+</span></Link></div></div>}
+  {standalone&&<div className="mw-story-extra"><figure data-mw-reveal="photo"><img src={images+'street.webp'} width={1017} height={1250} loading="lazy" decoding="async" alt="Skateboarder outside the Midwood Barbers storefront on The Plaza"/><figcaption>The Plaza · Outside the shop</figcaption></figure><div><h2>Rooted in the neighborhood.</h2><p>Our aim is to give the NoDa and Plaza Midwood community a comfortable place to enjoy traditional barber services, spend time with friends and unwind.</p><Link className="mw-text-link" href="/contact">Find the shop <span aria-hidden="true">+</span></Link></div></div>}
  </section>;
 }
 export function ServicesSection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
- return <section id="services" className={'mw-services mw-section'+(standalone?' mw-standalone':'')} data-mw-zone="">
-  <div className="mw-section-label"><span>THE CRAFT</span><span>TRADITIONAL BARBERING</span></div>
-  <div className="mw-service-grid">
-   <div className="mw-service-intro"><Heading data-mw-reveal="editorial">Haircuts.<br/><span className="mw-heading-accent">Beard &amp; shave.</span></Heading><p>From a fresh fade to a traditional shave, choose the service and the barber that suit you.</p><a className="mw-text-link" href={midwood.booking.directory}>View appointments <span aria-hidden="true">+</span></a></div>
-   <div className="mw-service-menu">{services.map(s=><div key={s.name} className="mw-service-row"><div><h3>{s.name}</h3><p>{s.detail}</p></div><a href={midwood.booking.directory} aria-label={'Find appointments for '+s.name}>Book <span aria-hidden="true">+</span></a></div>)}<p className="mw-service-note">Individual barbers set their services, prices and availability. Check their booking profiles for current details.</p></div>
+ return <section id="services" className={'mw-services mw-section mw-services-editorial'+(standalone?' mw-standalone':'')} data-mw-zone="">
+  <div className="mw-craft-layout">
+   <div className="mw-craft-intro">
+    <Heading data-mw-reveal="editorial">The craft<span>.</span></Heading>
+    <p>Specializing in quality men’s grooming, Midwood Barbers offers haircuts, beard trims and shaves in a friendly, relaxed Charlotte barbershop.</p>
+    <figure className="mw-craft-photo" data-mw-reveal="photo"><img src={images+'craft.webp'} alt="Men receiving haircuts from the Midwood Barbers team in Charlotte" width={1170} height={844} loading="lazy" decoding="async"/><figcaption>Behind the chair at Midwood</figcaption></figure>
+   </div>
+   <div className="mw-craft-menu">
+    <p className="mw-craft-menu-label">Traditional barber services</p>
+    <ul className="mw-craft-list">{services.map(s=><li key={s.name}><div><h3>{s.name}</h3><p>{s.detail}</p></div><Link href="/barbers" aria-label={'Choose a barber for '+s.name}>Book <span aria-hidden="true">+</span></Link></li>)}</ul>
+    <p className="mw-craft-note">Check your chosen barber’s booking profile for current services, pricing and availability.</p>
+    {standalone?<><p className="mw-craft-event">Enjoy a complimentary beer during your visit, or join us for one of our Cut Up Comedy nights.</p><BookingButton href="/barbers"/></>:<Link href="/services" className="mw-text-link mw-craft-all">Explore our services <span aria-hidden="true">+</span></Link>}
+   </div>
   </div>
  </section>;
 }
