@@ -4,6 +4,7 @@ import {scrollRestorationScript} from '@/lib/scroll-restoration';
 import './globals.css';
 import './motion.css';
 import './midwood.css';
+import './midwood-revision.css';
 import MotionController from '@/components/MotionController';
 
 export const metadata:Metadata={title:{default:'Midwood Barbers | Award-winning barbershop in Charlotte, NC',template:'%s | Midwood Barbers'},description:'Independent website concept for Midwood Barbers in Charlotte, North Carolina.',robots:{index:false,follow:false},openGraph:{title:'Midwood Barbers',description:'Award-winning barbering in Charlotte, North Carolina.',type:'website'}};
