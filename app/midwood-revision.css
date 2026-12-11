@@ -103,3 +103,10 @@
 }
 @media(max-width:360px){.mw-hero-composition{padding-inline:14px}.mw-hero-composition h1{font-size:17vw}.mw-hero-actions{gap:8px}.mw-hero-actions .mw-bounce-label{padding-inline:9px;font-size:11px}.mw-hero-recognition{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.mw-barricade-track{animation:none!important}.mw-barricade-window{overflow-x:auto}.mw-barricade-group[aria-hidden=true],.mw-barricade-toggle{display:none}.mw-bounce *{transition:none!important}}
+
+/* Keep the longest sign label legible, and isolate spring buttons from inherited link styles. */
+.mw-barricade--blue .mw-barricade-board strong{font-size:clamp(18px,2.15vw,32px);white-space:normal}
+.mw-footer .mw-footer-ticket .mw-bounce-label{font-size:14px;color:#fff}
+.mw-footer .mw-footer-ticket .mw-bounce-token{color:#182016}
+.mw-mobile-menu nav>a.mw-menu-book .mw-bounce-token{color:#182016}
+@media(max-width:720px){.mw-barricade--blue .mw-barricade-board strong{font-size:20px}}
