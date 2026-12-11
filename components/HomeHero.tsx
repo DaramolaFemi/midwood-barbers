@@ -1,28 +1,26 @@
-import {existsSync} from 'node:fs';
-import {join} from 'node:path';
+import Link from 'next/link';
 import {midwood} from '@/lib/midwood';
 
 export default function HomeHero(){
- const desktop='/images/midwood/hero/desktop.webp';
- const mobile='/images/midwood/hero/mobile.webp';
- const hasDesktop=existsSync(join(process.cwd(),'public',desktop.slice(1)));
- const hasMobile=existsSync(join(process.cwd(),'public',mobile.slice(1)));
- return (
-  <section className="mw-hero" aria-labelledby="mw-hero-title">
-   <div className="mw-hero-media" aria-hidden="true">
-    {hasDesktop || hasMobile ? <picture>
-      {hasMobile && <source media="(max-width: 720px)" srcSet={mobile}/>}
-      <img src={hasDesktop?desktop:mobile} alt="" width={hasDesktop?1536:864} height={hasDesktop?864:1536} fetchPriority="high" decoding="async"/>
-    </picture> : <div className="mw-hero-fallback"/>}
+ return <section className="mw-hero" aria-labelledby="mw-hero-title">
+  <div className="mw-mast">
+   <div className="mw-mast-meta"><span>THE PLAZA / CHARLOTTE, NC</span><span className="mw-mast-edition"><i/> INDEPENDENT BARBERING</span></div>
+   <h1 id="mw-hero-title"><span>MIDWOOD</span><span>BARBERS<span className="mw-title-period">.</span></span></h1>
+  </div>
+  <div className="mw-hero-frame">
+   <div className="mw-hero-media"><picture><source media="(max-width: 720px)" srcSet="/images/midwood/hero/mobile.webp"/><img src="/images/midwood/hero/desktop.webp" alt="" width={1536} height={864} fetchPriority="high" decoding="async"/></picture></div>
+   <div className="mw-hero-shadow"/>
+   <div className="mw-hero-award">
+    <span className="mw-award-kicker"><i/> CHARLOTTE’S BEST</span>
+    <p>Award-winning<br/>barbershop.</p>
+    <div className="mw-award-foot"><span>THE CHARLOTTE<br/>OBSERVER</span><strong>2026</strong></div>
    </div>
-   <div className="mw-hero-shade" aria-hidden="true"/>
-   <div className="mw-hero-content">
-    <div className="mw-hero-overline"><span className="mw-award-mark" aria-hidden="true"/>Charlotte’s Best · 2026 winner</div>
-    <h1 id="mw-hero-title"><span>AWARD-</span><span>WINNING</span><span>BARBERSHOP.</span></h1>
-    <p className="mw-hero-location">Midwood Barbers <span aria-hidden="true">/</span> Charlotte, NC</p>
-    <a className="mw-cta mw-hero-cta" href={midwood.booking.url}>Book your chair</a>
-   </div>
-   <div className="mw-hero-index" aria-hidden="true"><span>2915 THE PLAZA</span><span>CHARLOTTE, NC</span></div>
-  </section>
- );
+   <div className="mw-hero-corner" aria-hidden="true"><span>THE ART OF</span><span>THE EVERYDAY.</span></div>
+   <div className="mw-frame-edge" aria-hidden="true"/>
+  </div>
+  <div className="mw-hero-ticket">
+   <div className="mw-ticket-copy"><span className="mw-kicker">2915 THE PLAZA</span><p>Good cuts. Good company.</p></div>
+   <Link href="/barbers" className="mw-ticket-action"><span>Find your barber</span><span className="mw-ticket-small">BOOK A CHAIR</span><span className="mw-ticket-mark" aria-hidden="true">+</span></Link>
+  </div>
+ </section>;
 }
