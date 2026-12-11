@@ -1,6 +1,4 @@
 import Link from 'next/link';
-import BookingButton from './BookingButton';
-import {midwood} from '@/lib/midwood';
 
 const images='/images/midwood/editorial/';
 export {default as AwardsSection} from './AwardsDisplay';
@@ -26,19 +24,4 @@ export function AboutSection({standalone=false}:{standalone?:boolean}={}){
  </section>;
 }
 export {ServicesSection,BarbersSection} from './MidwoodInteractiveSections';
-export function GallerySection({standalone=false}:{standalone?:boolean}={}){
- const Heading=standalone?'h1':'h2';
- return <section id="gallery" className={'mw-gallery mw-section'+(standalone?' mw-standalone':'')} data-mw-zone="">
-  <div className="mw-section-label"><span>THE NEIGHBORHOOD</span><span>CHARLOTTE / NC</span></div>
-  <Heading data-mw-reveal="editorial">Inside <span className="mw-heading-accent">Midwood.</span></Heading>
-  <div className="mw-gallery-grid"><figure className="mw-gallery-street" data-mw-reveal="photo"><img src={images+'street.webp'} width={1017} height={1250} loading="lazy" alt="Skater outside Midwood Barbers with its red and blue striped awning"/><figcaption>OUT FRONT</figcaption></figure><div className="mw-gallery-aside"><div className="mw-gallery-quote"><span>FROM THE STREET<br/>TO THE SEAT.</span><div aria-hidden="true" className="mw-gallery-stripe"/></div><figure data-mw-reveal="photo"><img src={images+'clubhouse.webp'} width={1170} height={655} loading="lazy" alt="Barbers and their clients inside the shop"/><figcaption>ON THE FLOOR</figcaption></figure></div></div>
-  <div className="mw-gallery-end"><a href={midwood.instagram} className="mw-text-link">More on Instagram <span aria-hidden="true">+</span></a>{!standalone&&<Link href="/gallery" className="mw-text-link">See the gallery <span aria-hidden="true">+</span></Link>}</div>
- </section>;
-}
-export function VisitSection({standalone=false}:{standalone?:boolean}={}){
- const Heading=standalone?'h1':'h2';
- return <section id="visit" className={'mw-visit mw-section'+(standalone?' mw-standalone':'')} data-mw-zone="">
-  <div className="mw-section-label"><span>COME FIND US</span><span>28205 / CHARLOTTE</span></div>
-  <div className="mw-visit-grid"><div><Heading data-mw-reveal="editorial">2915<br/><span className="mw-heading-accent">The Plaza.</span></Heading></div><div className="mw-visit-card"><address>{midwood.location.address.map(line=><span key={line}>{line}</span>)}</address><a href={midwood.location.telephoneHref}>{midwood.location.phone}</a><p>Book ahead, or call to check same-day availability.</p><a href="https://www.google.com/maps/search/?api=1&query=Midwood+Barbers+2915+The+Plaza+Charlotte+NC" className="mw-text-link">Get directions <span aria-hidden="true">+</span></a><BookingButton href="/barbers" label="Book an appointment"/></div></div>
- </section>;
-}
+export {GallerySection,VisitSection} from './MidwoodExperience';

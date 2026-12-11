@@ -78,15 +78,4 @@ export function Header(){
  </header>;
 }
 
-export function Footer(){
- return <footer className="mw-footer" aria-label="Midwood Barbers footer" data-mw-zone="">
-  <div className="mw-footer-top"><span className="mw-kicker">THE PLAZA · CHARLOTTE, NC</span><a href="#page-top" className="mw-back-top">Back to top <span aria-hidden="true">↑</span></a></div>
-  <div className="mw-footer-art" data-mw-reveal="footer-brand"><div className="mw-footer-type" aria-hidden="true">SEE YOU<span>IN THE CHAIR.</span></div><div className="mw-pole" aria-hidden="true"><div/><div/><div/></div><BookingButton href="/barbers" label="Book an appointment" className="mw-footer-ticket"/></div>
-  <div className="mw-footer-details">
-   <div><p className="mw-kicker">THE ADDRESS</p><address>{midwood.location.address.map(line=><span key={line}>{line}</span>)}</address><a href={midwood.location.telephoneHref}>{midwood.location.phone}</a></div>
-   <nav aria-label="Footer navigation"><p className="mw-kicker">EXPLORE</p>{links.map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>
-   <div><p className="mw-kicker">STAY IN TOUCH</p><a href={midwood.instagram}>Instagram</a><Link href="/faq">Booking questions</Link><a href={midwood.booking.directory}>Booking directory</a></div>
-  </div>
-  <div className="mw-footer-bottom"><span>MIDWOOD BARBERS</span><span>Independent website concept</span></div>
- </footer>;
-}
+export {default as Footer} from './MidwoodFooter';

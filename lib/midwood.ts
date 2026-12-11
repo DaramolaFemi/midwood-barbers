@@ -18,6 +18,8 @@ export const midwood = {
     directory: 'https://linktr.ee/midwoodbarbers',
     note: 'Book ahead. Call for same-day availability.',
   },
+  // Public business listings corroborate this email; confirm with the shop before launch.
+  email: 'midwoodbarbers@gmail.com',
   instagram: 'https://www.instagram.com/midwoodbarbers/',
   experience: {
     poolTable: true,
