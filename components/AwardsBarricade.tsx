@@ -2,15 +2,14 @@
 import {useState} from 'react';
 
 const signs=[
- {title:'GOLD WINNER',sub:'Charlotte’s Best',detail:'2024 · 2025 · 2026',style:'gold'},
- {title:'FIRST PLACE',sub:'Best in the Nest',detail:'Five years',style:'red'},
+ {title:'GOLD WINNER',sub:'Charlotte’s Best',detail:'2024 · 2025 · 2026',style:'blue'},
+ {title:'FIRST PLACE',sub:'Best in the Nest',detail:'Five years',style:'paper'},
  {title:'LOCAL RECOGNITION',sub:'Midwood Barbers',detail:'Charlotte, NC',style:'blue'},
 ] as const;
 
 function SignGroup({duplicate=false}:{duplicate?:boolean}){
  return <div className="mw-barricade-group" aria-hidden={duplicate||undefined}>
   {signs.map(sign=><div className={'mw-barricade mw-barricade--'+sign.style} key={sign.title}>
-   <div className="mw-barricade-lamps" aria-hidden="true"><i/><i/><i/></div>
    <div className="mw-barricade-leg left" aria-hidden="true"/><div className="mw-barricade-leg right" aria-hidden="true"/>
    <div className="mw-barricade-rail top" aria-hidden="true"/><div className="mw-barricade-rail bottom" aria-hidden="true"/>
    <div className="mw-barricade-board"><span>{sign.sub}</span><strong>{sign.title}</strong><small>{sign.detail}</small></div>

@@ -15,7 +15,7 @@ export function Header(){
  return <header className="mw-header" id="page-top" tabIndex={-1}>
   <Link href="/" className="mw-wordmark" aria-label="Midwood Barbers home" onClick={close}><span className="mw-brand-name">MIDWOOD</span><span className="mw-brand-sub">BARBERS</span></Link>
   <nav className="mw-desktop-nav" aria-label="Main navigation">{links.map(link=><Link key={link.href} href={link.href} aria-current={pathname===link.href?'page':undefined}>{link.label}</Link>)}</nav>
-  <BookingButton href="/barbers" label="Book now" className="mw-header-book"/>
+  <BookingButton href="/barbers" label="Book appointment" className="mw-header-book"/>
   <details className="mw-mobile-menu" ref={menu} onKeyDown={e=>{if(e.key==='Escape'){close();menu.current?.querySelector('summary')?.focus();}}}>
    <summary><span className="mw-menu-closed">Menu</span><span className="mw-menu-open">Close</span><span className="mw-menu-icon" aria-hidden="true"/></summary>
    <nav aria-label="Mobile navigation">{links.map(link=><Link key={link.href} href={link.href} onClick={close} aria-current={pathname===link.href?'page':undefined}>{link.label}<span aria-hidden="true">+</span></Link>)}<BookingButton href="/barbers" label="Book an appointment" className="mw-menu-book" onClick={close}/></nav>
