@@ -8,6 +8,7 @@ import './midwood-revision.css';
 import MidwoodIntro from '@/components/MidwoodIntro';
 import {introBootScript} from '@/lib/intro-boot';
 import './midwood-intro.css';
+import './midwood-billboards.css';
 import MotionController from '@/components/MotionController';
 
 export const metadata:Metadata={title:{default:'Midwood Barbers | Award-winning barbershop in Charlotte, NC',template:'%s | Midwood Barbers'},description:'Independent website concept for Midwood Barbers in Charlotte, North Carolina.',robots:{index:false,follow:false},openGraph:{title:'Midwood Barbers',description:'Award-winning barbering in Charlotte, North Carolina.',type:'website'}};

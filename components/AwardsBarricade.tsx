@@ -2,25 +2,24 @@
 import {useState} from 'react';
 
 const signs=[
- {title:'GOLD WINNER',sub:'Charlotte’s Best',detail:'2024 · 2025 · 2026',style:'blue'},
- {title:'FIRST PLACE',sub:'Best in the Nest',detail:'Five years',style:'paper'},
- {title:'LOCAL RECOGNITION',sub:'Midwood Barbers',detail:'Charlotte, NC',style:'blue'},
+ {file:'gold-winner',alt:'Gold Winner. Charlotte’s Best, 2024, 2025 and 2026.'},
+ {file:'first-place',alt:'First Place. Best in the Nest, five years.'},
+ {file:'local-recognition',alt:'Local recognition. Midwood Barbers, Charlotte, NC.'},
 ] as const;
 
 function SignGroup({duplicate=false}:{duplicate?:boolean}){
- return <div className="mw-barricade-group" aria-hidden={duplicate||undefined}>
-  {signs.map((sign,index)=><div className={'mw-trestle mw-trestle--'+sign.style} key={index} aria-hidden={duplicate||undefined}>
-   <img className="mw-trestle-object" src={'/images/midwood/awards/barricade-'+sign.style+'.svg'} alt="" width={840} height={260} decoding="async"/>
-   <div className="mw-trestle-lettering"><span>{sign.sub}</span><strong>{sign.title}</strong><small>{sign.detail}</small></div>
-  </div>)}
+ return <div className="mw-billboard-group" aria-hidden={duplicate||undefined}>
+  {signs.map(sign=><figure className="mw-billboard" key={sign.file}>
+   <img src={'/images/midwood/awards/'+sign.file+'.webp'} alt={duplicate?'':sign.alt} width={1152} height={864} decoding="async"/>
+  </figure>)}
  </div>;
 }
 
 export default function AwardsBarricade(){
  const [paused,setPaused]=useState(false);
- return <section className={'mw-barricades mw-trestle-section'+(paused?' is-paused':'')} aria-label="Awards and recognition" data-mw-zone="">
-  <div className="mw-barricade-window" tabIndex={0} role="region" aria-label={paused?"Award signs paused; tap or press Space to resume":"Award signs; tap or press Space to pause"} onClick={()=>setPaused(v=>!v)} onKeyDown={event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();setPaused(v=>!v);}}}>
-   <div className="mw-barricade-track"><SignGroup/><SignGroup duplicate/></div>
+ return <section className={'mw-highway'+(paused?' is-paused':'')} aria-label="Awards and recognition" data-mw-zone="">
+  <div className="mw-highway-window" tabIndex={0} role="region" aria-label={paused?'Award billboards paused; tap or press Space to resume':'Award billboards; tap or press Space to pause'} onClick={()=>setPaused(v=>!v)} onKeyDown={event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();setPaused(v=>!v);}}}>
+   <div className="mw-highway-track"><SignGroup/><SignGroup duplicate/></div>
   </div>
  </section>;
 }

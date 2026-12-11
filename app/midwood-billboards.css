@@ -1,0 +1,12 @@
+/* Highway awards: three supplied photorealistic billboard renders, no card chrome. */
+.mw-highway{--billboard-width:max(300px,33.334vw);position:relative;overflow:hidden;background:var(--paper);padding:clamp(12px,2vw,30px) 0 0;isolation:isolate}
+.mw-highway-window{overflow:hidden;outline-offset:-3px;cursor:pointer}
+.mw-highway-track{display:flex;width:max-content;animation:mw-highway-pass 54s linear infinite;animation-play-state:var(--mw-motion-play,paused);will-change:transform}
+.mw-billboard-group{display:flex;flex:none;align-items:flex-end}
+.mw-billboard{flex:none;width:var(--billboard-width);margin:0;padding:0 clamp(9px,1.4vw,22px);perspective:1200px}
+.mw-billboard img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;filter:drop-shadow(0 4px 3px #171c2012);transform-origin:50% 100%}
+.mw-highway.is-paused .mw-highway-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){.mw-highway-window:hover .mw-highway-track{animation-play-state:paused}}
+@keyframes mw-highway-pass{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:720px){.mw-highway{--billboard-width:82vw;padding-top:12px}.mw-highway-track{animation-duration:43s}.mw-billboard{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.mw-highway-window{overflow-x:auto;cursor:default}.mw-highway-track{animation:none!important;will-change:auto}.mw-billboard-group[aria-hidden=true]{display:none}}
