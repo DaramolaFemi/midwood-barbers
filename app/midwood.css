@@ -29,14 +29,14 @@
 .mw-frame-edge{border:1px solid #f0ece249;inset:9px;width:auto;height:auto;pointer-events:none}
 .mw-hero-award{position:absolute;z-index:2;left:clamp(18px,3vw,48px);bottom:clamp(24px,3.4vw,55px);width:clamp(210px,24vw,340px);background:var(--paper);color:var(--ink);padding:15px 18px 12px;box-shadow:5px 5px 0 #171a1a90;border-top:4px solid var(--blue);transform:rotate(-2deg)}
 .mw-award-kicker{font-size:10px;font-weight:700;letter-spacing:.1em;display:flex;align-items:center;gap:7px}
-.mw-hero-award p{font:italic 400 clamp(26px,3vw,48px)/.98 var(--serif);letter-spacing:-.045em;margin:12px 0}
+.mw-hero-award p{font:normal 600 clamp(26px,3vw,48px)/.98 var(--display);letter-spacing:-.015em;margin:12px 0}
 .mw-award-foot{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--rule);padding-top:7px;font:700 9px/1.1 'DM Sans',sans-serif;letter-spacing:.06em}
 .mw-award-foot strong{font:700 28px/.85 var(--display);color:var(--red)}
 .mw-hero-corner{position:absolute;top:23px;right:24px;color:var(--paper);display:grid;text-align:right;font-size:9px;font-weight:700;letter-spacing:.16em;text-shadow:0 1px 8px #000}
 .mw-hero-ticket{display:grid;grid-template-columns:1fr minmax(250px,34%);align-items:stretch;border:1px solid var(--ink);border-top:0}
 .mw-ticket-copy{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px}
 .mw-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0}
-.mw-ticket-copy p{font:italic 400 clamp(16px,2vw,28px)/1 var(--serif);margin:0}
+.mw-ticket-copy p{font:normal 600 clamp(16px,2vw,28px)/1 var(--display);margin:0}
 .mw-ticket-action{position:relative;display:grid;gap:4px;background:var(--blue);color:var(--paper);border-left:1px solid var(--ink);padding:12px 54px 12px 18px;transition:background .25s}
 .mw-ticket-action>span:first-child{font:700 clamp(22px,2.6vw,37px)/.9 var(--display);text-transform:uppercase}
 .mw-ticket-action:hover{background:var(--red)}
@@ -54,7 +54,7 @@
 .mw-section{padding:clamp(38px,6vw,90px) var(--gutter);scroll-margin-top:20px}
 .mw-section-label{border-bottom:1px solid currentColor;padding-bottom:12px;margin-bottom:clamp(24px,4vw,48px)}
 .mw-section :is(h1,h2){font:800 clamp(64px,8.5vw,140px)/.82 var(--display);letter-spacing:-.028em;text-transform:uppercase;margin:0}
-.mw-section :is(h1,h2) em{font:italic 400 .76em/.95 var(--serif);text-transform:none;letter-spacing:-.055em}
+.mw-section :is(h1,h2) em{font:normal 600 .76em/1 var(--display);text-transform:none;letter-spacing:-.01em}
 .mw-section p:not(.mw-kicker){font-size:clamp(15px,1.45vw,21px);line-height:1.6;max-width:44ch}
 .mw-section figure{margin:0;min-width:0}
 .mw-section figure img{width:100%;height:auto;display:block;object-fit:cover}

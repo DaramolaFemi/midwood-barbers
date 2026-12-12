@@ -60,7 +60,7 @@
 .mw-signoff-icons a:hover{background:var(--paper);color:#152c48}
 .mw-signoff-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px 26px;border-top:1px solid #f0ece23b;padding:15px 0 20px;color:#c5cdd3;font-size:11px}
 .mw-signoff-credit{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:11px}
-.mw-signoff-credit strong{font:italic 700 20px/1 Georgia,serif;letter-spacing:-.06em;position:relative;color:var(--paper);padding:0 2px}
+.mw-signoff-credit strong{font:normal 700 20px/1 'DM Sans',Arial,sans-serif;letter-spacing:-.06em;position:relative;color:var(--paper);padding:0 2px}
 .mw-signoff-credit strong::after,.mw-signoff-credit strong::before{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--accent);transform:scaleX(0) rotate(-5deg);transform-origin:left;transition:transform .65s cubic-bezier(.22,.7,.25,1)}
 .mw-signoff-credit strong::before{left:24%;bottom:-6px;background:#d35c60;transition-delay:.1s}
 .mw-signoff-credit:hover strong::after,.mw-signoff-credit:hover strong::before,.mw-signoff-credit:focus-visible strong::after,.mw-signoff-credit:focus-visible strong::before{transform:scaleX(1) rotate(-5deg)}
