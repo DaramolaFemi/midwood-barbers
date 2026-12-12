@@ -3,4 +3,5 @@ type Portrait={src:string;width:number;height:number;position:string};
 export const barberPortraits:Record<string,Portrait>={
  'Luan':{src:'/images/midwood/barbers/luan.webp',width:960,height:1075,position:'50% 38%'},
  'Howard (Ho)':{src:'/images/midwood/barbers/howard.webp',width:863,height:1100,position:'50% 35%'},
+ 'Joe (JoeBad)':{src:'/images/midwood/barbers/joe.webp',width:720,height:1100,position:'50% 34%'},
 };
