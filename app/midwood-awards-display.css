@@ -1,33 +1,32 @@
 /* Solid commemorative plaques with a recessed enamel face and beveled metal frame. */
-.mw-recognition{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 32% 0%,#30465a 0,transparent 64%),#161f29;color:var(--paper);padding:clamp(20px,2.9vw,38px) var(--gutter)}
-.mw-recognition-inner{width:100%;max-width:650px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.4vw,46px)}
+.mw-recognition{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 32% 0%,#30465a 0,transparent 64%),#161f29;color:var(--paper);padding:clamp(10px,1.35vw,18px) var(--gutter)}
+.mw-recognition-inner{width:100%;max-width:590px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.4vw,46px)}
 .mw-award-plaque{min-width:0;position:relative;--metal-light:#ead5a5;--metal-mid:#aa8248;--metal-dark:#614522;--face-top:#24384d;--face-bottom:#101e30;--engraving:#eed7a5;--engraving-muted:#e6d9bc;--sweep-delay:0s}
-.mw-award-bronze{--metal-light:#e0bba1;--metal-mid:#a7795e;--metal-dark:#53392d;--face-top:#433532;--face-bottom:#241e20;--engraving:#f0cdb1;--engraving-muted:#e8d6c7;--sweep-delay:.45s}
-.mw-award-metal{position:relative;isolation:isolate;border-radius:5px;padding:clamp(5px,.72vw,9px);background:linear-gradient(135deg,var(--metal-light),var(--metal-mid) 22%,var(--metal-dark) 48%,var(--metal-light) 76%,var(--metal-mid) 100%);border:1px solid var(--metal-mid);box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 1px #0007,0 3px 0 var(--metal-dark),0 9px 16px #0006;overflow:hidden}
-.mw-award-metal::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(110deg,transparent 35%,#fff0 43%,#ffedc52b 49%,#fff0 55%,transparent 63%);transform:translateX(-125%);opacity:0}
-.mw-award-face{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,.7vw,9px);min-height:clamp(112px,11vw,152px);padding:12px 5px;text-align:center;border:1px solid var(--metal-dark);border-radius:2px;background:linear-gradient(150deg,#ffffff0a,transparent 45%),linear-gradient(160deg,var(--face-top),var(--face-bottom));box-shadow:inset 0 2px 5px #0009,inset 0 -1px 1px #fff2}
+.mw-award-bronze{--metal-light:#e0bba1;--metal-mid:#a7795e;--metal-dark:#53392d;--face-top:#433532;--face-bottom:#241e20;--engraving:#f0cdb1;--engraving-muted:#e8d6c7;--sweep-delay:.8s}
+.mw-award-metal{position:relative;isolation:isolate;height:100%;display:flex;flex-direction:column;border-radius:5px;padding:clamp(4px,.55vw,7px);background-image:linear-gradient(115deg,transparent 43%,#fff7df65 49%,transparent 56%),linear-gradient(135deg,var(--metal-light),var(--metal-mid) 22%,var(--metal-dark) 48%,var(--metal-light) 76%,var(--metal-mid) 100%);background-size:260% 100%,100% 100%;background-position:100% 50%,0 0;background-repeat:no-repeat;border:1px solid var(--metal-mid);box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 1px #0007,0 3px 0 var(--metal-dark),0 9px 16px #0006;overflow:hidden}
+.mw-award-face{position:relative;isolation:isolate;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.4vw,5px);min-height:clamp(84px,7.3vw,104px);padding:7px 5px;text-align:center;border:1px solid var(--metal-dark);border-radius:2px;background:linear-gradient(150deg,#ffffff0a,transparent 45%),linear-gradient(160deg,var(--face-top),var(--face-bottom));box-shadow:inset 0 2px 5px #0009,inset 0 -1px 1px #fff2}
 .mw-award-face::before{content:'';position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--metal-mid) 55%,transparent);pointer-events:none;z-index:-1}
-.mw-award-rule{display:flex;gap:3px;align-items:center;height:8px;margin-bottom:1px;transform:skewX(-20deg)}
-.mw-award-rule i{display:block;width:7px;height:7px;background:var(--metal-mid);box-shadow:inset 0 1px 0 #fff5}
+.mw-award-rule{display:flex;gap:3px;align-items:center;height:5px;margin-bottom:0;transform:skewX(-20deg)}
+.mw-award-rule i{display:block;width:6px;height:5px;background:var(--metal-mid);box-shadow:inset 0 1px 0 #fff5}
 .mw-award-rule i:nth-child(2){background:var(--metal-light)}
 .mw-award-label{font:600 clamp(10px,1.05vw,13px)/1.15 'DM Sans',sans-serif;letter-spacing:.045em;color:var(--engraving-muted);text-transform:uppercase}
-.mw-site .mw-award-face h2{font:700 clamp(24px,2.85vw,38px)/.99 var(--display);letter-spacing:.015em;margin:0;color:var(--engraving);text-shadow:0 1px 0 #000a}
+.mw-site .mw-award-face h2{font:700 clamp(23px,2.55vw,33px)/.99 var(--display);letter-spacing:.015em;margin:0;color:var(--engraving);text-shadow:0 1px 0 #000a}
 .mw-award-detail{font:600 clamp(10px,1.1vw,13px)/1.2 'DM Sans',sans-serif;letter-spacing:.035em;color:var(--engraving-muted)}
 .mw-recognition+.mw-about{padding-top:clamp(23px,2.7vw,37px)}
 @media(max-width:720px){
- .mw-recognition{padding:19px var(--gutter) 22px}
- .mw-recognition-inner{max-width:390px;gap:12px}
- .mw-award-metal{padding:5px}
- .mw-award-face{min-height:108px;padding:10px 4px;gap:5px}
+ .mw-recognition{padding:10px var(--gutter) 13px}
+ .mw-recognition-inner{max-width:370px;gap:10px}
+ .mw-award-metal{padding:4px}
+ .mw-award-face{min-height:78px;padding:6px 3px;gap:3px}
  .mw-award-label{font-size:clamp(8px,2.45vw,11px);letter-spacing:.025em}
- .mw-site .mw-award-face h2{font-size:clamp(19px,5.8vw,28px);letter-spacing:0}
+ .mw-site .mw-award-face h2{font-size:clamp(18px,5.4vw,25px);letter-spacing:0}
  .mw-award-detail{font-size:clamp(9px,2.65vw,12px);letter-spacing:0}
- .mw-award-rule i{width:5px;height:6px}
+ .mw-award-rule i{width:5px;height:4px}
  .mw-recognition+.mw-about{padding-top:23px}
 }
 @media(prefers-reduced-motion:no-preference){
- .mw-recognition[data-mw-live] .mw-award-metal::after{animation:mw-plaque-light 2.15s ease-out var(--sweep-delay) both}
- @keyframes mw-plaque-light{0%{transform:translateX(-125%);opacity:0}18%{opacity:1}83%{opacity:1}100%{transform:translateX(125%);opacity:0}}
+ .mw-award-metal{animation:mw-plaque-light 9s ease-in-out var(--sweep-delay) infinite;animation-play-state:var(--mw-motion-play,paused)}
+ @keyframes mw-plaque-light{0%,8%{background-position:100% 50%,0 0}32%,100%{background-position:0% 50%,0 0}}
  @media(hover:hover) and (pointer:fine){
   .mw-award-metal{transition:transform .4s cubic-bezier(.2,.75,.25,1),box-shadow .4s}
   .mw-award-plaque:hover .mw-award-metal{transform:translateY(-2px);box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 1px #0007,0 3px 0 var(--metal-dark),0 13px 20px #0007}
