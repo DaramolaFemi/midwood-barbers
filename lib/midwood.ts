@@ -33,5 +33,5 @@ export const midwood = {
 export const midwoodBarberNames = [
   'Joey The Barber', 'Luan', 'Andrew Claybrook', 'Chann Som',
   'Eric (Eazy)', 'Howard (Ho)', 'Jay (Get Faded By Jay)', 'Jamal (JamalCuts)',
-  'José (Brazil)', 'Elijah', 'Joe (JoeBad)',
+  'Joe (JoeBad)', 'José (Brazil)', 'Elijah',
 ] as const;
