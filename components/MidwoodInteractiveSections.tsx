@@ -52,7 +52,7 @@ function IdentityCard({name,id}:{name:string;id:string}){
    <figure className="mw-registry-portrait">
     {portrait?<img key={portrait.src} src={portrait.src} alt={name+' at Midwood Barbers'} width={portrait.width} height={portrait.height} style={{objectPosition:portrait.position}} loading="eager" decoding="async"/>:<div className="mw-registry-monogram" aria-hidden="true"><span>{initials}</span><small>MIDWOOD / NC</small></div>}
    </figure>
-   <div className="mw-registry-card-details"><span className="mw-registry-role">Barber / Charlotte, NC</span><h3>{name}</h3><a className="mw-registry-book" href={bookLinks[name]||midwood.booking.directory} aria-label={'Book with '+name}>Book now <span aria-hidden="true">+</span></a></div>
+   <div className="mw-registry-card-details"><span className="mw-registry-role">{portrait?.role||'Barber / Charlotte, NC'}</span><h3>{name}</h3><a className="mw-registry-book" href={bookLinks[name]||midwood.booking.directory} aria-label={'Book with '+name}>Book now <span aria-hidden="true">+</span></a></div>
   </div>
   <div className="mw-registry-card-foot"><span>THE PLAZA</span><span>BARBER REGISTRY</span></div>
  </div>;
