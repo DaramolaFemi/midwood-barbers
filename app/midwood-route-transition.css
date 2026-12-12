@@ -1,19 +1,21 @@
-/* One diagonal page reveal. The old page stays still beneath the incoming page. */
-.mw-route-curtain{position:fixed;inset:0;z-index:9999;background:#193d65;display:none;pointer-events:none}
-html[data-mw-route=cover] .mw-route-curtain,html[data-mw-route=covered] .mw-route-curtain,html[data-mw-route=reveal] .mw-route-curtain{display:block;pointer-events:auto}
-html[data-mw-route=cover] .mw-route-curtain{animation:mw-route-diagonal-in 290ms cubic-bezier(.55,.05,.3,1) both}
-html[data-mw-route=covered] .mw-route-curtain{clip-path:polygon(-100% 0,100% 0,100% 200%,-100% 0)}
-html[data-mw-route=reveal] .mw-route-curtain{animation:mw-route-diagonal-out 470ms cubic-bezier(.22,.7,.25,1) both}
-@keyframes mw-route-diagonal-in{from{clip-path:polygon(100% 0,100% 0,100% 0,100% 0)}to{clip-path:polygon(-100% 0,100% 0,100% 200%,-100% 0)}}
-@keyframes mw-route-diagonal-out{from{clip-path:polygon(0 0,200% 0,0 200%,0 100%)}to{clip-path:polygon(0 100%,0 100%,0 100%,0 100%)}}
-/* Native snapshot transition, with no default crossfade or root scale. */
-html[data-mw-route=native]::view-transition-group(root){animation:none}
-html[data-mw-route=native]::view-transition-image-pair(root){isolation:isolate}
-html[data-mw-route=native]::view-transition-old(root){animation:none;mix-blend-mode:normal;z-index:1}
-html[data-mw-route=native]::view-transition-new(root){mix-blend-mode:normal;z-index:2;animation:mw-route-diagonal-in 760ms cubic-bezier(.65,.05,.22,1) both}
+/* A deterministic diagonal wipe: full viewport cover, route commit, then diagonal reveal.
+   No browser View Transition API dependency and no native crossfade. */
+.mw-route-curtain{position:fixed;inset:0;z-index:2147483000;background:#193d65;visibility:hidden;pointer-events:none;clip-path:polygon(0 0,0 0,0 0,0 0);-webkit-clip-path:polygon(0 0,0 0,0 0,0 0)}
+html[data-mw-route=cover] .mw-route-curtain,html[data-mw-route=covered] .mw-route-curtain,html[data-mw-route=reveal] .mw-route-curtain{visibility:visible;pointer-events:auto}
+html[data-mw-route=cover] .mw-route-curtain{animation:mw-route-cover 360ms cubic-bezier(.65,.05,.3,1) both}
+html[data-mw-route=covered] .mw-route-curtain{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);-webkit-clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+html[data-mw-route=reveal] .mw-route-curtain{animation:mw-route-reveal 820ms cubic-bezier(.45,.05,.2,1) both}
+@keyframes mw-route-cover{
+ from{clip-path:polygon(0 -100%,100% -200%,100% -100%,0 0)}
+ to{clip-path:polygon(0 -100%,100% -200%,100% 100%,0 200%)}
+}
+@keyframes mw-route-reveal{
+ from{clip-path:polygon(0 0,100% -100%,100% 100%,0 100%)}
+ to{clip-path:polygon(0 200%,100% 100%,100% 100%,0 200%)}
+}
 html[data-mw-route]{scroll-behavior:auto!important}
 html[data-mw-route] :is([data-mw-reveal],.mw-hero-media,.mw-hero-composition .mw-title-line,.mw-hero-positioning,.mw-hero-actions){animation:none!important;opacity:1}
 html[data-mw-navigated] :is(.mw-hero-media,.mw-hero-composition .mw-title-line,.mw-hero-positioning,.mw-hero-actions){animation:none!important;opacity:1}
 [data-mw-route-static]{animation:none!important}
 html[data-mw-route] :is(.mw-hero-foil,.mw-hero-media img){animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.mw-route-curtain{display:none!important}html::view-transition-old(root),html::view-transition-new(root){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.mw-route-curtain{display:none!important}}

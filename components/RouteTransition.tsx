@@ -2,108 +2,87 @@
 import {useEffect,useLayoutEffect,useRef} from 'react';
 import {usePathname,useRouter} from 'next/navigation';
 
-type NativeTransition={finished:Promise<void>;ready:Promise<void>;updateCallbackDone:Promise<void>;skipTransition:()=>void};
-type TransitionDocument=Document&{startViewTransition?:(callback:()=>Promise<void>)=>NativeTransition};
-type Pending={href:string;pathname:string;resolve:()=>void};
-
-const settleFrame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
-const delay=(ms:number)=>new Promise<void>(resolve=>window.setTimeout(resolve,ms));
+const frame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+type Pending={pathname:string;resolve:()=>void};
 
 export default function RouteTransition(){
  const router=useRouter(),pathname=usePathname();
- const current=useRef(pathname),pending=useRef<Pending|null>(null),busy=useRef(false);
+ const routerRef=useRef(router),current=useRef(pathname),pending=useRef<Pending|null>(null);
+ const curtain=useRef<HTMLDivElement>(null);
+ useLayoutEffect(()=>{routerRef.current=router;},[router]);
  useLayoutEffect(()=>{
   current.current=pathname;
-  const job=pending.current;
-  if(job&&pathname===job.pathname){pending.current=null;job.resolve();}
+  if(pending.current?.pathname===pathname){const job=pending.current;pending.current=null;job.resolve();}
  },[pathname]);
  useEffect(()=>{
   const root=document.documentElement;
-  let disposed=false;
-  let native:NativeTransition|undefined;
-  const clean=()=>{root.removeAttribute('data-mw-route');busy.current=false;pending.current=null;};
-  async function navigate(href:string){
-   const url=new URL(href,window.location.href);
-   if(url.origin!==location.origin||url.pathname===current.current)return false;
-   if(busy.current)return true;
-   busy.current=true;
-   root.setAttribute('data-mw-navigated','');
-   window.dispatchEvent(new Event('mw:route-start'));
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    router.push(href);clean();return true;
-   }
-   root.setAttribute('data-mw-route','preparing');
-   let pushed=false;
-   const update=async()=>{
-    if(disposed||pushed)return;
-    pushed=true;
-    const commit=new Promise<void>(resolve=>{pending.current={href,pathname:url.pathname,resolve};});
-    router.push(href,{scroll:true});
-    await Promise.race([commit,delay(2800)]);
-    if(disposed)return;
-    // Capture the destination only after its committed DOM and scroll have settled.
-    await settleFrame();
-    if(current.current===url.pathname&&!url.hash)window.scrollTo({top:0,left:0,behavior:'instant'});
-    await settleFrame();
-   };
-   try{
-    const doc=document as TransitionDocument;
-    if(typeof doc.startViewTransition==='function'){
-     root.setAttribute('data-mw-route','native');
-     native=doc.startViewTransition(update);
-     native.ready.catch(()=>{});
-     native.updateCallbackDone.catch(()=>{});
-     await native.finished.catch(()=>{});
-     if(!pushed&&!disposed)await update();
-    }else{
-     // Older browsers: a short diagonal brand-colored curtain covers and uncovers the route.
-     root.setAttribute('data-mw-route','cover');
-     await delay(290);
-     if(disposed)return;
-     root.setAttribute('data-mw-route','covered');
-     await update();
-     if(disposed)return;
-     root.setAttribute('data-mw-route','reveal');
-     await delay(470);
-    }
-   }catch{
-    if(!disposed&&!pushed)router.push(href);
-   }finally{
-    if(!disposed)clean();
-    native=undefined;
-   }
-   return true;
+  let serial=0,busy=false,disposed=false;
+  let cancelPhase:(()=>void)|undefined;
+  const reset=()=>{
+   serial++;cancelPhase?.();cancelPhase=undefined;
+   pending.current?.resolve();pending.current=null;busy=false;
+   root.removeAttribute('data-mw-route');
+  };
+  const valid=(token:number)=>!disposed&&token===serial;
+  function phase(name:'cover'|'reveal',ms:number){
+   return new Promise<void>(resolve=>{
+    const el=curtain.current;
+    let timer:number|undefined;
+    const finish=()=>{el?.removeEventListener('animationend',end);window.clearTimeout(timer);cancelPhase=undefined;resolve();};
+    const end=(e:AnimationEvent)=>{if(e.target===el&&e.animationName==='mw-route-'+name)finish();};
+    cancelPhase=finish;el?.addEventListener('animationend',end);
+    root.setAttribute('data-mw-route',name);
+    timer=window.setTimeout(finish,ms+100);
+   });
   }
   function eligible(href:string){
+   try{const url=new URL(href,location.href);return url.origin===location.origin&&url.pathname!==current.current&&/^https?:$/.test(url.protocol);}
+   catch{return false;}
+  }
+  async function navigate(href:string){
+   if(!eligible(href)||busy)return;
+   const url=new URL(href,location.href),token=++serial;
+   busy=true;root.setAttribute('data-mw-navigated','');
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if(reduced){window.dispatchEvent(new Event('mw:route-start'));routerRef.current.push(href);busy=false;return;}
+   root.setAttribute('data-mw-route','prepare');
+   window.dispatchEvent(new Event('mw:route-start'));
    try{
-    const url=new URL(href,location.href);
-    return url.origin===location.origin&&url.pathname!==current.current&&/^https?:$/.test(url.protocol);
-   }catch{return false;}
+    await frame();await frame();
+    if(!valid(token))return;
+    await phase('cover',360);
+    if(!valid(token))return;
+    root.setAttribute('data-mw-route','covered');
+    await frame();
+    if(!valid(token))return;
+    let timeout:number|undefined;
+    const committed=new Promise<void>(resolve=>{pending.current={pathname:url.pathname,resolve};});
+    routerRef.current.push(href,{scroll:true});
+    await Promise.race([committed,new Promise<void>(resolve=>{timeout=window.setTimeout(resolve,5000);})]);
+    window.clearTimeout(timeout);
+    if(!valid(token))return;
+    if(current.current===url.pathname&&!url.hash)window.scrollTo({top:0,left:0,behavior:'instant'});
+    await frame();await frame();
+    if(!valid(token))return;
+    await phase('reveal',820);
+   }finally{if(valid(token))reset();}
   }
   function click(event:MouseEvent){
    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    const anchor=event.target instanceof Element?event.target.closest<HTMLAnchorElement>('a[href]'):null;
    if(!anchor||anchor.classList.contains('mw-bounce')||anchor.hasAttribute('download')||(anchor.target&&anchor.target!=='_self')||!eligible(anchor.href))return;
-   event.preventDefault();
-   // Do not let the underlying Next Link or the menu closing animation navigate a second time.
-   event.stopPropagation();
-   void navigate(anchor.getAttribute('href')||anchor.href);
+   event.preventDefault();event.stopPropagation();void navigate(anchor.getAttribute('href')||anchor.href);
   }
   function requested(event:Event){
    const e=event as CustomEvent<string>;
    if(typeof e.detail!=='string'||!eligible(e.detail))return;
    e.preventDefault();void navigate(e.detail);
   }
-  function pop(){native?.skipTransition();pending.current?.resolve();clean();}
   document.addEventListener('click',click,true);
   window.addEventListener('mw:navigate',requested);
-  window.addEventListener('popstate',pop);
-  return()=>{
-   disposed=true;native?.skipTransition();pending.current?.resolve();clean();
-   document.removeEventListener('click',click,true);
-   window.removeEventListener('mw:navigate',requested);
-   window.removeEventListener('popstate',pop);
-  };
- },[router]);
- return <div className="mw-route-curtain" aria-hidden="true"/>;
+  window.addEventListener('popstate',reset);
+  window.addEventListener('pagehide',reset);
+  return()=>{disposed=true;reset();document.removeEventListener('click',click,true);window.removeEventListener('mw:navigate',requested);window.removeEventListener('popstate',reset);window.removeEventListener('pagehide',reset);};
+ },[]);
+ return <div ref={curtain} className="mw-route-curtain" aria-hidden="true"/>;
 }
