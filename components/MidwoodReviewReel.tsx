@@ -24,7 +24,7 @@ export default function MidwoodReviewReel(){
      <a href={shopBooksy} className="mw-reel-rating"><span>Booksy <small>SHOP LISTING</small></span><strong>5.0<span>/5</span></strong><span className="mw-reel-stars" aria-hidden="true">★★★★★</span><small>2,300+ reviews</small></a>
      <p className="mw-reel-rating-note">Published ratings · View sources for current totals.</p>
     </div>
-    <div className="mw-reel-player" aria-label="Selected customer reviews" aria-roledescription="carousel">{if(e.pointerType==='mouse')setHover(true)}} onPointerLeave={()=>setHover(false)} onFocusCapture={()=>setFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setFocused(false)}}>
+    <div className="mw-reel-player" aria-label="Selected customer reviews" aria-roledescription="carousel">
      <div className="mw-reel-metal" key={cursor} data-direction={direction}><span><Sprocket/> MIDWOOD / 35MM</span><span>FRAME {frameNo(active)} / {String(total).padStart(2,'0')} <Sprocket/></span></div>
      <div className="mw-reel-film" onPointerDown={start} onPointerUp={end} onPointerCancel={()=>{drag.current=null}}>
       <div className="mw-reel-perfs" aria-hidden="true"><span key={cursor} data-direction={direction}/></div>
