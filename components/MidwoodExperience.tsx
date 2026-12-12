@@ -28,13 +28,20 @@ const gallery=[
 ];
 export function GallerySection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
- const [active,setActive]=useState(2);
+ const [position,setPosition]=useState(2);
  const [failed,setFailed]=useState<number[]>([]);
  const drag=useRef<{id:number;x:number;y:number}|null>(null);
  const ignoreClick=useRef(false);
  const count=gallery.length;
- function step(n:number){setActive(current=>(current+n+count)%count);}
- function offset(index:number){return (index-active+count+Math.floor(count/2))%count-Math.floor(count/2)}
+ // Keep a continuous cursor so ordinary card movement and circular wrap are distinct.
+ const active=((position%count)+count)%count;
+ function relativeOffset(index:number,cursor:number){
+  const center=((cursor%count)+count)%count,half=Math.floor(count/2);
+  return ((index-center+half+count)%count)-half;
+ }
+ function step(n:number){setPosition(current=>current+n);}
+ function select(index:number){setPosition(current=>current+relativeOffset(index,current));}
+ function offset(index:number){return relativeOffset(index,position);}
  function down(event:PointerEvent<HTMLDivElement>){if(event.button!==0)return;drag.current={id:event.pointerId,x:event.clientX,y:event.clientY};ignoreClick.current=false}
  function up(event:PointerEvent<HTMLDivElement>){
   if(drag.current?.id!==event.pointerId)return;
@@ -51,10 +58,11 @@ export function GallerySection({standalone=false}:{standalone?:boolean}={}){
    <div className="mw-arc-stage">
     {gallery.map((item,index)=>{
      const pos=offset(index),distance=Math.abs(pos),isActive=index===active;
-     // Only mount the nearby arc. A distant card wrapping from +9 to -9
-     // must never interpolate across the stage underneath the visible photos.
-     if(distance>4)return null;
-     return <button type="button" className="mw-arc-print" data-arc-distance={distance} key={index} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={isActive} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}setActive(index)}}>
+     // Only the card crossing the circular seam gets a new DOM identity.
+     // Its offscreen reposition is instantaneous; all other cards keep the
+     // original perspective, dimensions and 820ms transform transition.
+     const cycle=(position+pos-index)/count;
+     return <button type="button" className="mw-arc-print" key={index+':'+cycle} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={isActive} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}select(index)}}>
       <img src={failed.includes(index)?item.fallback:item.src} alt={failed.includes(index)?'Midwood Barbers shop photograph':item.alt} loading="lazy" decoding="async" draggable={false} onError={()=>setFailed(current=>current.includes(index)?current:[...current,index])}/>
       <span className="mw-arc-print-edge" aria-hidden="true"/>
      </button>

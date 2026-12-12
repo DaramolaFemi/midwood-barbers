@@ -112,13 +112,3 @@
 }
 @media(max-width:350px){.mw-signoff-title{font-size:48px}.mw-signoff .mw-signoff-book{width:94%}.mw-signoff .mw-signoff-book .mw-bounce-label{font-size:13px}.mw-signoff-icons a{width:40px;height:44px}.mw-plaza-information{padding-inline:14px}}
 @media(prefers-reduced-motion:reduce){.mw-arc-print,.mw-signoff-credit strong::after,.mw-signoff-credit strong::before{transition:none}.mw-signoff-credit strong::after{transform:scaleX(1)}}
-
-/* Keep the circular index wrap offstage, including Safari's 3D compositing.
-   The stage still owns perspective; the outer scene is the clipping boundary. */
-.mw-arc-scene{clip-path:inset(0);-webkit-clip-path:inset(0)}
-.mw-arc-print[data-arc-distance="4"]{visibility:hidden;pointer-events:none;transition:none}
-@media(max-width:760px){
- .mw-arc-print[data-arc-distance="3"],.mw-arc-print[data-arc-distance="4"]{visibility:hidden;pointer-events:none;transition:none}
- /* Reserve two title lines so the controls and next section don't jump. */
- .mw-arc-caption strong{min-height:2.2em;display:grid;align-content:center}
-}
