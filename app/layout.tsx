@@ -20,6 +20,7 @@ import './midwood-route-transition.css';
 import './midwood-careers.css';
 import './midwood-service-guide.css';
 import './midwood-review-reel.css';
+import './midwood-section-transitions.css';
 
 export const metadata:Metadata={title:{default:'Midwood Barbers | Award-winning barbershop in Charlotte, NC',template:'%s | Midwood Barbers'},description:'Traditional men’s haircuts, beard trims and shaves at Midwood Barbers in Charlotte, NC. Serving Plaza Midwood and NoDa. Book an appointment.',robots:{index:false,follow:false},openGraph:{title:'Midwood Barbers',description:'Award-winning barbering in Charlotte, North Carolina.',type:'website'}};
 

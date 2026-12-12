@@ -1,0 +1,30 @@
+/* Homepage-only editorial section transitions. Exact section colours meet
+   inside a shallow, noninteractive band; no section is clipped or translated. */
+.mw-home .mw-section-seam{
+ --seam-about:#eee6d7;--seam-craft:#f9f6ef;--seam-barbers:#e8e0d1;
+ --seam-reviews:#963a34;--seam-gallery:#f8f5ee;--seam-visit:#e8dfd0;
+ position:relative;display:block;isolation:isolate;overflow:hidden;pointer-events:none;
+ width:100%;height:clamp(30px,4vw,58px);background:var(--seam-from);
+}
+.mw-home .mw-section-seam[data-from=about]{--seam-from:var(--seam-about)}
+.mw-home .mw-section-seam[data-from=craft]{--seam-from:var(--seam-craft)}
+.mw-home .mw-section-seam[data-from=barbers]{--seam-from:var(--seam-barbers)}
+.mw-home .mw-section-seam[data-from=reviews]{--seam-from:var(--seam-reviews)}
+.mw-home .mw-section-seam[data-from=gallery]{--seam-from:var(--seam-gallery)}
+.mw-home .mw-section-seam[data-to=craft]{--seam-to:var(--seam-craft)}
+.mw-home .mw-section-seam[data-to=barbers]{--seam-to:var(--seam-barbers)}
+.mw-home .mw-section-seam[data-to=reviews]{--seam-to:var(--seam-reviews)}
+.mw-home .mw-section-seam[data-to=gallery]{--seam-to:var(--seam-gallery)}
+.mw-home .mw-section-seam[data-to=visit]{--seam-to:var(--seam-visit)}
+.mw-home .mw-section-seam svg{display:block;position:absolute;inset:0;width:100%;height:calc(100% + 1px);max-width:none;overflow:hidden}
+.mw-home .mw-section-seam path{fill:var(--seam-to);stroke:none}
+.mw-home .mw-section-seam[data-mw-seam=tilt]{height:clamp(24px,3.4vw,48px)}
+/* The seam replaces part of the decorative breathing room at these
+   boundaries, not content. Keep the overall page compact. */
+.mw-site .mw-home :is(.mw-about-editorial,.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery):has(+.mw-section-seam){padding-bottom:clamp(22px,3vw,42px)}
+@media(max-width:720px){
+ .mw-home .mw-section-seam{height:23px}
+ .mw-home .mw-section-seam[data-mw-seam=tilt]{height:18px}
+ .mw-site .mw-home :is(.mw-about-editorial,.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery):has(+.mw-section-seam){padding-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.mw-home .mw-section-seam svg{animation:none!important;transition:none!important}}
