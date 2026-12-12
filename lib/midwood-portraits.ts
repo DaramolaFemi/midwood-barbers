@@ -6,4 +6,5 @@ export const barberPortraits:Record<string,Portrait>={
  'Howard (Ho)':{src:'/images/midwood/barbers/howard.webp',width:863,height:1100,position:'50% 35%'},
  'Joe (JoeBad)':{src:'/images/midwood/barbers/joe.webp',width:720,height:1100,position:'50% 34%'},
  'Joey The Barber':{src:'/images/midwood/barbers/joey.webp',width:960,height:794,position:'50% 28%',role:'Owner / Master Barber'},
+ 'José (Brazil)':{src:'/images/midwood/barbers/jose.webp',width:960,height:938,position:'36% 35%'},
 };
