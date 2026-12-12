@@ -77,7 +77,7 @@ export function Header(){
     </div>
     <div className="mw-nav-main">
      <nav className="mw-nav-links" aria-label="Mobile pages">
-      {links.map((link,i)=><Link key={link.href} href={link.href} onClick={close} aria-current={pathname===link.href?'page':undefined} style={{'--nav-i':i} as React.CSSProperties}><span className="mw-nav-link-mask"><span>{link.label}</span></span><span className="mw-nav-link-indicator" aria-hidden="true"/></Link>)}
+      {links.map((link,i)=><Link key={link.href} href={link.href} onClick={close} aria-current={pathname===link.href?'page':undefined} style={{'--nav-i':i} as React.CSSProperties}><span className="mw-nav-link-mask"><span>{link.label}</span></span></Link>)}
      </nav>
      
     </div>

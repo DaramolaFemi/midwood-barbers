@@ -37,11 +37,8 @@
 .mw-nav-links>a:first-child{border-top:1px solid #f0ece229}
 .mw-nav-link-mask{display:block;overflow:hidden;padding:.06em 0;font:500 clamp(26px,7.2vw,36px)/1.1 'DM Sans',sans-serif;letter-spacing:-.035em;text-transform:none}
 .mw-nav-link-mask>span{display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
-.mw-nav-link-indicator{width:7px;height:7px;border-radius:50%;border:1px solid #e7ebec80;flex:none;transition:background .22s,transform .22s}
 .mw-nav-links>a[aria-current=page]{color:var(--accent)}
-.mw-nav-links>a[aria-current=page] .mw-nav-link-indicator{background:var(--accent);border-color:var(--accent)}
 .mw-nav-links>a:active .mw-nav-link-mask>span{transform:translateX(5px)}
-.mw-nav-links>a:active .mw-nav-link-indicator{transform:scale(1.3);background:var(--accent)}
 .mw-nav-bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;padding-top:20px;border-top:1px solid #f0ece238;flex:none}
 .mw-nav-bottom .mw-bounce{--button-bg:var(--paper);--button-text:var(--ink)}
 .mw-nav-location{display:grid;gap:6px;text-align:right;font-size:11px;color:#cbd8e1}
@@ -86,3 +83,22 @@
 /* Accommodate the seventh destination without changing the menu reveal. */
 @media(min-width:901px) and (max-width:1150px){.mw-header .mw-desktop-nav{gap:14px;font-size:12px}.mw-header{gap:14px}}
 @media(max-width:900px){.mw-nav-main{padding-block:clamp(10px,2.5vh,25px)}.mw-nav-links>a{padding-block:clamp(7px,1.1vh,13px);min-height:44px}}
+
+/* Wordmark interaction follows the red, cream and blue barber-pole palette.
+   The stripe is absolutely positioned so neither logo nor header shifts. */
+.mw-site :is(.mw-wordmark,.mw-nav-brand){position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.mw-site :is(.mw-wordmark,.mw-nav-brand)::after{content:'';position:absolute;bottom:-7px;left:0;right:0;height:3px;pointer-events:none;background:repeating-linear-gradient(125deg,#b83238 0 7px,#f0ece2 7px 12px,#367ab5 12px 19px,#f0ece2 19px 24px);transform:scaleX(0);transform-origin:left center;transition:transform .42s cubic-bezier(.2,.75,.25,1)}
+.mw-site :is(.mw-wordmark,.mw-nav-brand) :is(.mw-brand-d-first,.mw-brand-d-last){display:inline-block;transition:transform .34s cubic-bezier(.2,.75,.25,1),color .34s}
+.mw-site :is(.mw-wordmark,.mw-nav-brand):is(:active,:focus-visible)::after{transform:scaleX(1)}
+.mw-site :is(.mw-wordmark,.mw-nav-brand):is(:active,:focus-visible) .mw-brand-d-first{transform:translateY(-2px);color:#367ab5}
+.mw-site :is(.mw-wordmark,.mw-nav-brand):is(:active,:focus-visible) .mw-brand-d-last{transform:translateY(-2px);color:#e75c60}
+@media(hover:hover) and (pointer:fine){
+ .mw-site :is(.mw-wordmark,.mw-nav-brand):hover::after{transform:scaleX(1)}
+ .mw-site :is(.mw-wordmark,.mw-nav-brand):hover .mw-brand-d-first{transform:translateY(-2px);color:#367ab5}
+ .mw-site :is(.mw-wordmark,.mw-nav-brand):hover .mw-brand-d-last{transform:translateY(-2px);color:#e75c60}
+}
+@media(prefers-reduced-motion:reduce){
+ .mw-site :is(.mw-wordmark,.mw-nav-brand)::after,.mw-site :is(.mw-wordmark,.mw-nav-brand) :is(.mw-brand-d-first,.mw-brand-d-last){transition:none;transform:none}
+ .mw-site :is(.mw-wordmark,.mw-nav-brand)::after{opacity:0}
+ .mw-site :is(.mw-wordmark,.mw-nav-brand):is(:hover,:active,:focus-visible)::after{opacity:1}
+}
