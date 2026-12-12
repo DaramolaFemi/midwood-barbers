@@ -2,7 +2,7 @@ import Link from 'next/link';
 import BookingButton from './BookingButton';
 import {midwood} from '@/lib/midwood';
 
-const navigation=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services'},{label:'Gallery',href:'/gallery'},{label:'About',href:'/our-story'},{label:'Visit',href:'/contact'}];
+const navigation=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services'},{label:'Gallery',href:'/gallery'},{label:'About',href:'/our-story'},{label:'Careers',href:'/careers'},{label:'Visit',href:'/contact'}];
 function ContactIcon({kind}:{kind:'instagram'|'phone'|'email'}){
  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
  {kind==='instagram'?<><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></>:kind==='phone'?<path d="M8.1 3.5H5a1.5 1.5 0 0 0-1.5 1.7 18.8 18.8 0 0 0 15.3 15.3A1.5 1.5 0 0 0 20.5 19v-3.1l-5-2.1-1.8 2.3a13.2 13.2 0 0 1-5.8-5.8l2.3-1.8-2.1-5Z"/>:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>}

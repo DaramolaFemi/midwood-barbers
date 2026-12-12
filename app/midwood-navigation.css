@@ -77,3 +77,8 @@
 .mw-nav-bottom{align-items:center}
 .mw-nav-location{display:block;flex:0 0 auto}
 @media(max-width:360px){.mw-navigation-panel .mw-nav-close{padding-left:11px;gap:8px}.mw-nav-bottom .mw-bounce{min-width:0}.mw-nav-location{font-size:10px}}
+
+/* Six main destinations: keep the new Careers link from crowding the booking control. */
+@media(min-width:901px){.mw-header .mw-desktop-nav{gap:clamp(14px,1.8vw,30px)}.mw-header{gap:clamp(15px,2vw,30px)}}
+@media(max-width:900px){.mw-nav-main{padding-block:clamp(12px,3.2vh,34px)}.mw-nav-links>a{padding-block:clamp(9px,1.55vh,17px)}}
+@media(max-height:650px) and (max-width:900px){.mw-nav-main{padding-block:12px}.mw-nav-links>a{padding-block:7px;min-height:44px}.mw-nav-link-mask{font-size:25px}}

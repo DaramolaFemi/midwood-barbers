@@ -4,7 +4,7 @@ import {usePathname} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
 import BookingButton from './BookingButton';
 
-const links=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services'},{label:'Gallery',href:'/gallery'},{label:'About',href:'/our-story'},{label:'Visit',href:'/contact'}];
+const links=[{label:'Barbers',href:'/barbers'},{label:'Services',href:'/services'},{label:'Gallery',href:'/gallery'},{label:'About',href:'/our-story'},{label:'Careers',href:'/careers'},{label:'Visit',href:'/contact'}];
 
 export function Header(){
  const menu=useRef<HTMLDialogElement>(null);

@@ -1,0 +1,109 @@
+/* Careers / a Midwood recruitment poster, photographic contact sheet and inquiry letter. */
+.mw-career{--career-paper:#f4efe4;--career-blue:#1b416d;--career-red:#b83238;background:var(--career-paper);color:var(--ink);overflow:hidden}
+.mw-career :is(h1,h2,h3,p,figure){margin:0}
+.mw-career img{display:block;width:100%;height:auto;object-fit:cover}
+.mw-career-poster{background:#183554;color:var(--career-paper);padding:clamp(20px,3vw,42px) var(--gutter) 0}
+.mw-career-poster-inner,.mw-career-culture-inner,.mw-career-inquiry-inner{max-width:1330px;margin-inline:auto}
+.mw-career-mast,.mw-career-poster-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;font:700 10px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.11em}
+.mw-career-mast{border-bottom:1px solid #f4efe44a;padding-bottom:15px}
+.mw-career-mast>span:first-child{display:flex;align-items:center;gap:9px}
+.mw-career-mast i{display:inline-block;flex:none;width:22px;height:10px;background:repeating-linear-gradient(125deg,#b83238 0 4px,#f4efe4 4px 8px,#557da8 8px 12px,#f4efe4 12px 16px)}
+.mw-career-hero-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(24px,4.2vw,66px);padding-block:clamp(28px,4.4vw,65px)}
+.mw-career-poster-copy,.mw-career-poster-art{min-width:0}
+.mw-career-eyebrow{font:600 12px/1.4 'DM Sans',Arial,sans-serif;color:#c6d4df;margin-bottom:18px!important}
+.mw-career #mw-career-title{font:800 clamp(84px,11vw,174px)/.78 var(--display);letter-spacing:-.018em;text-transform:uppercase;color:var(--career-paper)}
+.mw-career #mw-career-title>span{display:block}
+.mw-career-stop{color:var(--accent)}
+.mw-career .mw-career-deck{font-size:clamp(14px,1.35vw,19px);line-height:1.55;max-width:35ch;margin:25px 0 19px}
+.mw-career-cta,.mw-career-send{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;padding:11px 16px;font:700 13px/1.25 'DM Sans',Arial,sans-serif;transition:background .25s,color .25s}
+.mw-career-cta{background:var(--career-paper);color:#183554;width:min(100%,280px)}
+.mw-career-cta span,.mw-career-send span{font-size:24px;font-weight:400;line-height:.9;color:var(--career-red)}
+.mw-career-cta:hover{background:var(--accent)}
+.mw-career-poster-art{position:relative;padding-bottom:0}
+.mw-career-lead-photo{background:var(--career-paper);color:var(--career-blue);padding:8px 8px 0}
+.mw-career-photo-reveal{overflow:hidden;background:#213d58}
+.mw-career-lead-photo img{aspect-ratio:1.08;object-position:47% 50%}
+.mw-career-lead-photo figcaption,.mw-career-contact-sheet figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 9px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.065em;padding:11px 4px}
+.mw-career-poster-tag{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;background:var(--career-red);color:var(--career-paper);font:800 clamp(17px,2.2vw,30px)/1 var(--display);letter-spacing:.025em}
+.mw-career-poster-foot{padding:14px 0 17px;border-top:1px solid #f4efe44a;color:#d0d9e1;font-size:9px}
+.mw-career-culture{padding:clamp(36px,6vw,86px) var(--gutter)}
+.mw-career-culture-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px clamp(22px,6vw,82px);align-items:end;margin-bottom:clamp(20px,3vw,40px)}
+.mw-career-index{font:700 11px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--career-red)}
+.mw-career-culture-head .mw-career-index{grid-column:1/-1}
+.mw-career :is(.mw-career-culture-head,.mw-career-inquiry-copy) h2{font:800 clamp(52px,7.6vw,115px)/.86 var(--display);letter-spacing:-.027em;text-transform:uppercase;color:var(--career-blue)}
+.mw-career :is(.mw-career-culture-head,.mw-career-inquiry-copy) h2 em{font-style:normal;color:var(--career-red)}
+.mw-career-culture-head>p:last-child{font-size:clamp(15px,1.5vw,20px);line-height:1.6;max-width:43ch}
+.mw-career-contact-sheet{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;background:#ded6c7;padding:12px}
+.mw-career-contact-sheet figure{min-width:0;background:#faf5eb;padding:7px 7px 0;color:var(--career-blue)}
+.mw-career-contact-sheet figure>div{overflow:hidden}
+.mw-career-room img{aspect-ratio:1.55;object-position:center 55%}
+.mw-career-street img{aspect-ratio:1.06;object-position:50% 25%}
+.mw-career-sheet-note{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#183554;color:var(--career-paper);padding:18px 20px}
+.mw-career-sheet-note>span{font:800 clamp(25px,3.3vw,48px)/.9 var(--display);text-transform:uppercase}
+.mw-career-sheet-note a{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;min-height:44px}
+.mw-career-sheet-note b{font-size:20px;color:var(--accent)}
+.mw-career-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px);padding-top:clamp(22px,3vw,42px)}
+.mw-career-values>div{border-top:2px solid var(--career-red);padding-top:14px;min-width:0}
+.mw-career-values h3{font:700 clamp(25px,3vw,38px)/.98 var(--display);color:var(--career-blue)}
+.mw-career-values p{font-size:14px;line-height:1.55;margin-top:8px}
+.mw-career-inquiry{padding:clamp(32px,5.5vw,75px) var(--gutter);background:#e4dccd;scroll-margin-top:16px}
+.mw-career-inquiry-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,5vw,76px);align-items:center}
+.mw-career-inquiry-copy .mw-career-index{margin-bottom:15px}
+.mw-career-inquiry-copy>p:not(.mw-career-index){max-width:42ch;font-size:clamp(15px,1.5vw,20px);line-height:1.55;margin-top:20px}
+.mw-career-inquiry-copy .mw-career-status{font-size:12px!important;color:#4e5356}
+.mw-career-letter{background:#fcf8ef;padding:clamp(20px,3.3vw,44px);border-top:5px solid var(--career-blue);box-shadow:5px 6px 0 #1b416d24;min-width:0}
+.mw-career-letter-head{display:flex;justify-content:space-between;gap:10px;color:var(--career-blue);font:700 10px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.09em;border-bottom:1px solid #1b416d3b;padding-bottom:12px}
+.mw-career-letter h3{font:800 clamp(32px,4vw,54px)/.95 var(--display);letter-spacing:-.01em;color:var(--career-blue);margin-top:19px}
+.mw-career-letter ol{list-style:none;counter-reset:career-item;margin:16px 0 20px;padding:0}
+.mw-career-letter li{counter-increment:career-item;display:grid;grid-template-columns:24px minmax(0,1fr);align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid #1b416d20;font-size:14px;line-height:1.45}
+.mw-career-letter li::before{content:counter(career-item,upper-roman) '.';font-size:10px;color:var(--career-red);font-weight:700}
+.mw-career-send{background:var(--career-blue);color:white;width:100%}
+.mw-career-send span{color:var(--accent)}
+.mw-career-send:hover{background:#183554}
+.mw-career-call{display:inline-flex;align-items:center;min-height:44px;font-size:12px;font-weight:700;color:var(--career-blue)}
+.mw-career-letter .mw-career-mail-note{font-size:11px;color:#54575a;line-height:1.4;margin-top:0}
+@media(prefers-reduced-motion:no-preference){
+ .mw-career [data-mw-reveal=career-print][data-mw-seen]{animation:mw-career-print-reveal 1.05s cubic-bezier(.24,.68,.25,1) both}
+ @keyframes mw-career-print-reveal{from{clip-path:polygon(0 0,0 0,0 15%,0 100%);opacity:.65}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}}
+}
+@media(max-width:900px){
+ .mw-career-hero-grid{gap:24px}
+ .mw-career #mw-career-title{font-size:clamp(76px,12vw,120px)}
+}
+@media(max-width:720px){
+ .mw-career-poster{padding-top:17px}
+ .mw-career-mast{font-size:9px;letter-spacing:.04em;padding-bottom:12px}
+ .mw-career-mast>span:first-child{gap:6px}
+ .mw-career-hero-grid{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:23px 20px}
+ .mw-career-eyebrow{margin-bottom:15px!important;font-size:12px}
+ .mw-career #mw-career-title{font-size:clamp(82px,24vw,146px);line-height:.8}
+ .mw-career #mw-career-title>span{display:inline-block;margin-right:.12em}
+ .mw-career #mw-career-title>span:last-child{display:block;margin:0}
+ .mw-career .mw-career-deck{font-size:14px;margin:16px 0 14px;max-width:38ch}
+ .mw-career-cta{width:min(100%,255px)}
+ .mw-career-lead-photo{padding:6px 6px 0}
+ .mw-career-lead-photo img{aspect-ratio:1.43;object-position:center 57%}
+ .mw-career-lead-photo figcaption,.mw-career-contact-sheet figcaption{font-size:8px;padding:8px 3px;letter-spacing:.035em}
+ .mw-career-poster-tag{padding:10px;font-size:20px}
+ .mw-career-poster-foot{font-size:8px;letter-spacing:.04em;gap:8px}
+ .mw-career-culture{padding-block:31px 34px}
+ .mw-career-culture-head,.mw-career-inquiry-inner{grid-template-columns:minmax(0,1fr);gap:14px}
+ .mw-career :is(.mw-career-culture-head,.mw-career-inquiry-copy) h2{font-size:clamp(50px,13.5vw,84px)}
+ .mw-career-culture-head>p:last-child{font-size:15px}
+ .mw-career-contact-sheet{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:7px;padding:7px}
+ .mw-career-contact-sheet figure{padding:4px 4px 0}
+ .mw-career-room img,.mw-career-street img{aspect-ratio:.96}
+ .mw-career-room img{object-position:54% center}
+ .mw-career-sheet-note{padding:11px 10px;gap:8px}
+ .mw-career-sheet-note>span{font-size:clamp(22px,6.5vw,33px)}
+ .mw-career-sheet-note a{font-size:11px;gap:5px}
+ .mw-career-values{grid-template-columns:1fr;gap:16px;padding-top:22px}
+ .mw-career-values>div{padding-top:10px}
+ .mw-career-values h3{font-size:27px}
+ .mw-career-values p{margin-top:5px}
+ .mw-career-inquiry{padding-block:30px 34px}
+ .mw-career-inquiry-copy>p:not(.mw-career-index){margin-top:13px;font-size:15px}
+ .mw-career-inquiry-copy .mw-career-index{margin-bottom:11px}
+ .mw-career-letter{padding:18px}
+}
+@media(max-width:360px){.mw-career #mw-career-title{font-size:23vw}.mw-career-mast{font-size:8px}.mw-career-sheet-note a{max-width:115px}.mw-career-letter-head{font-size:9px}}
