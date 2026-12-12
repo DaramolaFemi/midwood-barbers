@@ -255,3 +255,48 @@ a.mw-leaf-book:hover{color:var(--red)}
  .mw-home .mw-craft-detail{display:block}
  .mw-site .mw-home .mw-craft-detail p{margin-top:5px;text-align:left;max-width:none}
 }
+
+/* Homepage Craft: a three-photo dissolve and a physically mounted heritage pole.
+   The separate service guide and the book/gallery animations are not affected. */
+.mw-home .mw-craft-mounted{position:relative;min-width:0;--craft-pole-width:clamp(26px,2.65vw,42px);--craft-pole-gap:8px;padding-right:calc(var(--craft-pole-width) + var(--craft-pole-gap) + 3px)}
+.mw-home .mw-craft-mounted .mw-craft-image{min-width:0}
+.mw-home .mw-craft-carousel{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/10;background:#193d65}
+.mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;animation:none;transform:none;opacity:0;z-index:1;transition:opacity 0s .8s}
+.mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide[data-base=true]{opacity:1;z-index:0;transition:none}
+.mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide[data-current=true]{opacity:1;z-index:2;transition:opacity .8s cubic-bezier(.22,.65,.3,1)}
+/* Fade out the previous frame as the base becomes active again. */
+.mw-site .mw-home .mw-services-interactive .mw-craft-carousel:has(.mw-craft-slide[data-base=true][data-current=true]) .mw-craft-slide:not([data-base=true]){opacity:0;transition:opacity .8s cubic-bezier(.22,.65,.3,1)}
+.mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide[data-base=true][data-current=true]{z-index:0}
+.mw-home .mw-craft-motion-toggle{position:absolute;right:5px;bottom:5px;z-index:5;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;cursor:pointer}
+.mw-home .mw-craft-motion-toggle span{display:grid;place-items:center;width:25px;height:25px;background:#102438b8;border:1px solid #fff7;border-radius:50%;font:700 12px/1 Arial,sans-serif}
+.mw-home .mw-craft-motion-toggle:focus-visible{outline:2px solid white;outline-offset:-3px}
+.mw-home .mw-craft-pole{--craft-chrome:linear-gradient(90deg,#41494d 0%,#8c999e 10%,#f5f6ef 26%,#b7bfc0 39%,#646f75 63%,#eaeae2 82%,#4a555b 100%);position:absolute;right:3px;top:16%;display:flex;flex-direction:column;align-items:center;width:var(--craft-pole-width);height:66%;max-height:255px;pointer-events:none;z-index:1;filter:drop-shadow(2px 4px 4px #182f4535)}
+.mw-home .mw-craft-pole-mount{position:absolute;right:48%;width:calc(52% + var(--craft-pole-gap) + 6px);top:18%;bottom:18%;z-index:-1}
+.mw-home .mw-craft-pole-mount::before,.mw-home .mw-craft-pole-mount::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:2px;background:linear-gradient(180deg,#78848a,#e6e9e4 35%,#a0a9ab 65%,#616b70);box-shadow:1px 2px 3px #182f4540}
+.mw-home .mw-craft-pole-mount::after{top:auto;bottom:0}
+.mw-home .mw-craft-pole-cap,.mw-home .mw-craft-pole-foot{position:relative;display:block;width:100%;height:14%;flex:none;background:var(--craft-chrome);border:1px solid #879094;border-radius:46% 46% 15% 15% / 75% 75% 15% 15%;box-shadow:inset 0 1px 2px #fff9,0 2px 2px #12243744;z-index:3}
+.mw-home .mw-craft-pole-foot{border-radius:15% 15% 46% 46% / 15% 15% 75% 75%}
+.mw-home .mw-craft-pole-tube{position:relative;isolation:isolate;display:block;width:83%;flex:1;min-height:0;overflow:hidden;border-inline:1px solid #fff9;background:#f0ece2;box-shadow:inset 0 0 5px #193d6538,0 0 5px #fff6}
+.mw-home .mw-craft-pole-stripes{position:absolute;inset:-68px 0 0;background:repeating-linear-gradient(135deg,#a92f32 0 12px,#f0ece2 12px 24px,#193d65 24px 36px,#f0ece2 36px 48px)}
+.mw-home .mw-craft-pole-tube::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#101f3747,#ffffff65 17%,#ffffff15 43%,transparent 63%,#17222b55 98%);pointer-events:none}
+.mw-home .mw-craft-pole-tube::after{content:"";position:absolute;top:0;bottom:0;left:21%;width:8%;border-radius:10px;background:#fff9;z-index:3;pointer-events:none}
+@media(min-width:901px){
+ .mw-home .mw-craft-mounted{flex:1;display:flex;flex-direction:column}
+ .mw-home .mw-craft-carousel{aspect-ratio:1.42}
+ .mw-home .mw-craft-mounted .mw-craft-print:has(.mw-craft-carousel){display:grid;align-content:center;background:#193d65}
+}
+@media(max-width:760px){
+ .mw-home .mw-craft-mounted{--craft-pole-width:clamp(14px,4vw,19px);--craft-pole-gap:4px;padding-right:calc(var(--craft-pole-width) + var(--craft-pole-gap) + 2px)}
+ .mw-home .mw-craft-carousel{aspect-ratio:4/3}
+ .mw-home .mw-craft-pole{right:2px;height:58%;top:19%;max-height:150px}
+ .mw-home .mw-craft-pole-mount::before,.mw-home .mw-craft-pole-mount::after{height:3px}
+ .mw-home .mw-craft-pole-stripes{inset:-40px 0 0;background:repeating-linear-gradient(135deg,#a92f32 0 7px,#f0ece2 7px 14px,#193d65 14px 21px,#f0ece2 21px 28px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mw-home .mw-services-interactive[data-mw-live] .mw-craft-pole-stripes{animation:mw-craft-pole-turn 4.8s linear infinite;animation-play-state:var(--mw-motion-play,running)}
+ .mw-home .mw-craft-mounted:has(.mw-craft-carousel[data-running=false]) .mw-craft-pole-stripes{animation-play-state:paused}
+ @keyframes mw-craft-pole-turn{to{transform:translateY(67.88225px)}}
+ @media(max-width:760px){.mw-home .mw-services-interactive[data-mw-live] .mw-craft-pole-stripes{animation-name:mw-craft-pole-turn-small}@keyframes mw-craft-pole-turn-small{to{transform:translateY(39.59798px)}}}
+ html[data-mw-route] .mw-home .mw-craft-pole-stripes{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide{transition:none!important}}
