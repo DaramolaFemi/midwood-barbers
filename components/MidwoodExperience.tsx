@@ -72,7 +72,7 @@ export function VisitSection({standalone=false}:{standalone?:boolean}={}){
  return <section id="visit" className="mw-section mw-plaza" data-mw-zone="">
   <div className="mw-plaza-inner">
    <div className="mw-plaza-photo" data-mw-reveal="photo">
-    <figure><img src={local+'street.webp'} alt="Midwood Barbers storefront at 2915 The Plaza, Charlotte" width={1017} height={1250} loading="lazy" decoding="async"/><figcaption>Our shop on The Plaza</figcaption></figure>
+    <figure><img src={local+'plaza-storefront.webp'} alt="Midwood Barbers storefront with red, white and blue awning at 2915 The Plaza, Charlotte" width={1111} height={1179} loading="lazy" decoding="async"/><figcaption>Our shop on The Plaza</figcaption></figure>
    </div>
    <div className="mw-plaza-information">
     <div className="mw-plaza-kicker"><span className="mw-plaza-mark" aria-hidden="true"/>Find us in Charlotte, NC</div>
