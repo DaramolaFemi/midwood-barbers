@@ -258,8 +258,9 @@ a.mw-leaf-book:hover{color:var(--red)}
 
 /* Homepage Craft: a three-photo dissolve and a physically mounted heritage pole.
    The separate service guide and the book/gallery animations are not affected. */
-.mw-home .mw-craft-mounted{position:relative;min-width:0;--craft-pole-width:clamp(26px,2.65vw,42px);--craft-pole-gap:8px;padding-right:calc(var(--craft-pole-width) + var(--craft-pole-gap) + 3px)}
-.mw-home .mw-craft-mounted .mw-craft-image{min-width:0}
+.mw-home .mw-craft-mounted{position:relative;isolation:isolate;min-width:0;--craft-pole-width:clamp(26px,2.65vw,42px);--craft-pole-gap:8px;padding-right:calc(var(--craft-pole-width) + var(--craft-pole-gap) + 3px)}
+/* The opaque photo frame is above the complete pole assembly. The mounting arms run behind the frame, not across the print. */
+.mw-home .mw-craft-mounted .mw-craft-image{position:relative;z-index:2;min-width:0}
 .mw-home .mw-craft-carousel{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/10;background:#193d65}
 .mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide{position:absolute;inset:0;display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;animation:none;transform:none;opacity:0;z-index:1;transition:opacity 0s .8s}
 .mw-site .mw-home .mw-services-interactive .mw-craft-carousel .mw-craft-slide[data-base=true]{opacity:1;z-index:0;transition:none}
@@ -271,7 +272,7 @@ a.mw-leaf-book:hover{color:var(--red)}
 .mw-home .mw-craft-motion-toggle span{display:grid;place-items:center;width:25px;height:25px;background:#102438b8;border:1px solid #fff7;border-radius:50%;font:700 12px/1 Arial,sans-serif}
 .mw-home .mw-craft-motion-toggle:focus-visible{outline:2px solid white;outline-offset:-3px}
 .mw-home .mw-craft-pole{--craft-chrome:linear-gradient(90deg,#41494d 0%,#8c999e 10%,#f5f6ef 26%,#b7bfc0 39%,#646f75 63%,#eaeae2 82%,#4a555b 100%);position:absolute;right:3px;top:16%;display:flex;flex-direction:column;align-items:center;width:var(--craft-pole-width);height:66%;max-height:255px;pointer-events:none;z-index:1;filter:drop-shadow(2px 4px 4px #182f4535)}
-.mw-home .mw-craft-pole-mount{position:absolute;right:48%;width:calc(52% + var(--craft-pole-gap) + 6px);top:18%;bottom:18%;z-index:-1}
+.mw-home .mw-craft-pole-mount{position:absolute;right:48%;width:calc(52% + var(--craft-pole-gap) + 9px);top:18%;bottom:18%;z-index:-1}
 .mw-home .mw-craft-pole-mount::before,.mw-home .mw-craft-pole-mount::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:2px;background:linear-gradient(180deg,#78848a,#e6e9e4 35%,#a0a9ab 65%,#616b70);box-shadow:1px 2px 3px #182f4540}
 .mw-home .mw-craft-pole-mount::after{top:auto;bottom:0}
 .mw-home .mw-craft-pole-cap,.mw-home .mw-craft-pole-foot{position:relative;display:block;width:100%;height:14%;flex:none;background:var(--craft-chrome);border:1px solid #879094;border-radius:46% 46% 15% 15% / 75% 75% 15% 15%;box-shadow:inset 0 1px 2px #fff9,0 2px 2px #12243744;z-index:3}

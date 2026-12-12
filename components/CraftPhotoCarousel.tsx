@@ -4,7 +4,7 @@ import {useEffect,useRef,useState} from 'react';
 const photos=[
  {src:'/images/midwood/editorial/mens-haircut.webp',alt:'Midwood barber using clippers to cut a client’s hair',position:'50% 0%',width:1248,height:1213},
  {src:'/images/midwood/editorial/gallery-03.webp',alt:'A Midwood barber carefully cutting a client’s hair in a colorful cape',position:'50% 23%',width:1269,height:1240},
- {src:'/images/midwood/editorial/gallery-16.webp',alt:'A Midwood barber refining a client’s fade with clippers',position:'50% 29%',width:782,height:1280},
+ {src:'/images/midwood/editorial/gallery-08.webp',alt:'A Midwood barber wearing a pink cap using clippers to refine a client’s haircut',position:'50% 17%',width:793,height:1280},
 ] as const;
 
 export function CraftPole(){
