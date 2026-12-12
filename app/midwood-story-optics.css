@@ -129,3 +129,13 @@
  .mw-signoff .mw-signoff-icons a::before{inset:4px}
  .mw-signoff .mw-signoff-icons a svg{width:18px;height:18px}
 }
+
+/* Keep the mobile browser's exposed canvas continuous with the actual footer.
+   No fixed-height spacer, scroll lock, or desktop change. The page content
+   retains its original paper background while the footer is near the end. */
+@media(max-width:760px){
+ html[data-mw-footer-edge]{background-color:#152c48}
+ html[data-mw-footer-edge] body.mw-site{background-color:#152c48}
+ html[data-mw-footer-edge] body.mw-site > #main{background-color:var(--paper)}
+ .mw-site .mw-signoff{padding-bottom:env(safe-area-inset-bottom,0px)}
+}
