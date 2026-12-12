@@ -63,7 +63,7 @@
  .mw-hero-composition{padding:25px 20px 22px;justify-content:flex-start}
  .mw-hero-composition h1{font-size:clamp(58px,17vw,119px);line-height:.8;letter-spacing:.025em}
  .mw-title-second{letter-spacing:.045em}
- .mw-hero-positioning{font-size:clamp(11px,3.5vw,16px);margin-top:14px;letter-spacing:.025em}
+ .mw-hero-positioning{font-size:clamp(12px,3.7vw,17px);font-weight:800;margin-top:14px;letter-spacing:.015em;text-shadow:0 1px 2px #101719d9,0 0 7px #10171970}
  .mw-hero-actions{margin-top:auto;gap:12px;width:100%;justify-content:space-between}
  .mw-hero-actions .mw-bounce-label{padding-inline:12px;font-size:12px}
  .mw-hero-actions .mw-bounce-token{flex-basis:46px;height:46px}.mw-hero-actions .mw-bounce-label{min-height:46px}.mw-hero-actions .mw-bounce{min-height:46px}
