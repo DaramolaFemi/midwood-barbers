@@ -1,6 +1,7 @@
 'use client';
 import {useRef,useState,type CSSProperties,type PointerEvent} from 'react';
 import Link from 'next/link';
+import GalleryPhotoViewer from './GalleryPhotoViewer';
 import {midwood} from '@/lib/midwood';
 import {serviceItems} from '@/lib/midwood-directory';
 
@@ -29,6 +30,7 @@ const gallery=[
 export function GallerySection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
  const [position,setPosition]=useState(2);
+ const [viewerIndex,setViewerIndex]=useState<number|null>(null);
  const [failed,setFailed]=useState<number[]>([]);
  const drag=useRef<{id:number;x:number;y:number}|null>(null);
  const ignoreClick=useRef(false);
@@ -63,19 +65,21 @@ export function GallerySection({standalone=false}:{standalone?:boolean}={}){
      // Its offscreen reposition is instantaneous; all other cards keep the
      // original perspective, dimensions and 820ms transform transition.
      const cycle=(position+pos-index)/count;
-     return <button type="button" className="mw-arc-print" key={index+':'+cycle} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={isActive} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}select(index)}}>
+     return <button type="button" className="mw-arc-print" key={index+':'+cycle} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={standalone?undefined:isActive} aria-haspopup={standalone?'dialog':undefined} data-current={standalone&&isActive?'true':undefined} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}if(standalone){setViewerIndex(index)}else{select(index)}}}>
       <img src={failed.includes(index)?item.fallback:item.src} alt={failed.includes(index)?'Midwood Barbers shop photograph':item.alt} loading="lazy" decoding="async" draggable={false} onError={()=>setFailed(current=>current.includes(index)?current:[...current,index])}/>
       <span className="mw-arc-print-edge" aria-hidden="true"/>
      </button>
     })}
    </div>
   </div>
+  {standalone&&<p className="mw-gallery-view-hint">Tap a photograph to take a closer look.</p>}
   <div className="mw-arc-caption">
    <button type="button" className="mw-arc-nav" onClick={()=>step(-1)} aria-label="Previous photograph"><span className="mw-arc-chevron mw-arc-chevron-prev" aria-hidden="true"/></button>
    <div aria-live="polite"><span className="mw-arc-count">{String(active+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span><strong>{failed.includes(active)?'Inside the shop':gallery[active].label}</strong></div>
    <button type="button" className="mw-arc-nav" onClick={()=>step(1)} aria-label="Next photograph"><span className="mw-arc-chevron" aria-hidden="true"/></button>
   </div>
   <div className="mw-arc-links">{standalone&&<Link href="/barbers" className="mw-text-link">Meet the people behind the work <span aria-hidden="true">+</span></Link>}<a href={midwood.instagram} className="mw-text-link">More on Instagram <span aria-hidden="true">+</span></a>{!standalone&&<Link href="/gallery" className="mw-text-link">Explore the gallery <span aria-hidden="true">+</span></Link>}</div>
+  {standalone&&viewerIndex!==null&&<GalleryPhotoViewer photos={gallery} index={viewerIndex} failed={failed} onFailed={index=>setFailed(current=>current.includes(index)?current:[...current,index])} onNavigate={delta=>setViewerIndex(current=>current===null?null:(current+delta+count)%count)} onDismiss={()=>setViewerIndex(null)}/>}
  </section>;
 }
 const directions='https://www.google.com/maps/search/?api=1&query=Midwood+Barbers+2915+The+Plaza+Charlotte+NC';
