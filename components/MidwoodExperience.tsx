@@ -49,11 +49,12 @@ export function GallerySection({standalone=false}:{standalone?:boolean}={}){
   drag.current=null;
   if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.2){ignoreClick.current=true;step(dx<0?1:-1);}
  }
- return <section id="gallery" className="mw-section mw-arc-gallery" data-mw-zone="">
+ return <section id="gallery" className={"mw-section mw-arc-gallery"+(standalone?" mw-gallery-edition":"")} data-mw-zone="">
   <div className="mw-arc-head">
    <Heading data-mw-reveal="editorial">Inside <span>Midwood.</span></Heading>
-   <p>A look inside our neighborhood barbershop, from the street to the seat.</p>
+   <p>{standalone?"A closer look at the work, the people and the place.":"A look inside our neighborhood barbershop, from the street to the seat."}</p>
   </div>
+  {standalone&&<div className="mw-directory-editorial mw-gallery-editorial"><div className="mw-directory-story" data-mw-reveal="editorial"><span className="mw-directory-eyebrow">A record of the craft / Charlotte, NC</span><h2>Let the work<br/><span>speak for itself.</span></h2></div><div className="mw-directory-prose"><p>These photographs are a record of the work at 2915 The Plaza. Look closely: the blend of a fade, the shape of a beard, the precision of a straight razor. The finished cut is only part of the story.</p><p>There’s the work in progress, too. The barbers at their stations, the conversations in the chair and the everyday life of the shop. This is what a visit to Midwood looks like, from the first cut to the final detail.</p></div></div>}
   <div className="mw-arc-scene" aria-label="Midwood photography carousel" aria-roledescription="carousel" onPointerDown={down} onPointerUp={up} onPointerCancel={()=>{drag.current=null}} onPointerLeave={()=>{drag.current=null}} onKeyDown={event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();step(event.key==='ArrowLeft'?-1:1)}}}>
    <div className="mw-arc-stage">
     {gallery.map((item,index)=>{
@@ -74,7 +75,7 @@ export function GallerySection({standalone=false}:{standalone?:boolean}={}){
    <div aria-live="polite"><span className="mw-arc-count">{String(active+1).padStart(2,'0')} / {String(count).padStart(2,'0')}</span><strong>{failed.includes(active)?'Inside the shop':gallery[active].label}</strong></div>
    <button type="button" className="mw-arc-nav" onClick={()=>step(1)} aria-label="Next photograph"><span className="mw-arc-chevron" aria-hidden="true"/></button>
   </div>
-  <div className="mw-arc-links"><a href={midwood.instagram} className="mw-text-link">More on Instagram <span aria-hidden="true">+</span></a>{!standalone&&<Link href="/gallery" className="mw-text-link">Explore the gallery <span aria-hidden="true">+</span></Link>}</div>
+  <div className="mw-arc-links">{standalone&&<Link href="/barbers" className="mw-text-link">Meet the people behind the work <span aria-hidden="true">+</span></Link>}<a href={midwood.instagram} className="mw-text-link">More on Instagram <span aria-hidden="true">+</span></a>{!standalone&&<Link href="/gallery" className="mw-text-link">Explore the gallery <span aria-hidden="true">+</span></Link>}</div>
  </section>;
 }
 const directions='https://www.google.com/maps/search/?api=1&query=Midwood+Barbers+2915+The+Plaza+Charlotte+NC';

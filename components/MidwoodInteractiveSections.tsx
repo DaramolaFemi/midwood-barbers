@@ -86,9 +86,11 @@ export function BarbersSection({standalone=false}:{standalone?:boolean}={}){
   }
   setPage(next);setSelected(first);
  }
- return <section id="barbers" className="mw-section mw-barbers-directory mw-registry" data-mw-zone="">
+ return <section id="barbers" className={"mw-section mw-barbers-directory mw-registry"+(standalone?" mw-registry-edition":"")} data-mw-zone="">
   <div className="mw-interactive-inner">
-   <header className="mw-book-head"><Heading data-mw-reveal="editorial">Meet the <span>barbers.</span></Heading><p>Choose a name to meet your barber.</p></header>
+   <header className="mw-book-head"><Heading data-mw-reveal="editorial">Meet the <span>barbers.</span></Heading><p>{standalone?"The people who make Midwood.":"Choose a name to meet your barber."}</p></header>
+   {standalone&&<div className="mw-directory-editorial"><div className="mw-directory-story" data-mw-reveal="editorial"><span className="mw-directory-eyebrow">The people / The Plaza</span><h2>Good company.<br/><span>Even better cuts.</span></h2></div><div className="mw-directory-prose"><p>A barber is more than the person who cuts your hair. It’s the person you trust with how you look when you leave the chair. At Midwood, that relationship is at the heart of old-school grooming.</p><p>Our idea of a neighborhood man cave is simple: take your time, enjoy a complimentary beer if you’re of legal drinking age, or play a game of pool. Kids are welcome, too. The barbers bring the craft; the shop gives you room to unwind.</p></div></div>}
+   {standalone&&<div className="mw-directory-guide"><span>THE MIDWOOD REGISTRY</span><p>Choose a name to see the barber’s card and book directly. Turn the page to meet the rest of the team.</p></div>}
    <div className="mw-book-binding">
     <div className="mw-book-spread">
      <div className="mw-book-left">
