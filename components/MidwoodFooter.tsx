@@ -18,7 +18,7 @@ export default function Footer(){
    </div>
    <div className="mw-signoff-details">
     <nav className="mw-signoff-nav" aria-label="Footer navigation"><h2>Explore</h2>{navigation.map(item=><Link key={item.href} href={item.href}>{item.label}</Link>)}</nav>
-    <div className="mw-signoff-contact"><h2>Stay in touch</h2><Link href="/faq">Booking questions</Link><a href={midwood.booking.directory}>Booking directory</a><div className="mw-signoff-address"><h2>Find us</h2><address>{midwood.location.address.map(line=><span key={line}>{line}</span>)}</address><a href={midwood.location.telephoneHref}>{midwood.location.phone}</a></div></div>
+    <div className="mw-signoff-contact"><h2>Stay in touch</h2><Link href="/faq">Frequently asked questions</Link><a href={midwood.booking.directory}>Booking directory</a><div className="mw-signoff-address"><h2>Find us</h2><address>{midwood.location.address.map(line=><span key={line}>{line}</span>)}</address><a href={midwood.location.telephoneHref}>{midwood.location.phone}</a></div></div>
     <div className="mw-signoff-icons"><a href={midwood.instagram} aria-label="Midwood Barbers on Instagram"><ContactIcon kind="instagram"/></a><a href={midwood.location.telephoneHref} aria-label="Call Midwood Barbers"><ContactIcon kind="phone"/></a><a href={'mailto:'+midwood.email} aria-label="Email Midwood Barbers"><ContactIcon kind="email"/></a></div>
    </div>
    <div className="mw-signoff-bottom">
