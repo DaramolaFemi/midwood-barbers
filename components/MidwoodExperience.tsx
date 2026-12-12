@@ -6,12 +6,17 @@ import {serviceItems} from '@/lib/midwood-directory';
 
 const local='/images/midwood/editorial/';
 const gallery=[
- {src:local+'street.webp',alt:'Skateboarder outside Midwood Barbers on The Plaza',label:'Out front',fallback:local+'street.webp'},
- {src:serviceItems[0].image,alt:serviceItems[0].alt,label:'The cut',fallback:serviceItems[0].fallback},
- {src:local+'clubhouse.webp',alt:'Barbers and customers inside Midwood Barbers',label:'The clubhouse',fallback:local+'clubhouse.webp'},
  {src:serviceItems[1].image,alt:serviceItems[1].alt,label:'The details',fallback:serviceItems[1].fallback},
- {src:local+'craft.webp',alt:'A busy day on the shop floor at Midwood Barbers',label:'On the floor',fallback:local+'craft.webp'},
- {src:serviceItems[2].image,alt:serviceItems[2].alt,label:'The tradition',fallback:serviceItems[2].fallback}
+ {src:serviceItems[2].image,alt:serviceItems[2].alt,label:'The tradition',fallback:serviceItems[2].fallback},
+ {src:local+"gallery-01.webp",alt:"Barbers working on a busy shop floor at Midwood Barbers in Charlotte",label:"On the floor",fallback:local+'craft.webp'},
+ {src:local+"mens-haircut.webp",alt:"Barber in a green shirt and blue apron trimming a client's hair",label:"The craft",fallback:local+'craft.webp'},
+ {src:local+"gallery-03.webp",alt:"Barber with glasses carefully grooming a client in a colorful cape",label:"Behind the chair",fallback:local+'craft.webp'},
+ {src:local+"gallery-04.webp",alt:"Close-up of a neatly finished men's fade and slicked-back hair",label:"The finished cut",fallback:local+'craft.webp'},
+ {src:local+"gallery-05.webp",alt:"Wide view of Midwood Barbers with customers and barbers at their stations",label:"The shop at work",fallback:local+'craft.webp'},
+ {src:local+"about-shop.webp",alt:"Wide view down the center aisle of Midwood Barbers with white and black barber chairs",label:"Inside Midwood",fallback:local+'craft.webp'},
+ {src:local+"gallery-07.webp",alt:"Smiling barber adjusting a client's neck strip at Midwood",label:"In good company",fallback:local+'craft.webp'},
+ {src:local+"gallery-08.webp",alt:"Barber in a pink cap using clippers on a bearded client",label:"Precision",fallback:local+'craft.webp'},
+ {src:local+"gallery-09.webp",alt:"Close-up of a traditional straight-razor neck shave",label:"The final detail",fallback:local+'craft.webp'}
 ];
 export function GallerySection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
