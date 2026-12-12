@@ -13,7 +13,7 @@ export default function ServicesPage(){
     <div className="mw-guide-mast"><span>MIDWOOD BARBERS / SERVICE MENU</span><span>CHARLOTTE, NC</span></div>
     <div className="mw-guide-cover-grid">
      <div className="mw-guide-cover-copy"><h1 id="mw-service-title">THE<br/>CRAFT<span>.</span></h1><p className="mw-guide-deck">Old-school grooming. Done with care.</p><p>Haircuts, fades, beard work and traditional shaves in the heart of Plaza Midwood.</p><div className="mw-guide-cover-actions"><a href="#haircuts" className="mw-guide-primary">Explore the menu <span aria-hidden="true">+</span></a><Link href="/barbers" className="mw-guide-text">Choose your barber <span aria-hidden="true">+</span></Link></div></div>
-     <figure className="mw-guide-cover-photo" data-mw-reveal="photo"><img src={photos+'gallery-09.webp'} width={1254} height={1254} alt="A Midwood barber finishing a men’s haircut with a straight razor neck shave" fetchPriority="high" decoding="async"/><figcaption><span>THE FINISHING TOUCH.</span><span>2915 THE PLAZA</span></figcaption></figure>
+     <figure className="mw-guide-cover-photo" data-mw-reveal="photo"><div className="mw-guide-cover-optic"><img src={photos+'gallery-09.webp'} width={1254} height={1254} alt="A Midwood barber finishing a men’s haircut with a straight razor neck shave" fetchPriority="high" decoding="async"/></div><figcaption><span>THE FINISHING TOUCH.</span><span>2915 THE PLAZA</span></figcaption></figure>
     </div>
    </div>
   </section>

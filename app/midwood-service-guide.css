@@ -134,3 +134,16 @@
  .mw-faq-rows summary{font-size:15px;min-height:54px;padding-block:12px}
  .mw-faq-rows details p{font-size:14px;padding-right:10px}
 }
+
+/* Keep the service cover photograph moving within its original print frame. */
+.mw-service-guide .mw-guide-cover-optic{overflow:hidden;position:relative;isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+ .mw-service-guide .mw-guide-cover-optic img{
+  transform-origin:50% 54%;
+  animation:mw-guide-optical-in 1.45s cubic-bezier(.2,.7,.24,1),mw-guide-optical-drift 12s ease-in-out 1.45s infinite;
+  animation-play-state:var(--mw-motion-play,paused);
+ }
+ html:is([data-mw-route],[data-mw-intro],[data-mw-restoring]) .mw-service-guide .mw-guide-cover-optic img{animation-play-state:paused!important}
+ @keyframes mw-guide-optical-in{from{transform:scale(1.08)}to{transform:scale(1)}}
+ @keyframes mw-guide-optical-drift{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+}
