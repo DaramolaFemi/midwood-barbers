@@ -22,7 +22,7 @@
 .mw-career-poster-art{position:relative;padding-bottom:0}
 .mw-career-lead-photo{background:var(--career-paper);color:var(--career-blue);padding:8px 8px 0}
 .mw-career-photo-reveal{overflow:hidden;background:#213d58}
-.mw-career-lead-photo img{aspect-ratio:1.08;object-position:47% 50%}
+.mw-career-lead-photo img{aspect-ratio:1.08;object-position:46% 64%}
 .mw-career-lead-photo figcaption,.mw-career-contact-sheet figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;font:700 9px/1.35 'DM Sans',Arial,sans-serif;letter-spacing:.065em;padding:11px 4px}
 .mw-career-poster-tag{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;background:var(--career-red);color:var(--career-paper);font:800 clamp(17px,2.2vw,30px)/1 var(--display);letter-spacing:.025em}
 .mw-career-poster-foot{padding:14px 0 17px;border-top:1px solid #f4efe44a;color:#d0d9e1;font-size:9px}
@@ -36,8 +36,8 @@
 .mw-career-contact-sheet{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;background:#ded6c7;padding:12px}
 .mw-career-contact-sheet figure{min-width:0;background:#faf5eb;padding:7px 7px 0;color:var(--career-blue)}
 .mw-career-contact-sheet figure>div{overflow:hidden}
-.mw-career-room img{aspect-ratio:1.55;object-position:center 55%}
-.mw-career-street img{aspect-ratio:1.06;object-position:50% 25%}
+.mw-career-room img{aspect-ratio:1.55;object-position:50% 58%}
+.mw-career-street img{aspect-ratio:1.06;object-position:50% 48%}
 .mw-career-sheet-note{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;background:#183554;color:var(--career-paper);padding:18px 20px}
 .mw-career-sheet-note>span{font:800 clamp(25px,3.3vw,48px)/.9 var(--display);text-transform:uppercase}
 .mw-career-sheet-note a{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;min-height:44px}
@@ -82,7 +82,7 @@
  .mw-career .mw-career-deck{font-size:14px;margin:16px 0 14px;max-width:38ch}
  .mw-career-cta{width:min(100%,255px)}
  .mw-career-lead-photo{padding:6px 6px 0}
- .mw-career-lead-photo img{aspect-ratio:1.43;object-position:center 57%}
+ .mw-career-lead-photo img{aspect-ratio:1.43;object-position:46% 67%}
  .mw-career-lead-photo figcaption,.mw-career-contact-sheet figcaption{font-size:8px;padding:8px 3px;letter-spacing:.035em}
  .mw-career-poster-tag{padding:10px;font-size:20px}
  .mw-career-poster-foot{font-size:8px;letter-spacing:.04em;gap:8px}
@@ -93,7 +93,8 @@
  .mw-career-contact-sheet{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:7px;padding:7px}
  .mw-career-contact-sheet figure{padding:4px 4px 0}
  .mw-career-room img,.mw-career-street img{aspect-ratio:.96}
- .mw-career-room img{object-position:54% center}
+ .mw-career-room img{object-position:51% 58%}
+ .mw-career-street img{object-position:50% 48%}
  .mw-career-sheet-note{padding:11px 10px;gap:8px}
  .mw-career-sheet-note>span{font-size:clamp(22px,6.5vw,33px)}
  .mw-career-sheet-note a{font-size:11px;gap:5px}

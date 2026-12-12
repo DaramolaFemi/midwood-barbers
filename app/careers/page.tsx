@@ -24,7 +24,7 @@ export default function CareersPage(){
       <a className="mw-career-cta" href="#career-inquiry">Introduce yourself <span aria-hidden="true">+</span></a>
      </div>
      <div className="mw-career-poster-art">
-      <figure className="mw-career-lead-photo"><div className="mw-career-photo-reveal" data-mw-reveal="career-print"><img src={photos+'craft.webp'} alt="Barbers working alongside one another at Midwood Barbers in Charlotte" width={1170} height={844} fetchPriority="high" decoding="async"/></div><figcaption><span>THE PEOPLE BEHIND THE CRAFT.</span><span>THE PLAZA / CLT</span></figcaption></figure>
+      <figure className="mw-career-lead-photo"><div className="mw-career-photo-reveal" data-mw-reveal="career-print"><img src={photos+'gallery-01.webp'} alt="Barbers working with clients inside Midwood Barbers in Charlotte" width={1280} height={930} fetchPriority="high" decoding="async"/></div><figcaption><span>THE PEOPLE BEHIND THE CRAFT.</span><span>THE PLAZA / CLT</span></figcaption></figure>
       <div className="mw-career-poster-tag" aria-hidden="true"><span>GOOD WORK.</span><span>GOOD COMPANY.</span></div>
      </div>
     </div>
@@ -35,8 +35,8 @@ export default function CareersPage(){
    <div className="mw-career-culture-inner">
     <div className="mw-career-culture-head"><p className="mw-career-index">01 / The shop</p><h2 data-mw-reveal="editorial">A craft.<br/> <em>A community.</em></h2><p>Midwood is a neighborhood barbershop serving Plaza Midwood and NoDa. Traditional grooming and a relaxed clubhouse atmosphere are at the heart of what we do.</p></div>
     <div className="mw-career-contact-sheet">
-     <figure className="mw-career-room"><div data-mw-reveal="career-print"><img src={photos+'clubhouse.webp'} alt="The interior of Midwood Barbers, with barbers and clients at their stations" width={1170} height={655} loading="lazy" decoding="async"/></div><figcaption><span>INSIDE THE SHOP</span><span>01</span></figcaption></figure>
-     <figure className="mw-career-street"><div data-mw-reveal="career-print"><img src={photos+'street.webp'} alt="A skateboarder in front of Midwood Barbers on The Plaza" width={1017} height={1250} loading="lazy" decoding="async"/></div><figcaption><span>THE NEIGHBORHOOD</span><span>02</span></figcaption></figure>
+     <figure className="mw-career-room"><div data-mw-reveal="career-print"><img src={photos+'gallery-05.webp'} alt="Wide view of the Midwood Barbers shop floor with barbers and clients at their stations" width={1280} height={739} loading="lazy" decoding="async"/></div><figcaption><span>INSIDE THE SHOP</span><span>01</span></figcaption></figure>
+     <figure className="mw-career-street"><div data-mw-reveal="career-print"><img src={photos+'plaza-storefront.webp'} alt="Midwood Barbers storefront at 2915 The Plaza with its red, white and blue awning" width={1111} height={1179} loading="lazy" decoding="async"/></div><figcaption><span>THE NEIGHBORHOOD</span><span>02</span></figcaption></figure>
      <div className="mw-career-sheet-note"><span>From the street<br/>to the seat.</span><Link href="/our-story">Get to know Midwood <b aria-hidden="true">+</b></Link></div>
     </div>
     <div className="mw-career-values"><div><h3>Respect the craft.</h3><p>Classic haircuts, fades, beard grooming and traditional shaves.</p></div><div><h3>Make people feel welcome.</h3><p>A comfortable shop with a friendly atmosphere, where children are welcome too.</p></div><div><h3>Know your neighborhood.</h3><p>Good service starts with the people who walk through the door.</p></div></div>
