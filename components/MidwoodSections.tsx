@@ -9,7 +9,7 @@ export function AboutSection({standalone=false}:{standalone?:boolean}={}){
    <Heading className="mw-about-headline" data-mw-reveal="editorial">More than <span className="mw-heading-accent">a haircut.</span></Heading>
    <div className="mw-about-art" data-mw-reveal="photo">
     <figure className="mw-about-photo">
-     <img src={images+'clubhouse.webp'} alt="Barbers working with clients inside Midwood Barbers on The Plaza in Charlotte, North Carolina" width={1170} height={655} loading="lazy" decoding="async"/>
+     <img src={images+(standalone?'clubhouse.webp':'about-shop.webp')} alt="Barbers working with clients inside Midwood Barbers on The Plaza in Charlotte, North Carolina" width={standalone?1170:1248} height={standalone?655:1214} loading="lazy" decoding="async"/>
      <figcaption>Inside Midwood Barbers, Charlotte.</figcaption>
     </figure>
    </div>
