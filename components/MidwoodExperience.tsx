@@ -16,7 +16,15 @@ const gallery=[
  {src:local+"about-shop.webp",alt:"Wide view down the center aisle of Midwood Barbers with white and black barber chairs",label:"Inside Midwood",fallback:local+'craft.webp'},
  {src:local+"gallery-07.webp",alt:"Smiling barber adjusting a client's neck strip at Midwood",label:"In good company",fallback:local+'craft.webp'},
  {src:local+"gallery-08.webp",alt:"Barber in a pink cap using clippers on a bearded client",label:"Precision",fallback:local+'craft.webp'},
- {src:local+"gallery-09.webp",alt:"Close-up of a traditional straight-razor neck shave",label:"The final detail",fallback:local+'craft.webp'}
+ {src:local+"gallery-09.webp",alt:"Close-up of a traditional straight-razor neck shave",label:"The final detail",fallback:local+'craft.webp'},
+ {src:local+"gallery-10.webp",alt:"A finished tapered haircut and shaped red beard on a client wearing glasses",label:"Hair and beard",fallback:local+'craft.webp'},
+ {src:local+"gallery-11.webp",alt:"Close-up of a precise hairline and fade on a client in a barber chair",label:"Clean lines",fallback:local+'craft.webp'},
+ {src:local+"gallery-12.webp",alt:"Finished short haircut and neatly shaped full beard",label:"The finish",fallback:local+'craft.webp'},
+ {src:local+"gallery-13.webp",alt:"Barber using a red straight razor to refine a client's neckline",label:"Straight-razor detail",fallback:local+'craft.webp'},
+ {src:local+"gallery-14.webp",alt:"Side profile of a client with a short fade and defined beard",label:"Precision grooming",fallback:local+'craft.webp'},
+ {src:local+"gallery-15.webp",alt:"Close-up of a textured haircut with a smooth taper around the ear",label:"The taper",fallback:local+'craft.webp'},
+ {src:local+"gallery-16.webp",alt:"Bearded barber working on a client's haircut beneath a ring light",label:"Behind the chair",fallback:local+'craft.webp'},
+ {src:local+"gallery-17.webp",alt:"Barber in a blue cap speaking with a seated client at Midwood",label:"The Midwood experience",fallback:local+'craft.webp'}
 ];
 export function GallerySection({standalone=false}:{standalone?:boolean}={}){
  const Heading=standalone?'h1':'h2';
