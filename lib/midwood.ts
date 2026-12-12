@@ -35,7 +35,7 @@ export const midwood = {
 // Display names from the official booking directory; roles, biographies, photos
 // and individual booking URLs must be verified before profile pages are published.
 export const midwoodBarberNames = [
-  'Luan', 'Andrew Claybrook', 'Chann Som', 'Eric (Eazy)', 'Howard (Ho)',
-  'Jay (Get Faded By Jay)', 'Jamal (JamalCuts)', 'Joey The Barber',
+  'Joey The Barber', 'Luan', 'Andrew Claybrook', 'Chann Som',
+  'Eric (Eazy)', 'Howard (Ho)', 'Jay (Get Faded By Jay)', 'Jamal (JamalCuts)',
   'José (Brazil)', 'Elijah', 'Joe (JoeBad)',
 ] as const;
