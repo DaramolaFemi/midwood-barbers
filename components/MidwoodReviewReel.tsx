@@ -21,7 +21,7 @@ export default function MidwoodReviewReel(){
    <div className="mw-reel-grid">
     <div className="mw-reel-ratings">
      <a href={googleReviews} className="mw-reel-rating"><span>Google <small>SHOP LISTING</small></span><strong>4.9<span>/5</span></strong><span className="mw-reel-stars" aria-hidden="true">★★★★★</span><small>300+ reviews</small></a>
-     <a href={shopBooksy} className="mw-reel-rating"><span>Booksy <small>SHOP LISTING</small></span><strong>5.0<span>/5</span></strong><span className="mw-reel-stars" aria-hidden="true">★★★★★</span><small>2,300+ reviews</small></a>
+     <a href={shopBooksy} className="mw-reel-rating"><span>Booksy <small>SHOP LISTING</small></span><strong>5.0<span>/5</span></strong><span className="mw-reel-stars" aria-hidden="true">★★★★★</span><small>2,600+ reviews</small></a>
      <p className="mw-reel-rating-note">Published ratings · View sources for current totals.</p>
     </div>
     <div className="mw-reel-player" aria-label="Selected customer reviews" aria-roledescription="carousel">

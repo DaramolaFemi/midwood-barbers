@@ -139,3 +139,7 @@
  html[data-mw-footer-edge] body.mw-site > #main{background-color:var(--paper)}
  .mw-site .mw-signoff{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+
+/* Four evenly spaced footer contact links. */
+.mw-signoff .mw-signoff-details .mw-signoff-icons{width:min(100%,300px);gap:12px}
+@media(max-width:760px){.mw-signoff .mw-signoff-details .mw-signoff-icons{width:min(100%,258px);gap:12px}}

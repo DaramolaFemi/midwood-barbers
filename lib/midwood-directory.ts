@@ -1,5 +1,5 @@
 // Service categories and photography: https://midwoodbarbers.com/services and /photos.
-// Roster, schedules and booking links: https://linktr.ee/midwoodbarbers (reviewed Dec 11, 2026).
+// Booking directory: https://linktr.ee/midwoodbarbers
 export const bookLinks:Record<string,string>={
  'Chann Som':'https://booksy.com/en-us/1834814_clipperman-chann_barber-shop_26844_charlotte',
  'Andrew Claybrook':'https://booksy.com/en-us/499958_andrew-claybrook_barber-shop_26844_charlotte',

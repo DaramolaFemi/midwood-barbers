@@ -1,7 +1,3 @@
-/** Verified Midwood content, used by the Midwood site.
- * Sources and unresolved facts: research/midwood-brand-foundation.md.
- * Profile details require verification before publication.
- */
 export const midwood = {
   name: 'Midwood Barbers',
   location: {
@@ -18,9 +14,10 @@ export const midwood = {
     directory: 'https://linktr.ee/midwoodbarbers',
     note: 'Book ahead. Call for same-day availability.',
   },
-  // Public business listings corroborate this email; confirm with the shop before launch.
+  // Public directory listing; confirm mailbox ownership before launch.
   email: 'midwoodbarbers@gmail.com',
   instagram: 'https://www.instagram.com/midwoodbarbers/',
+  facebook: 'https://www.facebook.com/share/1BEN2i1DQt/',
   experience: {
     poolTable: true,
     complimentaryBeer: true,
@@ -32,8 +29,7 @@ export const midwood = {
   ],
 } as const;
 
-// Display names from the official booking directory; roles, biographies, photos
-// and individual booking URLs must be verified before profile pages are published.
+// Roster from the official booking directory.
 export const midwoodBarberNames = [
   'Joey The Barber', 'Luan', 'Andrew Claybrook', 'Chann Som',
   'Eric (Eazy)', 'Howard (Ho)', 'Jay (Get Faded By Jay)', 'Jamal (JamalCuts)',

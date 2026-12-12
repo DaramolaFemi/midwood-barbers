@@ -1,15 +1,19 @@
 # Midwood Barbers
 
-Independent Next.js website concept for Midwood Barbers in Charlotte, North Carolina. Not approved for public launch. Search indexing is disabled.
+Next.js website for Midwood Barbers, Charlotte, North Carolina.
 
 ## Development
 
-- npm ci
-- npm run dev
-- npm run check:hero
-- npm run typecheck
-- npm run build
+```sh
+npm ci
+npm run dev
+npm run check:hero
+npm run typecheck
+npm run build
+```
 
-The desktop and mobile concept artwork belongs in `public/images/midwood/hero/`. Until both images are present, the application has a dark fallback. See `research/midwood-hero-implementation.md`.
+## Content
 
-The previous brand's photos, artwork, booking links, content and photo-restoration dependency have been removed from the active branch. The original project remains separately available. Reusable motion, responsive layout and page routing remain. The logo is a provisional text wordmark; detailed barber profiles, gallery, final service prices and authentic assets still require verification.
+Business details are maintained in `lib/midwood.ts`, individual booking links in `lib/midwood-directory.ts`, and service examples in `lib/midwood-service-guide.ts`. Review excerpts are in `lib/midwood-reviews.ts`.
+
+See `research/midwood-content-audit.md` for sources, asset provenance and launch checks. Preview indexing is intentionally disabled until the business approves publication.
