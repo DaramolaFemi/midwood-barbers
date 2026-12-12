@@ -51,7 +51,10 @@ export function GallerySection({standalone=false}:{standalone?:boolean}={}){
    <div className="mw-arc-stage">
     {gallery.map((item,index)=>{
      const pos=offset(index),distance=Math.abs(pos),isActive=index===active;
-     return <button type="button" className="mw-arc-print" key={item.src} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={isActive} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}setActive(index)}}>
+     // Only mount the nearby arc. A distant card wrapping from +9 to -9
+     // must never interpolate across the stage underneath the visible photos.
+     if(distance>4)return null;
+     return <button type="button" className="mw-arc-print" data-arc-distance={distance} key={index} style={{'--offset':pos,'--distance':distance,'--rise':distance*distance,'--tilt':pos*-17,'--depth':distance===0?0:-distance*48,zIndex:10-distance} as CSSProperties} aria-label={(failed.includes(index)?'Inside Midwood':item.label)+', photograph '+(index+1)+' of '+count} aria-pressed={isActive} tabIndex={distance>2?-1:0} onClick={()=>{if(ignoreClick.current){ignoreClick.current=false;return}setActive(index)}}>
       <img src={failed.includes(index)?item.fallback:item.src} alt={failed.includes(index)?'Midwood Barbers shop photograph':item.alt} loading="lazy" decoding="async" draggable={false} onError={()=>setFailed(current=>current.includes(index)?current:[...current,index])}/>
       <span className="mw-arc-print-edge" aria-hidden="true"/>
      </button>
