@@ -1,30 +1,43 @@
-/* Homepage-only editorial section transitions. Exact section colours meet
-   inside a shallow, noninteractive band; no section is clipped or translated. */
-.mw-home .mw-section-seam{
+/* Editorial section entrances. A stationary wrapper provides a scroll
+   reference; the incoming surface itself rises and settles, not just a divider.
+   No pinned scrolling, scroll interception, opacity hiding or layout resizing. */
+.mw-home .mw-section-entrance{
  --seam-about:#eee6d7;--seam-craft:#f9f6ef;--seam-barbers:#e8e0d1;
  --seam-reviews:#963a34;--seam-gallery:#f8f5ee;--seam-visit:#e8dfd0;
- position:relative;display:block;isolation:isolate;overflow:hidden;pointer-events:none;
- width:100%;height:clamp(30px,4vw,58px);background:var(--seam-from);
+ position:relative;isolation:isolate;min-width:0;
+ background:var(--seam-from);overflow-x:clip;overflow-y:visible;
 }
-.mw-home .mw-section-seam[data-from=about]{--seam-from:var(--seam-about)}
-.mw-home .mw-section-seam[data-from=craft]{--seam-from:var(--seam-craft)}
-.mw-home .mw-section-seam[data-from=barbers]{--seam-from:var(--seam-barbers)}
-.mw-home .mw-section-seam[data-from=reviews]{--seam-from:var(--seam-reviews)}
-.mw-home .mw-section-seam[data-from=gallery]{--seam-from:var(--seam-gallery)}
-.mw-home .mw-section-seam[data-to=craft]{--seam-to:var(--seam-craft)}
-.mw-home .mw-section-seam[data-to=barbers]{--seam-to:var(--seam-barbers)}
-.mw-home .mw-section-seam[data-to=reviews]{--seam-to:var(--seam-reviews)}
-.mw-home .mw-section-seam[data-to=gallery]{--seam-to:var(--seam-gallery)}
-.mw-home .mw-section-seam[data-to=visit]{--seam-to:var(--seam-visit)}
-.mw-home .mw-section-seam svg{display:block;position:absolute;inset:0;width:100%;height:calc(100% + 1px);max-width:none;overflow:hidden}
-.mw-home .mw-section-seam path{fill:var(--seam-to);stroke:none}
-.mw-home .mw-section-seam[data-mw-seam=tilt]{height:clamp(24px,3.4vw,48px)}
-/* The seam replaces part of the decorative breathing room at these
-   boundaries, not content. Keep the overall page compact. */
-.mw-site .mw-home :is(.mw-about-editorial,.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery):has(+.mw-section-seam){padding-bottom:clamp(22px,3vw,42px)}
-@media(max-width:720px){
- .mw-home .mw-section-seam{height:23px}
- .mw-home .mw-section-seam[data-mw-seam=tilt]{height:18px}
- .mw-site .mw-home :is(.mw-about-editorial,.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery):has(+.mw-section-seam){padding-bottom:20px}
+.mw-home .mw-section-entrance[data-from=about]{--seam-from:var(--seam-about)}
+.mw-home .mw-section-entrance[data-from=craft]{--seam-from:var(--seam-craft)}
+.mw-home .mw-section-entrance[data-from=barbers]{--seam-from:var(--seam-barbers)}
+.mw-home .mw-section-entrance[data-from=reviews]{--seam-from:var(--seam-reviews)}
+.mw-home .mw-section-entrance[data-from=gallery]{--seam-from:var(--seam-gallery)}
+.mw-home .mw-section-entrance[data-to=craft]{--seam-to:var(--seam-craft)}
+.mw-home .mw-section-entrance[data-to=barbers]{--seam-to:var(--seam-barbers)}
+.mw-home .mw-section-entrance[data-to=reviews]{--seam-to:var(--seam-reviews)}
+.mw-home .mw-section-entrance[data-to=gallery]{--seam-to:var(--seam-gallery)}
+.mw-home .mw-section-entrance[data-to=visit]{--seam-to:var(--seam-visit)}
+.mw-home .mw-entrance-panel{position:relative;min-width:0;transform-origin:50% 0}
+.mw-home .mw-entrance-panel[data-entrance-moving]{transform:translate3d(0,var(--mw-entry-lift,0px),0) skewY(var(--mw-entry-angle,0deg))}
+.mw-home .mw-entrance-edge{height:clamp(76px,9vw,135px);position:relative;pointer-events:none}
+.mw-home .mw-entrance-edge svg{display:block;position:absolute;inset:0;width:100%;height:calc(100% + 2px);max-width:none;overflow:visible;filter:drop-shadow(0 -2px 2px #171a1a12)}
+.mw-home .mw-entrance-edge path{fill:var(--seam-to);stroke:none}
+.mw-home .mw-section-entrance[data-entrance=tilt] .mw-entrance-edge{height:clamp(27px,4vw,55px)}
+.mw-home .mw-section-entrance[data-entrance=tilt] .mw-entrance-edge svg{filter:drop-shadow(0 -3px 2px #171a1a1c)}
+/* The edge takes over a portion of the existing top breathing space.
+   Keep enough room for all text and controls. */
+.mw-site .mw-home .mw-entrance-panel>:is(.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery,.mw-plaza){padding-top:clamp(20px,2.5vw,36px)}
+.mw-site .mw-home .mw-about-editorial:has(+.mw-section-entrance),.mw-site .mw-home .mw-entrance-panel>:is(.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery){padding-bottom:clamp(24px,3vw,42px)}
+/* Anchor/focus navigation must always use the natural layout. */
+.mw-home .mw-entrance-panel:focus-within{transform:none}
+@media(max-width:760px){
+ .mw-home .mw-entrance-edge{height:clamp(60px,17vw,88px)}
+ .mw-home .mw-section-entrance[data-entrance=tilt] .mw-entrance-edge{height:28px}
+ .mw-site .mw-home .mw-entrance-panel>:is(.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery,.mw-plaza){padding-top:19px}
+ .mw-site .mw-home .mw-about-editorial:has(+.mw-section-entrance),.mw-site .mw-home .mw-entrance-panel>:is(.mw-services-interactive,.mw-barbers-directory,.mw-review-reel,.mw-arc-gallery){padding-bottom:22px}
 }
-@media(prefers-reduced-motion:reduce){.mw-home .mw-section-seam svg{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+ .mw-home .mw-entrance-panel[data-entrance-moving]{transform:none!important}
+ .mw-home .mw-entrance-edge{height:24px}
+}
+html:is([data-mw-route],[data-mw-restoring],[data-mw-intro]) .mw-home .mw-entrance-panel{transform:none!important}
